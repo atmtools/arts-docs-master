@@ -8,7 +8,7 @@
     <link href="_static/favicon-32x32.png" sizes="32x32" rel="icon" type="image/png">
     <link rel="apple-touch-icon" sizes="180x180" href="_static/apple-touch-icon.png" type="image/png">
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Retrieval transformations &mdash; ARTS 3.0.0dev11 documentation</title>
+  <title>Configuring an optimal-estimation retrieval &mdash; ARTS 3.0.0dev11 documentation</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=e59714d7" />
       <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
@@ -26,12 +26,14 @@
       <script src="_static/clipboard.min.js?v=a7894cd8"></script>
       <script src="_static/copybutton.js?v=f281be69"></script>
       <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+      <script>window.MathJax = {"loader": {"load": ["[tex]/boldsymbol"]}, "tex": {"inlineMath": [["$", "$"], ["\\(", "\\)"]], "processEscapes": true, "packages": {"[+]": ["boldsymbol"]}}, "options": {"ignoreHtmlClass": "tex2jax_ignore|mathjax_ignore|document", "processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <script src="_static/js/theme.js"></script>
     <link rel="author" title="About these documents" href="about.html" />
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="DISORT input and output conventions" href="user.disort.html" />
-    <link rel="prev" title="Empirical microwave surface emissivity" href="user.surface_emissivity.html" /> 
+    <link rel="next" title="T-matrix interface" href="user.tmatrix.html" />
+    <link rel="prev" title="Sensor description" href="user.sensors.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -63,11 +65,38 @@
 <li class="toctree-l2"><a class="reference internal" href="user.surf_field.html">The surface and planet</a></li>
 <li class="toctree-l2"><a class="reference internal" href="user.subsurf_field.html">The subsurface</a></li>
 <li class="toctree-l2"><a class="reference internal" href="user.sensors.html">Sensor description</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Configuring an optimal-estimation retrieval</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#retrieval-data-and-ownership">Retrieval data and ownership</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#checking-manually-edited-data">Checking manually edited data</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#choosing-a-method">Choosing a method</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#reducing-forward-model-work">Reducing forward-model work</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#choosing-covariance-matrices">Choosing covariance matrices</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#coordinate-changes-and-numerical-scaling">Coordinate changes and numerical scaling</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#correlating-temperature-and-log-water-on-the-same-grid">Correlating temperature and log-water on the same grid</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#checking-what-the-measurements-can-constrain">Checking what the measurements can constrain</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#setting-lm-damping">Setting LM damping</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#how-the-controls-interact">How the controls interact</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#storing-settings">Storing settings</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#checking-the-result">Checking the result</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#retrieval-transformations">Retrieval transformations</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#direct-measurement-space-solvers">Direct measurement-space solvers</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#covariance-storage">Covariance storage</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#identifying-the-state-coordinates-in-an-information-report">Identifying the state coordinates in an information report</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#reducedoem">ReducedOEM</a></li>
+</ul>
+</li>
+</ul>
+</li>
 <li class="toctree-l2"><a class="reference internal" href="user.tmatrix.html">T-matrix interface</a></li>
 <li class="toctree-l2"><a class="reference internal" href="user.heating.html">Radiative heating rates</a></li>
 <li class="toctree-l2"><a class="reference internal" href="user.physical_grids.html">Physical grids</a></li>
 <li class="toctree-l2"><a class="reference internal" href="user.surface_emissivity.html">Empirical microwave surface emissivity</a></li>
-<li class="toctree-l2 current"><a class="current reference internal" href="#">Retrieval transformations</a></li>
 <li class="toctree-l2"><a class="reference internal" href="user.disort.html">DISORT input and output conventions</a></li>
 <li class="toctree-l2"><a class="reference internal" href="user.radiative_transfer.html">Radiative-transfer layer options</a></li>
 <li class="toctree-l2"><a class="reference internal" href="concepts.html">Mathematics and physical concepts</a></li>
@@ -96,7 +125,7 @@
   <ul class="wy-breadcrumbs">
       <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
           <li class="breadcrumb-item"><a href="users.html">Guide</a></li>
-      <li class="breadcrumb-item active">Retrieval transformations</li>
+      <li class="breadcrumb-item active">Configuring an optimal-estimation retrieval</li>
       <li class="wy-breadcrumbs-aside">
             <a href="_sources/user.oem.rst.txt" rel="nofollow"> View page source</a>
       </li>
@@ -106,8 +135,793 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
-  <section id="retrieval-transformations">
-<h1>Retrieval transformations<a class="headerlink" href="#retrieval-transformations" title="Link to this heading"></a></h1>
+  <section id="configuring-an-optimal-estimation-retrieval">
+<span id="sec-user-oem"></span><h1>Configuring an optimal-estimation retrieval<a class="headerlink" href="#configuring-an-optimal-estimation-retrieval" title="Link to this heading"></a></h1>
+<p>This guide covers method selection, settings, covariance setup, and retrieval
+diagnostics.  The mathematical formulation is in <a class="reference internal" href="concept.oem.html#sec-oem"><span class="std std-ref">Optimal estimation</span></a>.</p>
+<section id="retrieval-data-and-ownership">
+<h2>Retrieval data and ownership<a class="headerlink" href="#retrieval-data-and-ownership" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">ws.oem</span></code> holds the observations, prior state, covariances, current state,
+Jacobian, fitted measurements, basis information and retrieval results.
+<code class="docutils literal notranslate"><span class="pre">oemCalc</span></code> and <code class="docutils literal notranslate"><span class="pre">oemCalcReduced</span></code> update this object. Their controls are supplied together as <code class="docutils literal notranslate"><span class="pre">settings=OptimalEstimationSettings(...)</span></code>.
+The settings object can be reused for either calculation. A method string is
+also accepted: <code class="docutils literal notranslate"><span class="pre">ws.oemCalc(settings=&quot;gn&quot;)</span></code> uses the default controls for
+Gauss–Newton, and <code class="docutils literal notranslate"><span class="pre">OptimalEstimationSettings(&quot;lm&quot;)</span></code> creates editable LM
+settings. Normalization vectors are
+members of <code class="docutils literal notranslate"><span class="pre">ws.oem</span></code>; empty vectors disable normalization.</p>
+<p>Use <a class="reference internal" href="pyarts3.arts.OptimalEstimationSettings.html#pyarts3.arts.OptimalEstimationSettings" title="pyarts3.arts.OptimalEstimationSettings"><code class="xref py py-class docutils literal notranslate"><span class="pre">OptimalEstimationSettings</span></code></a> for the method,
+<code class="docutils literal notranslate"><span class="pre">max_iter</span></code>, <code class="docutils literal notranslate"><span class="pre">stop_dx</span></code>, <code class="docutils literal notranslate"><span class="pre">max_start_cost</span></code>, <code class="docutils literal notranslate"><span class="pre">cg_tolerance</span></code>, <code class="docutils literal notranslate"><span class="pre">cg_max_iter</span></code>,
+<code class="docutils literal notranslate"><span class="pre">display_progress</span></code> and <code class="docutils literal notranslate"><span class="pre">clear_matrices</span></code>. Its <code class="docutils literal notranslate"><span class="pre">lm</span></code> member contains the
+Levenberg–Marquardt damping settings and <code class="docutils literal notranslate"><span class="pre">maximum_trials</span></code>. The default
+method is <code class="docutils literal notranslate"><span class="pre">gn</span></code>; the other numeric defaults are unchanged. Settings can be
+printed, copied, pickled or stored in XML. Call <code class="docutils literal notranslate"><span class="pre">validate()</span></code> to check edits;
+both calculation methods also validate before running the forward model.</p>
+<p>For target-based setup, <code class="docutils literal notranslate"><span class="pre">oemInit</span></code> starts an empty OEM object and resets
+<code class="docutils literal notranslate"><span class="pre">jac_targets</span></code>. The <code class="docutils literal notranslate"><span class="pre">oemAdd</span></code> methods add targets and store their pending
+covariance blocks in <code class="docutils literal notranslate"><span class="pre">oem.covmat_diagonal_blocks</span></code>. Call
+<code class="docutils literal notranslate"><span class="pre">jac_targetsFinalize</span></code> when target offsets are needed for forward calculations
+or <code class="docutils literal notranslate"><span class="pre">model_state_vecFromData</span></code>. After setting the prior, observations and
+measurement-error covariance, <code class="docutils literal notranslate"><span class="pre">oemFinalizeDiagonal</span></code> assembles
+<code class="docutils literal notranslate"><span class="pre">oem.model_state_covmat</span></code> and checks the complete setup. Success sets
+<code class="docutils literal notranslate"><span class="pre">oem.checked</span></code>; missing or invalid inputs cause a detailed error and leave it
+unchecked.
+Use <code class="docutils literal notranslate"><span class="pre">oemStateCovmatCorrelateConstant</span></code> and <code class="docutils literal notranslate"><span class="pre">oemMeasurementCovmatConstant</span></code> to
+construct or edit the owned covariances.</p>
+<p>Prepare the prior with <code class="docutils literal notranslate"><span class="pre">model_state_vecFromData</span></code>, then use <code class="docutils literal notranslate"><span class="pre">oemSetApriori</span></code>
+to consume <code class="docutils literal notranslate"><span class="pre">model_state_vec</span></code>. <code class="docutils literal notranslate"><span class="pre">oemSetMeasurement</span></code> consumes the observations
+from <code class="docutils literal notranslate"><span class="pre">measurement_vec</span></code>. These methods only replace their respective inputs;
+they retain covariances, bases and previous modeling results. A size change
+makes the object unchecked; replacing values at the same size preserves
+<code class="docutils literal notranslate"><span class="pre">checked</span></code>. If dimensions change, update the associated data and check again.</p>
+<p>Forward calculations and state-mapping methods still use the primitive workspace
+vectors and Jacobian. Retrieval results are read from <code class="docutils literal notranslate"><span class="pre">ws.oem.model_state_vec</span></code>,
+<code class="docutils literal notranslate"><span class="pre">ws.oem.measurement_vec_fit</span></code> and <code class="docutils literal notranslate"><span class="pre">ws.oem.measurement_jac</span></code>. A calculation does
+not overwrite the independent <code class="docutils literal notranslate"><span class="pre">ws.model_state_vec</span></code>, <code class="docutils literal notranslate"><span class="pre">ws.measurement_vec_fit</span></code>
+or <code class="docutils literal notranslate"><span class="pre">ws.measurement_jac</span></code> variables.</p>
+<p>For a complete numerical input problem, <code class="docutils literal notranslate"><span class="pre">oemInitFromData</span></code> consumes
+<code class="docutils literal notranslate"><span class="pre">model_state_vec</span></code> as the prior, <code class="docutils literal notranslate"><span class="pre">measurement_vec</span></code> as the observations,
+<code class="docutils literal notranslate"><span class="pre">model_state_covmat</span></code> and <code class="docutils literal notranslate"><span class="pre">measurement_vec_error_covmat</span></code>. It checks dimensions
+before consumption and replaces the whole OEM object, leaving it unchecked.
+It requires no physical fields and does not change the target mapping.
+Consumed workspace variables are left empty.</p>
+<p>Neither setup route imports <code class="docutils literal notranslate"><span class="pre">measurement_vec_fit</span></code> or <code class="docutils literal notranslate"><span class="pre">measurement_jac</span></code>:
+these are modeling results. OEM calculates them as needed. For information
+analysis before retrieval, supply the Jacobian separately in
+<code class="docutils literal notranslate"><span class="pre">oem.measurement_jac</span></code>.</p>
+<p><code class="docutils literal notranslate"><span class="pre">oemRestoreApriori</span></code> restores only the retrieved physical quantities.
+The OEM object, including the previous fitted state and diagnostics, is const
+and remains unchanged. This supports preparing the next measurement from the
+same physical prior while retaining the previous result.</p>
+<p>Both covariance members can also be assigned explicitly.</p>
+<p><code class="docutils literal notranslate"><span class="pre">ws.oem.clear_auxiliary()</span></code> (or <code class="docutils literal notranslate"><span class="pre">oemClearAuxiliary</span></code>) releases fitted
+measurements, Jacobian, gain, averaging kernel, error-covariance results,
+basis spectrum, loss summaries, pending covariance blocks and prepared covariance caches. It preserves
+the observations, prior, current state, covariances, selected bases,
+normalization, diagnostics and <code class="docutils literal notranslate"><span class="pre">checked</span></code>. It is also allowed on checked data.
+Either calculation can run again afterwards;
+the discarded products will be recomputed as needed. Basis selection needs
+a spectrum, so rerun <code class="docutils literal notranslate"><span class="pre">oemBasisCalc</span></code> before selecting modes again.
+<code class="docutils literal notranslate"><span class="pre">ws.oem.clear()</span></code> instead resets the entire object, including its inputs.</p>
+</section>
+<section id="checking-manually-edited-data">
+<h2>Checking manually edited data<a class="headerlink" href="#checking-manually-edited-data" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">oem.checked</span></code> is read-only in Python. Call <code class="docutils literal notranslate"><span class="pre">oem.check()</span></code> to validate
+numerical inputs and covariances. It reports all detected problems together,
+leaving the object unchecked on failure. <code class="docutils literal notranslate"><span class="pre">ws.oemCheck()</span></code> also checks agreement
+with the finalized target mapping and can be used inside an agenda.</p>
+<p>After a successful check, replacing a Python attribute raises an error asking
+for <code class="docutils literal notranslate"><span class="pre">oem.uncheck()</span></code>. Unchecking preserves the data and permits replacement;
+call <code class="docutils literal notranslate"><span class="pre">check()</span></code> again after editing. Reading members and changing values in
+existing arrays or covariance objects remain allowed, including through NumPy
+views. Such edits are not tracked automatically: recheck when needed.
+<code class="docutils literal notranslate"><span class="pre">oemInit</span></code> and XML loading produce unchecked data. Both <code class="docutils literal notranslate"><span class="pre">oemCalc</span></code> and
+<code class="docutils literal notranslate"><span class="pre">oemCalcReduced</span></code> validate unchecked data before preparing covariances or
+changing outputs. Successful validation marks the object checked; failures
+produce a detailed report. Repeated calculations reuse that status until an
+operation invalidates it. Call <code class="docutils literal notranslate"><span class="pre">ws.oemCheck()</span></code> to force revalidation, including
+after in-place edits.</p>
+</section>
+<section id="choosing-a-method">
+<h2>Choosing a method<a class="headerlink" href="#choosing-a-method" title="Link to this heading"></a></h2>
+<p><a class="reference internal" href="pyarts3.workspace.Workspace.oemCalc.html#pyarts3.workspace.Workspace.oemCalc" title="pyarts3.workspace.Workspace.oemCalc"><code class="xref py py-meth docutils literal notranslate"><span class="pre">oemCalc()</span></code></a> always minimizes the same objective,
+including the a priori term.  Choosing a method changes how this objective
+is minimized.  It does not change the statistical meaning of the two
+covariance matrices.</p>
+<p>There are two decisions: whether the forward model needs nonlinear iteration,
+and how to solve the linear system inside each iteration.  In the table,
+<code class="docutils literal notranslate"><span class="pre">n</span></code> is the number of retrieved state elements and <code class="docutils literal notranslate"><span class="pre">m</span></code> is the
+number of measurements.</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 20.0%" />
+<col style="width: 30.0%" />
+<col style="width: 50.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p><code class="docutils literal notranslate"><span class="pre">method</span></code></p></th>
+<th class="head"><p>Iteration and linear solver</p></th>
+<th class="head"><p>When to consider it</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">li</span></code></p></td>
+<td><p>One Gauss–Newton step; direct solve in state space</p></td>
+<td><p>The forward model is linear over the relevant state range.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">li_m</span></code></p></td>
+<td><p>One step; direct solve in measurement space</p></td>
+<td><p>Substantially fewer measurements than states; avoids CG tolerance tuning.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">li_cg</span></code></p></td>
+<td><p>One step; conjugate gradient (CG) in state space</p></td>
+<td><p>A large linear problem where a direct solve is expensive.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">li_cg_m</span></code></p></td>
+<td><p>One step; CG in measurement space</p></td>
+<td><p>A linear problem with substantially fewer measurements than states.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">gn</span></code></p></td>
+<td><p>Gauss–Newton; direct solve in state space</p></td>
+<td><p>A mildly nonlinear problem with a plausible starting state.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">gn_m</span></code></p></td>
+<td><p>Gauss–Newton; direct solve in measurement space</p></td>
+<td><p>Substantially fewer measurements than states; avoids CG tolerance tuning.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">gn_cg</span></code></p></td>
+<td><p>Gauss–Newton; CG in state space</p></td>
+<td><p>The same nonlinear problem when the linear solve is the bottleneck.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">gn_cg_m</span></code></p></td>
+<td><p>Gauss–Newton; CG in measurement space</p></td>
+<td><p>Fewer measurements than states, after checking against <code class="docutils literal notranslate"><span class="pre">gn</span></code> on a
+smaller representative problem.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">lm</span></code></p></td>
+<td><p>Levenberg–Marquardt (LM); direct solve in state space</p></td>
+<td><p>Gauss–Newton steps are too large or the starting state is uncertain.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">lm_cg</span></code></p></td>
+<td><p>LM; CG in state space</p></td>
+<td><p>LM is needed and the direct linear solve is expensive.</p></td>
+</tr>
+</tbody>
+</table>
+<p><code class="docutils literal notranslate"><span class="pre">ml</span></code> is an alias for <code class="docutils literal notranslate"><span class="pre">lm</span></code>, and <code class="docutils literal notranslate"><span class="pre">ml_cg</span></code> is an alias for <code class="docutils literal notranslate"><span class="pre">lm_cg</span></code>.
+In particular, <code class="docutils literal notranslate"><span class="pre">ml</span></code> does not select maximum-likelihood estimation or
+remove the prior.</p>
+<p>Start development of a retrieval with a direct method on a small, representative
+case.  Use <code class="docutils literal notranslate"><span class="pre">li</span></code> only after checking linearity; a single step applied to a
+nonlinear model is only a local approximation.  Use <code class="docutils literal notranslate"><span class="pre">gn</span></code> when this
+linearization is reliable and try <code class="docutils literal notranslate"><span class="pre">lm</span></code> when its unconstrained steps fail.
+Check the Jacobian and units before tuning damping to compensate for poor
+convergence.</p>
+<p>The state-space system has size <code class="docutils literal notranslate"><span class="pre">n</span></code> by <code class="docutils literal notranslate"><span class="pre">n</span></code>; the measurement-space
+system has size <code class="docutils literal notranslate"><span class="pre">m</span></code> by <code class="docutils literal notranslate"><span class="pre">m</span></code>.  Size is only a first guide to performance:
+covariance structure, conditioning, and forward-model cost also matter.
+CG uses <code class="docutils literal notranslate"><span class="pre">cg_tolerance=1e-10</span></code> by default. <code class="docutils literal notranslate"><span class="pre">cg_max_iter=0</span></code> selects a
+budget of <span class="math notranslate nohighlight">\(\max(1000,2d)\)</span> iterations per linear solve, where <span class="math notranslate nohighlight">\(d\)</span>
+is the dimension of the selected state- or measurement-space system. Set a
+positive <code class="docutils literal notranslate"><span class="pre">cg_max_iter</span></code> for an explicit budget. <code class="docutils literal notranslate"><span class="pre">stop_dx</span></code> and <code class="docutils literal notranslate"><span class="pre">max_iter</span></code>
+control the outer retrieval iteration independently.
+An unconverged CG step is rejected. GN and LI stop with
+<code class="docutils literal notranslate"><span class="pre">LinearSolverLimit</span></code>; LM retries with more damping and uses that status if
+the final solve also exhausts its budget. Numerical breakdown such as
+non-positive curvature gives <code class="docutils literal notranslate"><span class="pre">Error</span></code> with an explanation in
+<code class="docutils literal notranslate"><span class="pre">oem.diagnostics.errors</span></code>. Check covariance validity and scaling in that case.
+OEM still stores the measurement Jacobian, and computing the gain matrix
+requires additional dense matrices.  <code class="docutils literal notranslate"><span class="pre">clear_matrices=1</span></code> skips the gain
+calculation and returns empty Jacobian and gain matrices when those outputs
+are not needed.</p>
+<section id="reducing-forward-model-work">
+<h3>Reducing forward-model work<a class="headerlink" href="#reducing-forward-model-work" title="Link to this heading"></a></h3>
+<p>OEM reuses simulations and Jacobians for exactly matching states within a
+retrieval.  Continuing Gauss–Newton iterations obtain the simulation and
+Jacobian together; LM trials need only the simulation until derivatives
+are needed at an accepted state.  Derivative calculations use <code class="docutils literal notranslate"><span class="pre">jac_targets</span></code>
+and do nothing when it is empty.  State updates use the separate, complete
+<code class="docutils literal notranslate"><span class="pre">model_state_targets</span></code>.  <code class="docutils literal notranslate"><span class="pre">clear_matrices=1</span></code> also avoids a final derivative
+evaluation needed solely for retained matrix outputs.</p>
+<p>OEM passes both target sets by reference to <code class="docutils literal notranslate"><span class="pre">inversion_iterate_agenda</span></code>.
+Custom agendas should use <code class="docutils literal notranslate"><span class="pre">UpdateModelStates</span></code> for state mapping and pass
+<code class="docutils literal notranslate"><span class="pre">jac_targets</span></code> to radiative transfer.  Measurement-error values use
+<code class="docutils literal notranslate"><span class="pre">model_state_targets</span></code> even when no derivatives are requested.
+For standalone state updates outside OEM, supply the mapping explicitly:
+<code class="docutils literal notranslate"><span class="pre">ws.UpdateModelStates(model_state_targets=ws.jac_targets)</span></code>.
+Direct calls to the inversion agenda must supply <code class="docutils literal notranslate"><span class="pre">model_state_targets</span></code> and
+use either the full <code class="docutils literal notranslate"><span class="pre">jac_targets</span></code> or an empty <code class="docutils literal notranslate"><span class="pre">JacobianTargets</span></code>.</p>
+<p>The forward model should be repeatable for the same state and configuration.
+If supplying an initial <code class="docutils literal notranslate"><span class="pre">measurement_vec_fit</span></code> and <code class="docutils literal notranslate"><span class="pre">measurement_jac</span></code>,
+both must correspond to
+the supplied starting state and current forward-model configuration.
+Clear these outputs after changing that configuration to force reevaluation.</p>
+<p>To inspect which workspace variables an agenda copies, use:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="n">ws</span><span class="o">.</span><span class="n">inversion_iterate_agenda</span><span class="o">.</span><span class="n">document</span><span class="p">())</span>
+<span class="c1"># Inspect this helper too when it is used by the inversion agenda.</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">ws</span><span class="o">.</span><span class="n">measurement_inversion_agenda</span><span class="o">.</span><span class="n">document</span><span class="p">())</span>
+</pre></div>
+</div>
+<p>The listing distinguishes shared variables from copied inputs that the
+agenda modifies internally.  Python tuple-style operators can additionally
+copy large fields when converting their arguments and returned values.
+For a custom Python forward model, a <code class="docutils literal notranslate"><span class="pre">CallbackOperator</span></code> updating its
+declared workspace outputs in place can avoid returning unchanged model
+fields through that tuple interface.  Measure performance with a
+representative retrieval before redesigning an agenda around copy costs.</p>
+</section>
+</section>
+<section id="choosing-covariance-matrices">
+<h2>Choosing covariance matrices<a class="headerlink" href="#choosing-covariance-matrices" title="Link to this heading"></a></h2>
+<p>Set the state coordinates, measurement units, and ordering first.  Then
+construct <a class="reference internal" href="pyarts3.workspace.Workspace.model_state_covmat.html#pyarts3.workspace.Workspace.model_state_covmat" title="pyarts3.workspace.Workspace.model_state_covmat"><code class="xref py py-attr docutils literal notranslate"><span class="pre">model_state_covmat</span></code></a>
+(shape <code class="docutils literal notranslate"><span class="pre">n</span></code> by <code class="docutils literal notranslate"><span class="pre">n</span></code>) and
+<a class="reference internal" href="pyarts3.workspace.Workspace.measurement_vec_error_covmat.html#pyarts3.workspace.Workspace.measurement_vec_error_covmat" title="pyarts3.workspace.Workspace.measurement_vec_error_covmat"><code class="xref py py-attr docutils literal notranslate"><span class="pre">measurement_vec_error_covmat</span></code></a>
+(shape <code class="docutils literal notranslate"><span class="pre">m</span></code> by <code class="docutils literal notranslate"><span class="pre">m</span></code>) in those coordinates.
+Both must be finite, symmetric, and positive definite for these retrievals.
+Positive diagonal entries alone do not guarantee positive definiteness.</p>
+<p>The diagonal of a covariance matrix contains <strong>variances</strong>, not standard
+deviations or inverse variances.  An uncertainty of 5 K corresponds to
+25 K<sup>2</sup>.  An absolute VMR uncertainty of <code class="docutils literal notranslate"><span class="pre">1e-6</span></code> corresponds
+to a variance of <code class="docutils literal notranslate"><span class="pre">1e-12</span></code>.  An off-diagonal entry has units equal to
+the product of the units of its two coordinates.</p>
+<p>For independent measurement errors with standard deviation <code class="docutils literal notranslate"><span class="pre">sigma</span></code> in the
+units of <code class="docutils literal notranslate"><span class="pre">measurement_vec</span></code>, the constant-noise helper takes the variance:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">ws</span><span class="o">.</span><span class="n">oemMeasurementCovmatConstant</span><span class="p">(</span><span class="n">value</span><span class="o">=</span><span class="n">sigma</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Supply observations with <code class="docutils literal notranslate"><span class="pre">oemSetMeasurement</span></code> first; the helper takes its
+size from <code class="docutils literal notranslate"><span class="pre">oem.measurement_vec</span></code>.</p>
+<p>This helper assigns the same variance to every measurement and zero
+cross-covariance.  Use a full or block covariance when channels have different
+uncertainties or correlated errors.  Include uncertain forward-model
+contributions that are represented as observation error; add covariance
+contributions only when their errors are independent.  If a nuisance parameter
+is retrieved explicitly, account for it in the state and prior without also
+counting the same uncertainty independently in the measurement covariance.</p>
+<p>The prior covariance describes uncertainty about the state before using this
+measurement.  Increasing it weakens the pull towards the prior; increasing
+the measurement covariance weakens the pull towards the measurement.
+Choose these uncertainties from the measurement and prior error models.
+Changing them to obtain a preferred fit changes the inference and its reported
+uncertainty.  A parameter that must be fixed should be excluded from the state;
+zero variance would make the covariance singular.</p>
+<p>Construct correlated covariances from standard deviations and a valid
+correlation matrix, as described in <a class="reference internal" href="concept.oem.html#sec-oem-covariance"><span class="std std-ref">Covariances and coordinates</span></a>.  A correlation
+length can express how nearby profile elements vary together.  Long correlations
+constrain differences between those elements and affect the retrievable
+resolution.  Perfect correlation creates a singular matrix.  Correlations
+between retrieved quantities also belong in the prior covariance when
+supported by the prior model; independently populated diagonal blocks assume
+those quantities are uncorrelated.  A dense diagonal <em>block</em> can itself contain
+correlated elements.</p>
+<p>The inverse covariance is the <strong>precision</strong> matrix.  Do not pass a precision
+matrix as a covariance.  For correlated variables, its diagonal generally
+differs from the reciprocals of the covariance diagonal.  ARTS can store
+covariance blocks and inverse blocks separately; a provided inverse must represent
+the same covariance, including its correlations.  Inverse blocks must cover
+an entire group of coordinates connected by correlations when supplied
+for that group.  Independent groups may leave their inverses uncomputed.
+Supplying the covariance and allowing ARTS to compute its inverse avoids
+having two potentially inconsistent descriptions.</p>
+<p>Check a constructed covariance explicitly before using it:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">ws</span><span class="o">.</span><span class="n">oem</span><span class="o">.</span><span class="n">model_state_covmat</span><span class="o">.</span><span class="n">validate</span><span class="p">(</span>
+    <span class="n">expected_size</span><span class="o">=</span><span class="nb">len</span><span class="p">(</span><span class="n">ws</span><span class="o">.</span><span class="n">oem</span><span class="o">.</span><span class="n">model_state_vec_apriori</span><span class="p">)</span>
+<span class="p">)</span>
+<span class="n">ws</span><span class="o">.</span><span class="n">oem</span><span class="o">.</span><span class="n">measurement_vec_error_covmat</span><span class="o">.</span><span class="n">validate</span><span class="p">(</span>
+    <span class="n">expected_size</span><span class="o">=</span><span class="nb">len</span><span class="p">(</span><span class="n">ws</span><span class="o">.</span><span class="n">oem</span><span class="o">.</span><span class="n">measurement_vec</span><span class="p">)</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Validation checks the represented covariance, including its block layout,
+finite entries, symmetry, positive definiteness, and consistency with a
+supplied inverse.  It raises an error when a check fails.  The default
+<code class="docutils literal notranslate"><span class="pre">relative_tolerance=1e-10</span></code> controls numerical comparisons; it does not
+repair the matrix.  Successful validation establishes that the covariance
+is numerically admissible.  The uncertainty values, correlations, units,
+and ordering still need to match the intended physical problem.
+The optional <code class="docutils literal notranslate"><span class="pre">max_dense_elements=10_000_000</span></code> bounds each dense connected
+component needed for validation.  Independent diagonal errors are checked
+without allocating a full dense covariance.</p>
+<section id="coordinate-changes-and-numerical-scaling">
+<h3>Coordinate changes and numerical scaling<a class="headerlink" href="#coordinate-changes-and-numerical-scaling" title="Link to this heading"></a></h3>
+<p>The prior must use the coordinates actually retrieved.  Relative retrievals
+use dimensionless relative variances, and logarithmic retrievals use variances
+in log coordinates.  A 10 percent uncertainty in a relative coordinate has
+variance <code class="docutils literal notranslate"><span class="pre">0.1**2</span></code>; this is also a small-error approximation for a log-relative
+coordinate.  For large uncertainties, define the intended prior distribution
+in the transformed coordinates explicitly.  The covariance transformation is
+given in <a class="reference internal" href="concept.oem.html#sec-oem-covariance"><span class="std std-ref">Covariances and coordinates</span></a>.  Changing measurement units also requires
+transforming the measurement covariance and Jacobian consistently.</p>
+<p><code class="docutils literal notranslate"><span class="pre">model_state_covmat_normalization</span></code> is a separate numerical scaling of
+the linear system.  It does not change the retrieved coordinate system,
+the supplied covariances, or the mathematical objective.  Leave it empty
+to disable scaling, or supply <code class="docutils literal notranslate"><span class="pre">n</span></code> finite, strictly positive scales.
+Prior standard deviations (the square roots of the prior variances)
+are a useful initial choice for mixed units
+such as temperature and absolute VMR.  This scales state <em>increments</em>,
+so a zero prior mean is not a reason to use a zero scale.  Check that the
+retrieved state agrees with the unscaled solution within numerical accuracy.
+The state-sized normalization setting is unsupported for <code class="docutils literal notranslate"><span class="pre">li_m</span></code>, <code class="docutils literal notranslate"><span class="pre">gn_m</span></code>,
+<code class="docutils literal notranslate"><span class="pre">li_cg_m</span></code> and <code class="docutils literal notranslate"><span class="pre">gn_cg_m</span></code>. These methods accept <code class="docutils literal notranslate"><span class="pre">measurement_vec_normalization</span></code>: empty disables
+scaling (the default); otherwise supply one finite positive <span class="math notranslate nohighlight">\(D_{ii}\)</span> per
+measurement. Noise standard deviations, <span class="math notranslate nohighlight">\(D_{ii}=\sqrt{S_{\epsilon,ii}}\)</span>, are a useful
+choice. The measurement-space system is scaled by their inverses. This
+uses only vector scaling and preserves the statistical objective. For CG, the
+relative residual tolerance applies to the scaled system. For correlated
+errors this is diagonal scaling, not full whitening.</p>
+<p>Inspect the noise standard deviations with:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="n">ws</span><span class="o">.</span><span class="n">oemMeasurementCovmatNormalization</span><span class="p">()</span>
+<span class="n">ws</span><span class="o">.</span><span class="n">oemCheck</span><span class="p">()</span>
+<span class="n">ws</span><span class="o">.</span><span class="n">oemCalc</span><span class="p">(</span><span class="n">settings</span><span class="o">=</span><span class="s2">&quot;gn_cg_m&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The output Vector contains <span class="math notranslate nohighlight">\(D_{ii}\)</span> in measurement units. Its workspace name is
+chosen by the caller. Computing this vector alone does not enable scaling;
+pass it explicitly to OEM as shown above. Nonempty measurement scaling is
+rejected for state-space methods.</p>
+</section>
+</section>
+<section id="correlating-temperature-and-log-water-on-the-same-grid">
+<span id="sec-user-oem-information"></span><h2>Correlating temperature and log-water on the same grid<a class="headerlink" href="#correlating-temperature-and-log-water-on-the-same-grid" title="Link to this heading"></a></h2>
+<p>For two atmospheric retrieval targets with diagonal marginal covariances
+and identical altitude, latitude and longitude grids, use:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">ws</span><span class="o">.</span><span class="n">oemInit</span><span class="p">()</span>
+<span class="n">ws</span><span class="o">.</span><span class="n">oemAddTemperature</span><span class="p">(</span>
+    <span class="n">matrix</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">diag</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="n">nlevels</span><span class="p">,</span> <span class="mf">3.0</span><span class="o">**</span><span class="mi">2</span><span class="p">)),</span> <span class="n">d</span><span class="o">=</span><span class="mf">1e-3</span><span class="p">)</span>
+<span class="n">ws</span><span class="o">.</span><span class="n">oemAddSpeciesVMR</span><span class="p">(</span>
+    <span class="n">species</span><span class="o">=</span><span class="s2">&quot;H2O&quot;</span><span class="p">,</span> <span class="n">matrix</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">diag</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="n">nlevels</span><span class="p">,</span> <span class="mf">0.2</span><span class="o">**</span><span class="mi">2</span><span class="p">)),</span> <span class="n">d</span><span class="o">=</span><span class="mf">1e-7</span><span class="p">)</span>
+<span class="n">ws</span><span class="o">.</span><span class="n">jac_targetsFinalize</span><span class="p">()</span>
+<span class="n">ws</span><span class="o">.</span><span class="n">jac_targetsToggleLogarithmicAtmTarget</span><span class="p">(</span><span class="n">key</span><span class="o">=</span><span class="s2">&quot;H2O&quot;</span><span class="p">)</span>
+<span class="n">ws</span><span class="o">.</span><span class="n">model_state_vecFromData</span><span class="p">()</span>
+<span class="n">ws</span><span class="o">.</span><span class="n">oemSetApriori</span><span class="p">()</span>
+<span class="n">ws</span><span class="o">.</span><span class="n">oemSetMeasurement</span><span class="p">()</span>
+<span class="n">ws</span><span class="o">.</span><span class="n">oemMeasurementCovmatConstant</span><span class="p">(</span><span class="n">value</span><span class="o">=</span><span class="n">measurement_variance</span><span class="p">)</span>
+<span class="n">ws</span><span class="o">.</span><span class="n">oemFinalizeDiagonal</span><span class="p">()</span>
+<span class="n">ws</span><span class="o">.</span><span class="n">oemStateCovmatCorrelateConstant</span><span class="p">(</span>
+    <span class="n">target1</span><span class="o">=</span><span class="s2">&quot;temperature&quot;</span><span class="p">,</span> <span class="n">target2</span><span class="o">=</span><span class="s2">&quot;H2O&quot;</span><span class="p">,</span> <span class="n">correlation</span><span class="o">=</span><span class="mf">0.6</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Here <code class="docutils literal notranslate"><span class="pre">measurement_vec</span></code> must already contain the observations, and
+<code class="docutils literal notranslate"><span class="pre">measurement_variance</span></code> is their common error variance. The prior standard deviations are 3 K and 0.2 in natural-log water
+VMR.  Positive correlation expresses a preference for warmer-than-prior
+states to have more water than the prior at the same grid point.  It does
+not impose a temperature-to-water conversion or alter either marginal
+variance.  The supplied water variance must already describe log-water;
+toggling the logarithmic target does not convert a VMR covariance.</p>
+<p>For absorption models using numerical derivatives, choose <code class="docutils literal notranslate"><span class="pre">d</span></code> in physical
+kelvin or VMR units, even for a logarithmic retrieval target.  The example
+uses 0.001 K and 1e-7 VMR for its PWR98 model.  Check derivative stability
+when adapting these perturbations to a different atmosphere.</p>
+<p>The coefficient must be strictly between -1 and 1; perfect correlation
+would make the covariance singular.  Calling the method again replaces
+the pair’s correlation; zero removes it.  Other pairs remain unchanged.
+The complete covariance must remain positive definite, so adding another
+pair can fail even when each coefficient individually lies in this range.
+Failure leaves the covariance unchanged.  Dense and sparse diagonal
+marginals are supported; targets must have one state coordinate per grid
+point.  General spatial cross-covariances require explicit blocks.
+The helper uses the covariance validator’s default dense-component size
+limit; a sparse cross block does not make validation or inversion fully sparse.</p>
+</section>
+<section id="checking-what-the-measurements-can-constrain">
+<h2>Checking what the measurements can constrain<a class="headerlink" href="#checking-what-the-measurements-can-constrain" title="Link to this heading"></a></h2>
+<p>Use <a class="reference internal" href="pyarts3.retrieval.html#pyarts3.retrieval.information" title="pyarts3.retrieval.information"><code class="xref py py-func docutils literal notranslate"><span class="pre">information()</span></code></a> to examine a Jacobian together with
+the assumed prior and measurement covariances.  It can run before a
+retrieval, using a Jacobian already evaluated at a representative state.
+It validates its inputs and produces a report without executing <code class="docutils literal notranslate"><span class="pre">oemCalc</span></code>
+or a forward-model agenda:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pyarts3.retrieval</span><span class="w"> </span><span class="kn">import</span> <span class="n">information</span>
+
+<span class="c1"># A dimensionless example: two quantities, two measurements.</span>
+<span class="n">jacobian</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">diag</span><span class="p">([</span><span class="mf">2.0</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">])</span>
+<span class="n">prior_covariance</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<span class="n">measurement_covariance</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<span class="n">report</span> <span class="o">=</span> <span class="n">information</span><span class="p">(</span>
+    <span class="n">jacobian</span><span class="p">,</span>
+    <span class="n">prior_covariance</span><span class="p">,</span>
+    <span class="n">measurement_covariance</span><span class="p">,</span>
+    <span class="n">state_labels</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;first quantity&quot;</span><span class="p">,</span> <span class="s2">&quot;second quantity&quot;</span><span class="p">],</span>
+<span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">report</span><span class="o">.</span><span class="n">describe</span><span class="p">())</span>
+<span class="n">figure</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">report</span><span class="o">.</span><span class="n">plot</span><span class="p">()</span>
+</pre></div>
+</div>
+<p>Covariance inputs can be square arrays, ARTS <code class="docutils literal notranslate"><span class="pre">CovarianceMatrix</span></code> objects,
+or one-dimensional arrays of diagonal <strong>variances</strong>.  For example,
+<code class="docutils literal notranslate"><span class="pre">measurement_covariance</span> <span class="pre">=</span> <span class="pre">np.ones(2)</span></code> represents the same independent
+unit errors as <code class="docutils literal notranslate"><span class="pre">np.eye(2)</span></code> above.  The diagonal representation avoids
+allocating a full measurement covariance when there are many independent
+channels.</p>
+<p>Here the first quantity loses 80 percent of its prior variance, while
+the second loses approximately 1 percent.  Converging the optimizer more
+tightly cannot create sensitivity to the second quantity.  The example
+has about 0.81 degrees of freedom for signal despite having two state
+elements and two measurements.</p>
+<p>For an existing workspace, use its current Jacobian and covariance values:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">pyarts3.retrieval</span><span class="w"> </span><span class="kn">import</span> <span class="n">information_from_workspace</span>
+
+<span class="n">report</span> <span class="o">=</span> <span class="n">information_from_workspace</span><span class="p">(</span><span class="n">ws</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">report</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>This reads <code class="docutils literal notranslate"><span class="pre">measurement_jac</span></code>, <code class="docutils literal notranslate"><span class="pre">model_state_covmat</span></code>, and
+<code class="docutils literal notranslate"><span class="pre">measurement_vec_error_covmat</span></code>.  It does not refresh the Jacobian or
+change the workspace.  The Jacobian’s columns must match the prior’s
+state coordinates and ordering, and its rows must match the measurement
+covariance.  After a nonlinear retrieval, the report describes information
+near the retrieved state; at the prior it describes the initial local
+problem.  The two reports can differ because the sensitivities change.
+Each report is a snapshot; create a new one after changing its inputs.</p>
+<p>Read the report’s quantities as follows:</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 35.0%" />
+<col style="width: 65.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Quantity</p></th>
+<th class="head"><p>Interpretation</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">singular_values</span></code></p></td>
+<td><p>Sensitivity of independent state patterns relative to prior and
+measurement uncertainty.  Values above one indicate stronger
+measurement constraints than prior constraints in that pattern.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mode_variance_reduction</span></code></p></td>
+<td><p>Fraction of prior variance removed for each pattern, from zero
+to one.  Zero includes state directions the measurements cannot see.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">degrees_of_freedom</span></code></p></td>
+<td><p>Sum of those reductions: the effective number of state quantities
+constrained by the measurement.  It need not be an integer.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">information_bits</span></code></p></td>
+<td><p>Reduction of Gaussian uncertainty volume expressed as entropy
+in bits.  It is a different summary from degrees of freedom.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">prior_standard_deviation</span></code>, <code class="docutils literal notranslate"><span class="pre">posterior_standard_deviation</span></code></p></td>
+<td><p>Uncertainties of individual state elements in their retrieval units.
+These assume the stated covariances and local Jacobian.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">variance_reduction</span></code></p></td>
+<td><p>Fraction of prior variance removed for each individual state element.
+Correlations make these different from the independent-mode values.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">prior_correlation_condition</span></code>, <code class="docutils literal notranslate"><span class="pre">measurement_correlation_condition</span></code></p></td>
+<td><p>Condition numbers after removing coordinate units and variance scales.
+Large values identify nearly dependent error patterns; they do not
+measure the information content or replace covariance validation.</p></td>
+</tr>
+</tbody>
+</table>
+<p><code class="docutils literal notranslate"><span class="pre">state_modes[:,</span> <span class="pre">i]</span></code> gives a state pattern in physical retrieval
+coordinates, scaled to unit prior uncertainty.  A weak pattern may mix
+several parameters, so inspecting Jacobian columns individually can miss
+it.  <code class="docutils literal notranslate"><span class="pre">measurement_modes</span></code> describes patterns in whitened measurement
+coordinates; with correlated errors these mix the original channels.
+Signs of modes are arbitrary, and equally informative modes do not have
+a unique orientation.  The spectrum and its connection to reduced
+retrieval spaces are discussed by <span id="id1">Nesser <em>et al.</em> [<a class="reference internal" href="bibliography.html#id217" title="Hannah Nesser, Daniel J. Jacob, Joannes D. Maasakkers, Tia R. Scarpelli, Melissa P. Sulprizio, Yuzhong Zhang, and Chris H. Rycroft. Reduced-cost construction of Jacobian matrices for high-resolution inversions of satellite observations of atmospheric composition. Atmospheric Measurement Techniques, 14(8):5521–5534, 2021. URL: https://amt.copernicus.org/articles/14/5521/2021/, doi:10.5194/amt-14-5521-2021.">25</a>]</span>; the expressions
+used here are in <a class="reference internal" href="concept.oem.html#sec-oem-information"><span class="std std-ref">Information carried by the measurements</span></a>.</p>
+<p>The plot shows variance reduction by mode and the ratio of posterior to
+prior standard deviation by state element.  Ratios allow state elements
+with different units to share an axis.  Use the numerical arrays and
+<code class="docutils literal notranslate"><span class="pre">state_labels</span></code> to make plots suitable for a particular profile or target.</p>
+<p>For an optional check of the prior prediction, give the workspace helper
+a prediction explicitly evaluated at the prior mean.  It then reads the
+measurement from <code class="docutils literal notranslate"><span class="pre">ws.oem.measurement_vec</span></code>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">report</span> <span class="o">=</span> <span class="n">information_from_workspace</span><span class="p">(</span>
+    <span class="n">ws</span><span class="p">,</span>
+    <span class="n">prior_prediction</span><span class="o">=</span><span class="n">prediction_at_prior</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">report</span><span class="o">.</span><span class="n">innovation_chi_square</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">prediction_at_prior</span></code> must contain <code class="docutils literal notranslate"><span class="pre">F(xa)</span></code> in measurement units, and
+the Jacobian must be appropriate around that prior state for this check.
+The helper cannot establish which state produced a stored simulation;
+it never substitutes <code class="docutils literal notranslate"><span class="pre">measurement_vec_fit</span></code> automatically.  For the
+linear Gaussian model with the stated uncertainties, this statistic has
+mean equal to the number of measurements.  It is not a target value for
+each individual realization or the fitted OEM measurement cost.  A large
+value is a reason to inspect units, model biases, outliers, and uncertainty
+assumptions together.
+The array-based <code class="docutils literal notranslate"><span class="pre">information</span></code> function requires both <code class="docutils literal notranslate"><span class="pre">measurement</span></code>
+and <code class="docutils literal notranslate"><span class="pre">prior_prediction</span></code> explicitly when requesting this check.</p>
+<p>These checks leave covariance choices explicit.  Compare scientifically
+plausible uncertainty models or candidate measurement sets while keeping
+track of what changed.  Increasing assumed prior uncertainty can increase
+reported information without adding measurements.  A weak mode suggests
+examining measurement coverage, state parameterization, or independent
+prior knowledge; changing a covariance only to make the report look
+better changes the question being answered.</p>
+<p>The analysis uses dense linear algebra and includes all state modes,
+including unobserved directions.  <code class="docutils literal notranslate"><span class="pre">max_dense_elements</span></code> defaults to
+10,000,000 and bounds an estimate of dense analysis storage and the dense
+covariance factors.  The estimate includes <code class="docutils literal notranslate"><span class="pre">3*m*n</span> <span class="pre">+</span> <span class="pre">4*n*n</span></code> elements
+for <code class="docutils literal notranslate"><span class="pre">m</span></code> measurements and <code class="docutils literal notranslate"><span class="pre">n</span></code> states.  Additional library work arrays
+mean this is not an absolute bound on peak memory.  In particular,
+retaining all state modes requires storage proportional to the square
+of the state size.  Reduce the analysis size or raise the limit
+deliberately when the guard rejects a large problem.</p>
+</section>
+<section id="setting-lm-damping">
+<h2>Setting LM damping<a class="headerlink" href="#setting-lm-damping" title="Link to this heading"></a></h2>
+<p>LM adds damping to limit the size of a Gauss–Newton step.  Larger gamma
+penalizes larger steps, with the penalty scaled by the diagonal of the prior
+precision matrix.  A zero value gives the Gauss–Newton step.  LM adjusts
+damping by comparing actual and predicted cost changes, and may try several
+forward-model evaluations within one outer iteration.  The damped system is
+defined in <a class="reference internal" href="concept.oem.html#sec-oem-damping"><span class="std std-ref">Levenberg–Marquardt damping</span></a>.</p>
+<p>Each outer iteration allows at most 100 LM linear solves, including an
+additional undamped solve when needed to check stationarity.  This internal
+limit is separate from <code class="docutils literal notranslate"><span class="pre">max_iter</span></code> and <code class="docutils literal notranslate"><span class="pre">maximum_damping</span></code>.  Reaching the
+trial limit, or failing to increase damping after a rejection because of
+floating-point rounding, stops the retrieval with status <code class="docutils literal notranslate"><span class="pre">Error</span></code> and an
+explanation in <code class="docutils literal notranslate"><span class="pre">oem_diagnostics.errors</span></code>.  Increasing <code class="docutils literal notranslate"><span class="pre">max_iter</span></code> does not change the
+trial limit.</p>
+<p>Use <a class="reference internal" href="pyarts3.arts.LevenbergMarquardtSettings.html#pyarts3.arts.LevenbergMarquardtSettings" title="pyarts3.arts.LevenbergMarquardtSettings"><code class="xref py py-class docutils literal notranslate"><span class="pre">LevenbergMarquardtSettings</span></code></a> to give the damping controls names.
+For an already configured retrieval:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">pyarts3.arts</span><span class="w"> </span><span class="kn">import</span> <span class="n">LevenbergMarquardtSettings</span><span class="p">,</span> <span class="n">OptimalEstimationSettings</span>
+
+<span class="n">damping</span> <span class="o">=</span> <span class="n">LevenbergMarquardtSettings</span><span class="p">(</span>
+    <span class="n">initial_damping</span><span class="o">=</span><span class="mf">10.0</span><span class="p">,</span>
+    <span class="n">decrease_factor</span><span class="o">=</span><span class="mf">2.0</span><span class="p">,</span>
+    <span class="n">increase_factor</span><span class="o">=</span><span class="mf">2.0</span><span class="p">,</span>
+    <span class="n">maximum_damping</span><span class="o">=</span><span class="mf">100.0</span><span class="p">,</span>
+    <span class="n">damping_threshold</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span>
+    <span class="n">convergence_damping_limit</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">damping</span><span class="o">.</span><span class="n">describe</span><span class="p">())</span>
+<span class="n">ws</span><span class="o">.</span><span class="n">oemCheck</span><span class="p">()</span>
+<span class="n">ws</span><span class="o">.</span><span class="n">oemCalc</span><span class="p">(</span><span class="n">settings</span><span class="o">=</span><span class="n">OptimalEstimationSettings</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s2">&quot;lm&quot;</span><span class="p">,</span> <span class="n">max_iter</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">lm</span><span class="o">=</span><span class="n">damping</span><span class="p">))</span>
+</pre></div>
+</div>
+<p>These are the defaults of <code class="docutils literal notranslate"><span class="pre">LevenbergMarquardtSettings()</span></code>.  They provide a visible
+starting configuration to assess on representative retrievals.  Check
+the forward model, Jacobian, and covariance assumptions before using
+damping changes to address convergence problems.</p>
+<p>The constructor accepts keyword arguments only, so each override states
+what it changes.  <code class="docutils literal notranslate"><span class="pre">print(damping)</span></code> displays all seven names and values;
+<code class="docutils literal notranslate"><span class="pre">damping.describe()</span></code> explains the configured behavior in words.
+The same object works with <code class="docutils literal notranslate"><span class="pre">lm</span></code>, <code class="docutils literal notranslate"><span class="pre">ml</span></code>, <code class="docutils literal notranslate"><span class="pre">lm_cg</span></code>, and <code class="docutils literal notranslate"><span class="pre">ml_cg</span></code>.</p>
+<p>The named controls are:</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Setting name</p></th>
+<th class="head"><p>Meaning</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">initial_damping</span></code></p></td>
+<td><p>Initial damping, at least zero and no greater than the maximum.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">decrease_factor</span></code></p></td>
+<td><p>Divisor when damping is reduced; must be greater than one.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">increase_factor</span></code></p></td>
+<td><p>Multiplier when damping is increased; must be greater than one.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">maximum_damping</span></code></p></td>
+<td><p>Positive maximum damping.  Failure to find an acceptable step at
+this value stops the retrieval.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">damping_threshold</span></code></p></td>
+<td><p>Positive restart value when a step with damping below this value
+fails.  When a proposed decrease would fall below this value,
+damping becomes zero.
+Must not exceed the maximum.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">convergence_damping_limit</span></code></p></td>
+<td><p>Nonnegative upper damping limit for enabling the ordinary
+<code class="docutils literal notranslate"><span class="pre">stop_dx</span></code> criterion.  This refers to the current damping after its
+update, not the lowest value used in an earlier accepted iteration.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">maximum_trials</span></code></p></td>
+<td><p>Positive integer limit on linear-solve trials per outer iteration,
+including stationarity checks. The default is 100.</p></td>
+</tr>
+</tbody>
+</table>
+<p>All entries must be finite.  <code class="docutils literal notranslate"><span class="pre">initial_damping</span></code> and
+<code class="docutils literal notranslate"><span class="pre">convergence_damping_limit</span></code> may be zero; the maximum and threshold must
+be positive.  Both factors must be greater than one.  The initial damping
+and threshold must each be no greater than the maximum.</p>
+<p>Construction and each field edit validate all seven settings immediately.
+An invalid edit raises an error naming the affected setting and leaves
+the object unchanged.  You can also call <code class="docutils literal notranslate"><span class="pre">validate()</span></code> explicitly;
+<code class="docutils literal notranslate"><span class="pre">oemCalc</span></code> checks the values again:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">damping</span><span class="o">.</span><span class="n">initial_damping</span> <span class="o">=</span> <span class="mf">20.0</span>
+<span class="n">damping</span><span class="o">.</span><span class="n">validate</span><span class="p">()</span>
+</pre></div>
+</div>
+<p>For related changes, construct a replacement with the desired keyword
+arguments together.  When editing fields individually, keep each
+intermediate configuration valid.  For example, raise <code class="docutils literal notranslate"><span class="pre">maximum_damping</span></code>
+before setting <code class="docutils literal notranslate"><span class="pre">initial_damping</span></code> above the old maximum:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">damping</span><span class="o">.</span><span class="n">maximum_damping</span> <span class="o">=</span> <span class="mf">1000.0</span>
+<span class="n">damping</span><span class="o">.</span><span class="n">initial_damping</span> <span class="o">=</span> <span class="mf">200.0</span>
+</pre></div>
+</div>
+<section id="how-the-controls-interact">
+<h3>How the controls interact<a class="headerlink" href="#how-the-controls-interact" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">decrease_factor</span></code> is a <strong>divisor</strong>: a value of 2 halves the damping when
+a reduction is made.  Increasing this factor removes damping faster.
+<code class="docutils literal notranslate"><span class="pre">increase_factor</span></code> is a multiplier: a value of 2 doubles the damping
+after rejection, up to the maximum.  Increasing this factor tries more
+strongly damped steps sooner.  A factor of 0.5 is invalid for either setting.</p>
+<p><code class="docutils literal notranslate"><span class="pre">damping_threshold</span></code> has two roles.  A proposed reduction below it sets
+damping to zero, allowing a Gauss–Newton step.  If a step with damping
+below the threshold fails, the next trial restarts at the threshold.
+It is not a minimum damping: an initial value below it is allowed.
+For example, with a threshold of 1 and a decrease factor of 2, successive
+reductions from 10 give 5, 2.5, 1.25, and then 0.  Not every accepted step
+causes a reduction.  The local model must predict the cost change well
+enough, and a step accepted after a rejection keeps the damping used for
+its final trial.</p>
+<p><code class="docutils literal notranslate"><span class="pre">convergence_damping_limit</span></code> gates the ordinary <code class="docutils literal notranslate"><span class="pre">stop_dx</span></code> check.  It
+does not set the accuracy of that check.  The default of zero enables the
+check once damping reaches zero.  A positive limit permits termination
+while damping still constrains the steps; a small damped step can then
+hide a remaining distance to the minimum.  The gate uses the updated
+damping, so a step calculated with damping 10 and then reduced to 5 can
+pass a limit of 5.  The iteration history records this updated value.
+LM can also recognize numerical stationarity using an undamped step,
+independently of this gate.  A step made tiny only by strong damping does
+not establish stationarity.</p>
+<p>Use the behavior of representative retrievals to guide changes:</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 35.0%" />
+<col style="width: 65.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Observation</p></th>
+<th class="head"><p>What to examine or change</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Early trial states are too aggressive.</p></td>
+<td><p>Check the Jacobian and state parameterization, then try increasing
+<code class="docutils literal notranslate"><span class="pre">initial_damping</span></code>.  Damping cannot enforce physical bounds.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Convergence is reported while damping remains large.</p></td>
+<td><p>Check <code class="docutils literal notranslate"><span class="pre">convergence_damping_limit</span></code>.  A value of zero requires
+damping to be removed before the ordinary stopping check is enabled.</p></td>
+</tr>
+<tr class="row-even"><td><p>Useful progress continues at the iteration limit.</p></td>
+<td><p>Increase <code class="docutils literal notranslate"><span class="pre">max_iter</span></code> and compare the final state and costs.
+This increases the outer iteration budget; each LM iteration can
+contain several trial evaluations.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Damping repeatedly reaches its maximum.</p></td>
+<td><p>Inspect the forward model, Jacobian, state parameterization, and
+covariance scales.  If the state is already near the solution,
+<code class="docutils literal notranslate"><span class="pre">stop_dx</span></code> may demand changes below numerical accuracy.
+Raising the maximum alone does not resolve these causes.</p></td>
+</tr>
+</tbody>
+</table>
+<p>Damping controls how the solver approaches a minimum.  The covariance
+matrices define the statistical problem being solved.  Choose them from
+the prior and measurement error models; changing them to cure a convergence
+problem also changes the inferred state and uncertainty.</p>
+</section>
+<section id="storing-settings">
+<h3>Storing settings<a class="headerlink" href="#storing-settings" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">LevenbergMarquardtSettings</span></code> is a named type with printing and
+XML storage. Assign it to <code class="docutils literal notranslate"><span class="pre">OptimalEstimationSettings.lm</span></code>. The default
+configuration contains <code class="docutils literal notranslate"><span class="pre">LevenbergMarquardtSettings()</span></code>. The
+six-element input shorthand remains supported in Python:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">damping</span> <span class="o">=</span> <span class="n">LevenbergMarquardtSettings</span><span class="p">([</span><span class="mi">10</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">])</span>
+<span class="n">ws</span><span class="o">.</span><span class="n">oemCheck</span><span class="p">()</span>
+<span class="n">ws</span><span class="o">.</span><span class="n">oemCalc</span><span class="p">(</span><span class="n">settings</span><span class="o">=</span><span class="n">OptimalEstimationSettings</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s2">&quot;lm&quot;</span><span class="p">,</span> <span class="n">lm</span><span class="o">=</span><span class="p">[</span><span class="mi">10</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">]))</span>
+</pre></div>
+</div>
+<p>The order is <code class="docutils literal notranslate"><span class="pre">initial_damping</span></code>, <code class="docutils literal notranslate"><span class="pre">decrease_factor</span></code>, <code class="docutils literal notranslate"><span class="pre">increase_factor</span></code>,
+<code class="docutils literal notranslate"><span class="pre">maximum_damping</span></code>, <code class="docutils literal notranslate"><span class="pre">damping_threshold</span></code>, <code class="docutils literal notranslate"><span class="pre">convergence_damping_limit</span></code>.
+Exactly six values are required and validated; <code class="docutils literal notranslate"><span class="pre">maximum_trials</span></code> retains its
+default of 100 and can be changed by name. This is a Python-only input
+conversion; neither settings nor diagnostics provide <code class="docutils literal notranslate"><span class="pre">as_vector()</span></code>.</p>
+</section>
+</section>
+<section id="checking-the-result">
+<h2>Checking the result<a class="headerlink" href="#checking-the-result" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">oem_diagnostics</span></code> is an <code class="docutils literal notranslate"><span class="pre">OptimalEstimationDiagnostics</span></code> object. Access
+fields by name, for example <code class="docutils literal notranslate"><span class="pre">ws.oem.diagnostics.status</span></code>.
+It contains the following fields:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Meaning</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">status</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">OptimalEstimationStatus</span></code>: <code class="docutils literal notranslate"><span class="pre">NotRun</span></code>, <code class="docutils literal notranslate"><span class="pre">Converged</span></code>,
+<code class="docutils literal notranslate"><span class="pre">IterationLimit</span></code>, <code class="docutils literal notranslate"><span class="pre">DampingLimit</span></code>, <code class="docutils literal notranslate"><span class="pre">Error</span></code>, or <code class="docutils literal notranslate"><span class="pre">StartCostLimit</span></code>.
+<code class="docutils literal notranslate"><span class="pre">Converged</span></code> also includes LM numerical stationarity.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">initial_cost</span></code></p></td>
+<td><p>Starting total cost, divided by the number of measurements.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">final_cost</span></code></p></td>
+<td><p>Final total cost, divided by the number of measurements.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">measurement_cost</span></code></p></td>
+<td><p>Final measurement contribution to the cost, divided by the number of measurements.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">iterations</span></code></p></td>
+<td><p>Integer number of completed outer iterations, initially zero.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">lm_ga_history</span></code></p></td>
+<td><p>Starting and updated LM damping values.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">errors</span></code></p></td>
+<td><p>Errors and warnings recorded by OEM.</p></td>
+</tr>
+</tbody>
+</table>
+<p>Unavailable costs are NaN.  <code class="docutils literal notranslate"><span class="pre">max_start_cost</span></code> is a limit on the total
+cost at the starting state; its default is infinity.  A value at or below
+zero disables this limit and can skip computation of the starting cost
+for non-LM methods when progress output is off.  It is not an upper bound
+on the final residual.  The <code class="docutils literal notranslate"><span class="pre">li</span></code> variants perform exactly one step and
+can return status <code class="docutils literal notranslate"><span class="pre">IterationLimit</span></code> even for an exact linear solution, because they do not
+take a second step to establish iterative convergence.</p>
+<p><code class="docutils literal notranslate"><span class="pre">stop_dx</span></code> defaults to 0.01 and controls the weighted state-step convergence
+measure described in <a class="reference internal" href="concept.oem.html#sec-oem-convergence"><span class="std std-ref">State-step convergence measures</span></a>.  It does not set a relative
+change in cost or an unweighted state difference.  Lower it for a stricter
+convergence requirement and increase <code class="docutils literal notranslate"><span class="pre">max_iter</span></code> if useful progress continues
+at the iteration limit.</p>
+<p>Near a solution, differences between computed costs can be too small to
+resolve reliably.  LM then checks an undamped step against <code class="docutils literal notranslate"><span class="pre">stop_dx</span></code>
+and the cost’s floating-point resolution.  If both checks establish
+stationarity, it returns status <code class="docutils literal notranslate"><span class="pre">Converged</span></code> without exhausting the damping range.
+An exactly zero gradient also establishes stationarity, including when
+the minimum cost is nonzero.  Very large damping alone cannot pass these
+checks: for example, <code class="docutils literal notranslate"><span class="pre">initial_damping=maximum_damping=1e20</span></code> can return
+status <code class="docutils literal notranslate"><span class="pre">DampingLimit</span></code> with an unchanged state when no acceptable step is found.</p>
+<p>An excessively small <code class="docutils literal notranslate"><span class="pre">stop_dx</span></code> can still demand accuracy beyond the
+forward model or linear solve.  These stationarity checks do not measure
+forward-model noise or establish a global minimum.  Inspect costs,
+residuals, and damping history before increasing the maximum gamma.</p>
+<p><code class="docutils literal notranslate"><span class="pre">oem_diagnostics.lm_ga_history</span></code> records the starting damping and the updated damping
+after each outer iteration, including when <code class="docutils literal notranslate"><span class="pre">display_progress=0</span></code>.
+Unused trailing entries are NaN.  It does not record every rejected trial
+step.  Non-LM methods return an empty history.  Inspect <code class="docutils literal notranslate"><span class="pre">oem_diagnostics.errors</span></code> when
+status <code class="docutils literal notranslate"><span class="pre">Error</span></code> is returned; invalid inputs can also raise an exception before
+iteration starts.</p>
+<p>Convergence establishes a numerical stopping condition.  Also inspect the
+state, structured measurement residuals, and prior departures.  The
+reported costs are normalized by the number of measurements, not by
+residual degrees of freedom, so the final measurement cost need not be one.
+For correlated measurement errors, whiten residuals using a covariance
+factorization, as described in <a class="reference internal" href="concept.oem.html#sec-oem-covariance"><span class="std std-ref">Covariances and coordinates</span></a>.  Dividing each
+channel only by its standard deviation leaves the cross-channel
+correlations in place.</p>
+<p>With <code class="docutils literal notranslate"><span class="pre">clear_matrices=0</span></code>, the gain and averaging kernel help distinguish
+measurement information from prior constraints.  First call
+<a class="reference internal" href="pyarts3.workspace.Workspace.oemAveragingKernelCalc.html#pyarts3.workspace.Workspace.oemAveragingKernelCalc" title="pyarts3.workspace.Workspace.oemAveragingKernelCalc"><code class="xref py py-meth docutils literal notranslate"><span class="pre">oemAveragingKernelCalc()</span></code></a>.
+The contributions to retrieval uncertainty can then be calculated with
+<a class="reference internal" href="pyarts3.workspace.Workspace.oemObservationErrorCalc.html#pyarts3.workspace.Workspace.oemObservationErrorCalc" title="pyarts3.workspace.Workspace.oemObservationErrorCalc"><code class="xref py py-meth docutils literal notranslate"><span class="pre">oemObservationErrorCalc()</span></code></a>
+and <a class="reference internal" href="pyarts3.workspace.Workspace.oemSmoothingErrorCalc.html#pyarts3.workspace.Workspace.oemSmoothingErrorCalc" title="pyarts3.workspace.Workspace.oemSmoothingErrorCalc"><code class="xref py py-meth docutils literal notranslate"><span class="pre">oemSmoothingErrorCalc()</span></code></a>.
+Their mathematical definitions and relation to posterior covariance are in
+<a class="reference internal" href="concept.oem.html#sec-oem-uncertainty"><span class="std std-ref">Gain, averaging kernel, and retrieval uncertainty</span></a>.  The observation contribution alone is not the
+full posterior covariance.  The <a class="reference external" href="https://amt.copernicus.org/articles/13/4393/2020/">overview of uncertainty reporting in
+atmospheric retrievals</a>
+discusses how to report the role of prior information and smoothing in an
+uncertainty budget.</p>
+</section>
+<section id="retrieval-transformations">
+<h2>Retrieval transformations<a class="headerlink" href="#retrieval-transformations" title="Link to this heading"></a></h2>
 <p>ARTS provides built-in retrieval transformations described in
 <a class="reference internal" href="concept.oem.html"><span class="doc">Optimal estimation</span></a>.  Custom
 transformations can be assigned directly to any Jacobian target from Python by
@@ -126,14 +940,253 @@ orthogonal.  The same interface can express bounded and other reversible
 functional transformations.</p>
 <p>See <a class="reference internal" href="concept.oem.html"><span class="doc">Optimal estimation</span></a> for the forward/inverse transformation definitions and
 the Jacobian chain rule used by these operators.</p>
+<section id="direct-measurement-space-solvers">
+<h3>Direct measurement-space solvers<a class="headerlink" href="#direct-measurement-space-solvers" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">li_m</span></code> and <code class="docutils literal notranslate"><span class="pre">gn_m</span></code> assemble and factor an <span class="math notranslate nohighlight">\(m\times m\)</span> matrix, where <span class="math notranslate nohighlight">\(m\)</span> is the
+number of measurements. They use the same measurement-space update as the
+CG variants, with one step for <code class="docutils literal notranslate"><span class="pre">li_m</span></code> and iteration for <code class="docutils literal notranslate"><span class="pre">gn_m</span></code>. Optional
+<code class="docutils literal notranslate"><span class="pre">measurement_vec_normalization</span></code> scales the direct system as well.
+With measurement Jacobian <span class="math notranslate nohighlight">\(\mathbf{J}\)</span>, assembly computes
+<span class="math notranslate nohighlight">\(\mathbf{B}=\mathbf{S}_a\mathbf{J}^{\top}\)</span> once, forms
+<span class="math notranslate nohighlight">\(\mathbf{M}=\mathbf{J}\mathbf{B}+\mathbf{S}_\epsilon\)</span> with matrix-matrix
+operations, and reuses <span class="math notranslate nohighlight">\(\mathbf{B}\)</span> for the state update. This avoids a state-sized
+normal matrix but uses additional <span class="math notranslate nohighlight">\(n\times m\)</span> temporary storage. The CG variants
+retain lazy assembly and are the lower-memory alternative.
+Small <span class="math notranslate nohighlight">\(m\)</span> relative to the state dimension is therefore a useful starting point
+for method choice, not a guarantee of improved runtime. Requested gain-matrix
+output still uses the existing state-space postprocessing, so the complete
+retrieval can retain state-sized costs.</p>
+</section>
+<section id="covariance-storage">
+<h3>Covariance storage<a class="headerlink" href="#covariance-storage" title="Link to this heading"></a></h3>
+<p>Covariance preparation is automatic when calling <code class="docutils literal notranslate"><span class="pre">oemCalc</span></code>; it does not require
+an additional workspace call or a factorization setting. Continue choosing
+<code class="docutils literal notranslate"><span class="pre">method=&quot;lm&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">method=&quot;lm_cg&quot;</span></code> explicitly. Matrix and Sparse are input
+storage choices, not solver choices: a diagonal Matrix can use diagonal
+solves, while a correlated Sparse component without inverse blocks can use dense Cholesky.
+If any inverse blocks are supplied, the current preparation selects the
+inverse-application path for the whole covariance and fills missing component
+inverses. It does not yet mix supplied inverses and Cholesky factors within
+one covariance. In particular,
+<code class="docutils literal notranslate"><span class="pre">oemMeasurementCovmatConstant</span></code> supplies both a sparse diagonal
+covariance and its inverse. LM currently requests explicit prior precision;
+the measurement covariance is where diagonal/factorized solves are most
+useful.</p>
+<p>Without <code class="docutils literal notranslate"><span class="pre">ARTS_HEADLESS</span></code>, the script plots the prior, manipulated starting
+state, fitted states and fitted measurements. Four overlapping marker shapes
+show the equivalent covariance representations for each correlation pattern.</p>
+</section>
+<section id="identifying-the-state-coordinates-in-an-information-report">
+<h3>Identifying the state coordinates in an information report<a class="headerlink" href="#identifying-the-state-coordinates-in-an-information-report" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">pyarts3.retrieval.information_from_workspace(ws)</span></code> uses <code class="docutils literal notranslate"><span class="pre">jac_targets</span></code> to
+label the state coordinates, for example <code class="docutils literal notranslate"><span class="pre">atm.H2O[0]</span></code>. It uses each target’s
+<code class="docutils literal notranslate"><span class="pre">x_start</span></code> and <code class="docutils literal notranslate"><span class="pre">x_size</span></code>, not the order of target categories. The printed
+report also lists field slices such as <code class="docutils literal notranslate"><span class="pre">x[0:3]:</span> <span class="pre">atm.H2O</span> <span class="pre">(3</span> <span class="pre">entries)</span></code>.
+<code class="docutils literal notranslate"><span class="pre">report.state_blocks</span></code> contains immutable <code class="docutils literal notranslate"><span class="pre">(name,</span> <span class="pre">start,</span> <span class="pre">size)</span></code> tuples;
+<code class="docutils literal notranslate"><span class="pre">report.state_labels</span></code> contains one label per Jacobian column. Small-state
+uncertainty plots use these labels automatically.</p>
+<p>The index in a field label is its flattened target index, not an altitude.
+Keys alone do not specify units or logarithmic/relative state transformations.
+Supply <code class="docutils literal notranslate"><span class="pre">state_labels=[...]</span></code> when more specific per-coordinate labels are
+needed. Missing metadata retains generic <code class="docutils literal notranslate"><span class="pre">x[i]</span></code> labels; target ranges outside
+the Jacobian columns are rejected rather than attaching misleading names.
+The function does not finalize targets, run an agenda or modify the workspace.</p>
+</section>
+<section id="reducedoem">
+<h3>ReducedOEM<a class="headerlink" href="#reducedoem" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">oemCalcReduced</span></code> runs the forward model at full size and reduces the state and
+measurement coordinates used by the solver. Both matrices must be supplied:
+<code class="docutils literal notranslate"><span class="pre">model_state_basis_mat</span></code> has full-state rows and reduced-state columns;
+<code class="docutils literal notranslate"><span class="pre">measurement_basis_mat</span></code> has reduced-measurement rows and full-measurement
+columns. Their columns and rows, respectively, must be linearly independent.
+Their normalization is arbitrary: ReducedOEM transforms both covariances.
+They can be stored as workspace variables or passed explicitly.</p>
+<p>Given a current full Jacobian and the covariances, prepare the full bases,
+then choose which modes to retain:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Uses measurement_jac, model_state_covmat and measurement_vec_error_covmat</span>
+<span class="n">ws</span><span class="o">.</span><span class="n">oemBasisCalc</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">ws</span><span class="o">.</span><span class="n">oem</span><span class="o">.</span><span class="n">basis_singular_values</span><span class="p">)</span>
+<span class="n">ws</span><span class="o">.</span><span class="n">oemBasisReduce</span><span class="p">(</span><span class="n">max_lost_information_bits</span><span class="o">=</span><span class="mf">0.01</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">ws</span><span class="o">.</span><span class="n">oem</span><span class="o">.</span><span class="n">basis_lost_dofs</span><span class="p">,</span> <span class="n">ws</span><span class="o">.</span><span class="n">oem</span><span class="o">.</span><span class="n">basis_lost_information_bits</span><span class="p">)</span>
+<span class="n">ws</span><span class="o">.</span><span class="n">oem</span><span class="o">.</span><span class="n">model_state_vec</span> <span class="o">=</span> <span class="p">[]</span>  <span class="c1"># Start at the prior</span>
+<span class="n">ws</span><span class="o">.</span><span class="n">oemCheck</span><span class="p">()</span>
+<span class="n">ws</span><span class="o">.</span><span class="n">oemCalcReduced</span><span class="p">(</span><span class="n">settings</span><span class="o">=</span><span class="s2">&quot;lm&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">oemBasisCalc</span></code> sets <code class="docutils literal notranslate"><span class="pre">model_state_basis_mat</span></code>,
+<code class="docutils literal notranslate"><span class="pre">measurement_basis_mat</span></code> and <code class="docutils literal notranslate"><span class="pre">oem_basis_singular_values</span></code>. It requires
+only the Jacobian and covariances; it does not run a forward agenda or need
+a measurement vector. With <code class="docutils literal notranslate"><span class="pre">full_matrices=1</span></code> (the default), both full bases are square and include all null-space
+directions. This step only changes coordinates and loses no information.
+The state basis reconstructs the full prior covariance when multiplied by
+its transpose. For the measurement covariance, it is the inverse basis
+times its inverse transpose that reconstructs the original covariance.</p>
+<p>Use <code class="docutils literal notranslate"><span class="pre">oemBasisCalc(full_matrices=0)</span></code> to keep only <span class="math notranslate nohighlight">\(\min(m,n)\)</span> modes
+in each basis. This avoids a dense measurement-square basis when there are
+many more measurements than states. It omits extra null-space directions of
+the supplied Jacobian. If there are more states than measurements, the state
+basis no longer reconstructs the entire prior covariance: omitted directions
+retain prior uncertainty. Nonlinear sensitivity can change, so assess this
+reduction at representative states.</p>
+<p><code class="docutils literal notranslate"><span class="pre">oemBasisReduce</span></code> retains leading columns and rows in place in
+<code class="docutils literal notranslate"><span class="pre">model_state_basis_mat</span></code> and <code class="docutils literal notranslate"><span class="pre">measurement_basis_mat</span></code>. The example discards
+at most 0.01 bits of total local Gaussian information, choosing the smallest
+retained rank that meets the budget. Both transformed covariances are identity
+matrices. The two loss outputs report actual discarded DOFS and bits, also
+when choosing an explicit rank.</p>
+<p>Selection overwrites both basis matrices, while preserving the full spectrum
+for reporting total information loss. Further calls can remove more modes.
+To restore removed modes, restore saved copies of both matrices or rerun
+<code class="docutils literal notranslate"><span class="pre">oemBasisCalc</span></code>. Keep the spectrum and both bases from the same
+decomposition together.</p>
+<p>Calling <code class="docutils literal notranslate"><span class="pre">ws.oemBasisReduce()</span></code> removes only modes with zero computed
+information. Tiny nonzero values caused by roundoff require a positive
+budget. Individual zero entries in a covariance or Jacobian do not identify
+redundant directions: correlations can mix coordinates, and even a matrix
+without zero entries can have a null space.</p>
+<p>Use <code class="docutils literal notranslate"><span class="pre">max_lost_dofs</span></code> to limit the total discarded DOFS instead, or supply
+both limits to require both. These are absolute totals over all discarded
+modes, not per-mode thresholds or percentages. A value of -1 leaves a
+limit unset. With both unset, the information-bit budget is zero.</p>
+<p>An explicit <code class="docutils literal notranslate"><span class="pre">rank=r</span></code> retains exactly <code class="docutils literal notranslate"><span class="pre">r</span></code> leading state modes, from 1
+through the full state size. It cannot be combined with loss limits. The
+default <code class="docutils literal notranslate"><span class="pre">rank=-1</span></code> enables automatic selection. At least one coefficient
+is retained even when all modes are uninformative, because <code class="docutils literal notranslate"><span class="pre">oemCalcReduced</span></code>
+requires a nonempty state. The measurement basis retains the smaller of
+the selected rank and the measurement count. Inspect
+<code class="docutils literal notranslate"><span class="pre">ws.oem.model_state_basis_mat.shape[1]</span></code> for the selected rank.</p>
+<p>For no reduction of either dimension, call <code class="docutils literal notranslate"><span class="pre">oemCalcReduced</span></code> directly after
+<code class="docutils literal notranslate"><span class="pre">oemBasisCalc</span></code>, without calling <code class="docutils literal notranslate"><span class="pre">oemBasisReduce</span></code>.</p>
+<p>Selecting the full state rank through <code class="docutils literal notranslate"><span class="pre">oemBasisReduce</span></code> can still
+remove measurement null-space rows when there are more measurements than
+states. The matrices before selection also retain those rows.</p>
+<p>The Jacobian must use the same state coordinates and measurement units as
+the covariances. Bases are computed at that Jacobian’s linearization point
+and stay fixed during the retrieval. Recompute them after changing the
+covariances or choosing a different linearization point. Basis signs are
+arbitrary; compare the represented subspaces or retrieval results rather
+than individual signs.</p>
+<p>Diagonal measurement covariances remain inexpensive to factor. Correlated
+components are factored separately. Saving complete bases requires dense
+state-square and measurement-square matrices, as well as the whitened
+Jacobian and SVD working storage. There is no configured allocation cutoff.
+Selection replaces the basis matrices with their retained columns and rows,
+reducing subsequent OEM storage and work. Retain separate copies yourself if
+you need to restore removed modes without repeating the decomposition.</p>
+<p>The Python information report also generates both bases and describes the
+local information retained and discarded:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="n">report</span> <span class="o">=</span> <span class="n">pyarts3</span><span class="o">.</span><span class="n">retrieval</span><span class="o">.</span><span class="n">information_from_workspace</span><span class="p">(</span><span class="n">ws</span><span class="p">)</span>
+<span class="n">reduction</span> <span class="o">=</span> <span class="n">report</span><span class="o">.</span><span class="n">reduction</span><span class="p">(</span><span class="n">rank</span><span class="o">=</span><span class="n">r</span><span class="p">)</span>
+<span class="n">ws</span><span class="o">.</span><span class="n">oem</span><span class="o">.</span><span class="n">model_state_vec</span> <span class="o">=</span> <span class="p">[]</span>  <span class="c1"># Start at the prior</span>
+<span class="n">ws</span><span class="o">.</span><span class="n">oem</span><span class="o">.</span><span class="n">model_state_basis_mat</span> <span class="o">=</span> <span class="n">reduction</span><span class="o">.</span><span class="n">model_state_basis_mat</span>
+<span class="n">ws</span><span class="o">.</span><span class="n">oem</span><span class="o">.</span><span class="n">measurement_basis_mat</span> <span class="o">=</span> <span class="n">reduction</span><span class="o">.</span><span class="n">measurement_basis_mat</span>
+<span class="n">ws</span><span class="o">.</span><span class="n">oemCheck</span><span class="p">()</span>
+<span class="n">ws</span><span class="o">.</span><span class="n">oemCalcReduced</span><span class="p">(</span><span class="n">settings</span><span class="o">=</span><span class="s2">&quot;lm&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Alternatively select the smallest rank meeting an information-loss budget at
+the report’s linearization point:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="n">reduction</span> <span class="o">=</span> <span class="n">report</span><span class="o">.</span><span class="n">reduction</span><span class="p">(</span><span class="n">max_lost_dofs</span><span class="o">=</span><span class="mf">0.05</span><span class="p">,</span> <span class="n">max_lost_information_bits</span><span class="o">=</span><span class="mf">0.01</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">reduction</span><span class="p">)</span>  <span class="c1"># Rank and discarded DOFS/bits</span>
+</pre></div>
+</div>
+<p>Assign <code class="docutils literal notranslate"><span class="pre">reduction.model_state_basis_mat</span></code> and
+<code class="docutils literal notranslate"><span class="pre">reduction.measurement_basis_mat</span></code> to the corresponding members of <code class="docutils literal notranslate"><span class="pre">ws.oem</span></code>. With arrays already
+available outside a workspace, use
+<code class="docutils literal notranslate"><span class="pre">pyarts3.retrieval.information(J,</span> <span class="pre">Sa,</span> <span class="pre">Se).reduction(rank=r)</span></code>.</p>
+<p>These budgets are absolute DOFS and bits, not percentages. With two budgets,
+both must be satisfied. At least one state column and one measurement row
+are retained even when all modes are uninformative. Zero loss allows
+discarding only zero-information modes in the computed spectrum.</p>
+<p>DOFS is a sum of fractional mode contributions, not a count of modes. For
+example, 100 modes each contributing 0.01 DOFS have total DOFS 1, but retaining
+90 percent requires 90 modes. Avoid choosing rank by rounding total DOFS.</p>
+<p>The helper’s measurement reduction combines and noise-whitens channels.
+To reduce only the state, supply an identity measurement matrix instead:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="n">ws</span><span class="o">.</span><span class="n">oem</span><span class="o">.</span><span class="n">model_state_basis_mat</span> <span class="o">=</span> <span class="n">reduction</span><span class="o">.</span><span class="n">model_state_basis_mat</span>
+<span class="n">ws</span><span class="o">.</span><span class="n">oem</span><span class="o">.</span><span class="n">measurement_basis_mat</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">ws</span><span class="o">.</span><span class="n">oem</span><span class="o">.</span><span class="n">measurement_vec</span><span class="p">))</span>
+<span class="n">ws</span><span class="o">.</span><span class="n">oemCheck</span><span class="p">()</span>
+<span class="n">ws</span><span class="o">.</span><span class="n">oemCalcReduced</span><span class="p">(</span><span class="n">settings</span><span class="o">=</span><span class="s2">&quot;lm&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Conversely, an identity state matrix leaves the state dimension unchanged.
+Rows of an identity measurement matrix can select physical channels, but
+channel selection can lose information that weighted combinations retain.
+The measurement covariance is transformed with the same matrix, including
+correlations between channels.</p>
+<p>Measurement reduction forms signed weighted combinations of channels;
+it does not crop the frequency grid. <code class="docutils literal notranslate"><span class="pre">oemCalcReduced</span></code> still
+computes the full forward spectrum and Jacobian on every required agenda
+call, then projects them. Its measurement reduction saves solver work;
+skipping far-wing radiative-transfer calculations would require a separate
+change to the sensor or frequency grid. Full measurement outputs remain
+available after the retrieval.</p>
+<p>All OEM method choices remain available. An explicit starting state must lie
+in the affine subspace through the prior. Optional normalization vectors
+refer to the reduced dimensions; the usual OEM method restrictions apply.
+The reduction matrices remain fixed during the call. A reduction chosen at
+one state can become unsuitable for a strongly nonlinear problem.</p>
+<p>State, fit, Jacobian and gain outputs retain their full dimensions.
+The physical agenda uses the real, full model-state targets. Full Jacobians
+are computed before projection, so this saves solver work but does not reduce
+Jacobian construction or storage. Input fit/Jacobian caches, if supplied,
+must describe the starting state, as for OEM.</p>
+<p>Diagnostic initial/final costs and <code class="docutils literal notranslate"><span class="pre">max_start_cost</span></code> use the original
+measurements, covariances and measurement count, including discarded
+residuals. Convergence and iteration progress use the reduced objective.
+Consequently, a converged reduced retrieval can still have a large full
+measurement cost.</p>
+<p><code class="docutils literal notranslate"><span class="pre">reduction.posterior_covariance()</span></code> reconstructs the full-state covariance
+of the truncated local linear model, preserving discarded prior uncertainty.
+It allocates a full square matrix and uses the report’s original Jacobian,
+not a subsequently retrieved nonlinear state. For the helper’s matched
+singular-mode reductions in a linear problem this agrees with the sum of the
+workspace smoothing-error and observation-error covariance contributions.
+For arbitrary reductions that error sum can also include coupling from
+discarded modes; see <a class="reference internal" href="concept.oem.html#sec-reduced-oem"><span class="std std-ref">Reduced optimal estimation</span></a>.</p>
+<section id="measurement-only-grouping">
+<h4>Measurement-only grouping<a class="headerlink" href="#measurement-only-grouping" title="Link to this heading"></a></h4>
+<p><code class="docutils literal notranslate"><span class="pre">oemMeasurementBasisCalc</span></code> creates only <code class="docutils literal notranslate"><span class="pre">measurement_basis_mat</span></code>, using
+the current Jacobian and measurement error covariance. It automatically groups
+channels whose complete Jacobian rows are proportional, including opposite
+signs. Matching one parameter’s derivative is insufficient when other
+parameters are retrieved. Matching is exact after row normalization; similar
+but distinct sensitivities remain separate.</p>
+<p>For diagonal measurement noise the result uses sparse storage, combining
+channels according to their sensitivities and noise variances. Repeated
+observations still contribute their extra precision. With correlated noise,
+the covariance solve may produce a dense projection. Use an identity
+<code class="docutils literal notranslate"><span class="pre">model_state_basis_mat</span></code> with <code class="docutils literal notranslate"><span class="pre">oemCalcReduced</span></code> to keep the full state.</p>
+<p>Both <code class="docutils literal notranslate"><span class="pre">model_state_basis_mat</span></code> and <code class="docutils literal notranslate"><span class="pre">measurement_basis_mat</span></code> hold a
+<code class="docutils literal notranslate"><span class="pre">BlockMatrix</span></code>, accepting dense <code class="docutils literal notranslate"><span class="pre">Matrix</span></code> or <code class="docutils literal notranslate"><span class="pre">Sparse</span></code> input. The
+<code class="docutils literal notranslate"><span class="pre">is_sparse</span></code> property reports the storage type and
+<code class="docutils literal notranslate"><span class="pre">shape</span></code> inspects dimensions without converting the data. For a sparse result,
+<code class="docutils literal notranslate"><span class="pre">matrix.tocsr()</span></code> exposes SciPy sparse data; conversion to a NumPy array
+explicitly allocates dense storage.</p>
+<p>These groups preserve the supplied linear model’s retrieval information.
+They can retain more measurements than the SVD method because general linear
+dependencies between different sensitivity directions are not combined.
+An all-zero group is retained as one measurement. No state modes, singular
+spectrum or loss outputs are generated; <code class="docutils literal notranslate"><span class="pre">oemBasisReduce</span></code> applies to
+the SVD outputs, not to these groups. Recalculate after changing the noise
+covariance or the Jacobian used for grouping. A fixed grouping remains a
+local approximation for nonlinear retrievals.</p>
+<p>Sparse state bases are useful for selecting state components or interpolating
+from a smaller state grid. An exact identity state basis reuses the original
+prior covariance. Sparse bases with diagonal priors also avoid dense state
+projection products; a general correlated prior can still require dense
+preparation and a dense reduced covariance.</p>
+</section>
+</section>
+</section>
 </section>
 
 
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="user.surface_emissivity.html" class="btn btn-neutral float-left" title="Empirical microwave surface emissivity" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="user.disort.html" class="btn btn-neutral float-right" title="DISORT input and output conventions" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="user.sensors.html" class="btn btn-neutral float-left" title="Sensor description" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="user.tmatrix.html" class="btn btn-neutral float-right" title="T-matrix interface" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

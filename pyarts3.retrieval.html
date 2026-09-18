@@ -1,0 +1,470 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link href="_static/favicon-16x16.png" sizes="16x16" rel="icon" type="image/png">
+    <link href="_static/favicon-32x32.png" sizes="32x32" rel="icon" type="image/png">
+    <link rel="apple-touch-icon" sizes="180x180" href="_static/apple-touch-icon.png" type="image/png">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>pyarts3.retrieval &mdash; ARTS 3.0.0dev11 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="_static/plot_directive.css" />
+      <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=73457b95" />
+
+  
+    <link rel="canonical" href="https://atmtools.github.io/arts-docs-master/pyarts3.retrieval.html" />
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=0f9bcd94"></script>
+      <script src="_static/doctools.js?v=9bcbadda"></script>
+      <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="_static/copybutton.js?v=f281be69"></script>
+      <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+      <script>window.MathJax = {"loader": {"load": ["[tex]/boldsymbol"]}, "tex": {"inlineMath": [["$", "$"], ["\\(", "\\)"]], "processEscapes": true, "packages": {"[+]": ["boldsymbol"]}}, "options": {"ignoreHtmlClass": "tex2jax_ignore|mathjax_ignore|document", "processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="author" title="About these documents" href="about.html" />
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="pyarts3.utils" href="pyarts3.utils.html" />
+    <link rel="prev" title="pyarts3.recipe" href="pyarts3.recipe.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html">
+            
+              <img src="_static/arts-logo-light-bg.svg" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="about.html">About</a></li>
+<li class="toctree-l1"><a class="reference internal" href="installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples.html">Examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="users.html">Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="workspace.html">The Workspace</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="pyarts3.html">API Reference</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="pyarts3.arts.html">pyarts3.arts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pyarts3.data.html">pyarts3.data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pyarts3.gui.html">pyarts3.gui</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pyarts3.hitran.html">pyarts3.hitran</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pyarts3.math.html">pyarts3.math</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pyarts3.plots.html">pyarts3.plots</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pyarts3.recipe.html">pyarts3.recipe</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">pyarts3.retrieval</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#pyarts3.retrieval.InformationReport"><code class="docutils literal notranslate"><span class="pre">InformationReport</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#pyarts3.retrieval.InformationReport.__init__"><code class="docutils literal notranslate"><span class="pre">InformationReport.__init__()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#pyarts3.retrieval.InformationReport.degrees_of_freedom"><code class="docutils literal notranslate"><span class="pre">InformationReport.degrees_of_freedom</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#pyarts3.retrieval.InformationReport.describe"><code class="docutils literal notranslate"><span class="pre">InformationReport.describe()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#pyarts3.retrieval.InformationReport.information_bits"><code class="docutils literal notranslate"><span class="pre">InformationReport.information_bits</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#pyarts3.retrieval.InformationReport.innovation_chi_square"><code class="docutils literal notranslate"><span class="pre">InformationReport.innovation_chi_square</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#pyarts3.retrieval.InformationReport.innovation_expected_mean"><code class="docutils literal notranslate"><span class="pre">InformationReport.innovation_expected_mean</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#pyarts3.retrieval.InformationReport.measurement_correlation_condition"><code class="docutils literal notranslate"><span class="pre">InformationReport.measurement_correlation_condition</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#pyarts3.retrieval.InformationReport.measurement_modes"><code class="docutils literal notranslate"><span class="pre">InformationReport.measurement_modes</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#pyarts3.retrieval.InformationReport.mode_variance_reduction"><code class="docutils literal notranslate"><span class="pre">InformationReport.mode_variance_reduction</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#pyarts3.retrieval.InformationReport.plot"><code class="docutils literal notranslate"><span class="pre">InformationReport.plot()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#pyarts3.retrieval.InformationReport.posterior_standard_deviation"><code class="docutils literal notranslate"><span class="pre">InformationReport.posterior_standard_deviation</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#pyarts3.retrieval.InformationReport.prior_correlation_condition"><code class="docutils literal notranslate"><span class="pre">InformationReport.prior_correlation_condition</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#pyarts3.retrieval.InformationReport.prior_standard_deviation"><code class="docutils literal notranslate"><span class="pre">InformationReport.prior_standard_deviation</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#pyarts3.retrieval.InformationReport.reduction"><code class="docutils literal notranslate"><span class="pre">InformationReport.reduction()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#pyarts3.retrieval.InformationReport.singular_values"><code class="docutils literal notranslate"><span class="pre">InformationReport.singular_values</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#pyarts3.retrieval.InformationReport.state_blocks"><code class="docutils literal notranslate"><span class="pre">InformationReport.state_blocks</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#pyarts3.retrieval.InformationReport.state_labels"><code class="docutils literal notranslate"><span class="pre">InformationReport.state_labels</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#pyarts3.retrieval.InformationReport.state_modes"><code class="docutils literal notranslate"><span class="pre">InformationReport.state_modes</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#pyarts3.retrieval.InformationReport.variance_reduction"><code class="docutils literal notranslate"><span class="pre">InformationReport.variance_reduction</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#pyarts3.retrieval.ReductionReport"><code class="docutils literal notranslate"><span class="pre">ReductionReport</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#pyarts3.retrieval.ReductionReport.__init__"><code class="docutils literal notranslate"><span class="pre">ReductionReport.__init__()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#pyarts3.retrieval.ReductionReport.discarded_degrees_of_freedom"><code class="docutils literal notranslate"><span class="pre">ReductionReport.discarded_degrees_of_freedom</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#pyarts3.retrieval.ReductionReport.discarded_information_bits"><code class="docutils literal notranslate"><span class="pre">ReductionReport.discarded_information_bits</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#pyarts3.retrieval.ReductionReport.measurement_basis_mat"><code class="docutils literal notranslate"><span class="pre">ReductionReport.measurement_basis_mat</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#pyarts3.retrieval.ReductionReport.model_state_basis_mat"><code class="docutils literal notranslate"><span class="pre">ReductionReport.model_state_basis_mat</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#pyarts3.retrieval.ReductionReport.posterior_covariance"><code class="docutils literal notranslate"><span class="pre">ReductionReport.posterior_covariance()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#pyarts3.retrieval.ReductionReport.rank"><code class="docutils literal notranslate"><span class="pre">ReductionReport.rank</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#pyarts3.retrieval.ReductionReport.retained_degrees_of_freedom"><code class="docutils literal notranslate"><span class="pre">ReductionReport.retained_degrees_of_freedom</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#pyarts3.retrieval.ReductionReport.retained_information_bits"><code class="docutils literal notranslate"><span class="pre">ReductionReport.retained_information_bits</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#pyarts3.retrieval.information"><code class="docutils literal notranslate"><span class="pre">information()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#pyarts3.retrieval.information_from_workspace"><code class="docutils literal notranslate"><span class="pre">information_from_workspace()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#pyarts3.retrieval._CovarianceFactor"><code class="docutils literal notranslate"><span class="pre">_CovarianceFactor</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="pyarts3.utils.html">pyarts3.utils</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pyarts3.spectroscopy.html">pyarts3.spectroscopy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pyarts3.workspace.html">pyarts3.workspace</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pyarts3.xml.html">pyarts3.xml</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="devs.html">For Developers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="indices.html">Indices</a></li>
+<li class="toctree-l1"><a class="reference internal" href="bibliography.html">Bibliography</a></li>
+<li class="toctree-l1"><a class="reference internal" href="contact.html">Contact</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">ARTS</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="pyarts3.html">API Reference</a></li>
+      <li class="breadcrumb-item active">pyarts3.retrieval</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/pyarts3.retrieval.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="pyarts3-retrieval">
+<h1>pyarts3.retrieval<a class="headerlink" href="#pyarts3-retrieval" title="Link to this heading"></a></h1>
+<p>For examples and interpretation, see <a class="reference internal" href="user.oem.html#sec-user-oem-information"><span class="std std-ref">Correlating temperature and log-water on the same grid</span></a>.
+The mathematical definitions are in <a class="reference internal" href="concept.oem.html#sec-oem-information"><span class="std std-ref">Information carried by the measurements</span></a>.</p>
+<p id="module-pyarts3.retrieval">Covariance checks and local information analysis before or after OEM.</p>
+<p>The information spectrum follows Nesser et al. (2021), Sect. 2.2,
+<a class="reference external" href="https://doi.org/10.5194/amt-14-5521-2021">https://doi.org/10.5194/amt-14-5521-2021</a>. These functions neither execute an
+agenda nor change a workspace, its covariance matrices, or its settings.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="pyarts3.retrieval.InformationReport">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">pyarts3.retrieval.</span></span><span class="sig-name descname"><span class="pre">InformationReport</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">singular_values</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">mode_variance_reduction</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">degrees_of_freedom</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3.11/library/functions.html#float" title="(in Python v3.11)"><span class="pre">float</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">information_bits</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3.11/library/functions.html#float" title="(in Python v3.11)"><span class="pre">float</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">prior_standard_deviation</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">posterior_standard_deviation</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">variance_reduction</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">state_modes</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">measurement_modes</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">state_labels</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#tuple" title="(in Python v3.11)"><span class="pre">tuple</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#str" title="(in Python v3.11)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">prior_correlation_condition</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3.11/library/functions.html#float" title="(in Python v3.11)"><span class="pre">float</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">measurement_correlation_condition</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3.11/library/functions.html#float" title="(in Python v3.11)"><span class="pre">float</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">innovation_chi_square</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3.11/library/functions.html#float" title="(in Python v3.11)"><span class="pre">float</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3.11/library/constants.html#None" title="(in Python v3.11)"><span class="pre">None</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">innovation_expected_mean</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3.11/library/functions.html#int" title="(in Python v3.11)"><span class="pre">int</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3.11/library/constants.html#None" title="(in Python v3.11)"><span class="pre">None</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">_noise</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#pyarts3.retrieval._CovarianceFactor" title="pyarts3.retrieval._CovarianceFactor"><span class="pre">_CovarianceFactor</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">state_blocks</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#tuple" title="(in Python v3.11)"><span class="pre">tuple</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#tuple" title="(in Python v3.11)"><span class="pre">tuple</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#str" title="(in Python v3.11)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3.11/library/functions.html#int" title="(in Python v3.11)"><span class="pre">int</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3.11/library/functions.html#int" title="(in Python v3.11)"><span class="pre">int</span></a><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">()</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/pyarts3/retrieval.html#InformationReport"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pyarts3.retrieval.InformationReport" title="Link to this definition"></a></dt>
+<dd><p>Snapshot of information implied by a Jacobian and assumed covariances.</p>
+<p>Reports compare and hash by object identity; compare their arrays explicitly
+when checking numerical agreement. All arrays are independent, read-only
+snapshots. <code class="docutils literal notranslate"><span class="pre">singular_values</span></code> has
+one entry per state mode, including unobserved null modes. Columns of
+<code class="docutils literal notranslate"><span class="pre">state_modes</span></code> are perturbations in the supplied state coordinates:
+<code class="docutils literal notranslate"><span class="pre">state_modes</span> <span class="pre">&#64;</span> <span class="pre">state_modes.T</span></code> equals the prior covariance. Mode signs
+and bases within repeated singular values are not unique.</p>
+<p><code class="docutils literal notranslate"><span class="pre">measurement_modes</span></code> contains the left singular vectors in whitened
+measurement coordinates, not physical measurement units. Its number of
+columns is the smaller of the measurement and state dimensions.</p>
+<p>Standard deviations and marginal <code class="docutils literal notranslate"><span class="pre">variance_reduction</span></code> refer to the
+original state coordinates. <code class="docutils literal notranslate"><span class="pre">mode_variance_reduction</span></code> refers to the
+independent prior-normalized modes. Correlated priors can improve a
+parameter indirectly through information about other parameters.</p>
+<p><code class="docutils literal notranslate"><span class="pre">state_labels</span></code> identify individual state coordinates. Workspace reports
+also include <code class="docutils literal notranslate"><span class="pre">state_blocks</span></code> tuples of (field name, x_start, x_size).
+These indices describe flattened retrieval coordinates, not physical grids.</p>
+<p>Innovation statistics are present only when both measurements and an
+explicit prior prediction were supplied. Their interpretation assumes
+independent Gaussian prior and observation errors and a valid linear
+approximation around the prior.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="pyarts3.retrieval.InformationReport.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">singular_values</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">mode_variance_reduction</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">degrees_of_freedom</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3.11/library/functions.html#float" title="(in Python v3.11)"><span class="pre">float</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">information_bits</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3.11/library/functions.html#float" title="(in Python v3.11)"><span class="pre">float</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">prior_standard_deviation</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">posterior_standard_deviation</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">variance_reduction</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">state_modes</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">measurement_modes</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">state_labels</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#tuple" title="(in Python v3.11)"><span class="pre">tuple</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#str" title="(in Python v3.11)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">prior_correlation_condition</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3.11/library/functions.html#float" title="(in Python v3.11)"><span class="pre">float</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">measurement_correlation_condition</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3.11/library/functions.html#float" title="(in Python v3.11)"><span class="pre">float</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">innovation_chi_square</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3.11/library/functions.html#float" title="(in Python v3.11)"><span class="pre">float</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3.11/library/constants.html#None" title="(in Python v3.11)"><span class="pre">None</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">innovation_expected_mean</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3.11/library/functions.html#int" title="(in Python v3.11)"><span class="pre">int</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3.11/library/constants.html#None" title="(in Python v3.11)"><span class="pre">None</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">_noise</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#pyarts3.retrieval._CovarianceFactor" title="pyarts3.retrieval._CovarianceFactor"><span class="pre">_CovarianceFactor</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">state_blocks</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#tuple" title="(in Python v3.11)"><span class="pre">tuple</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#tuple" title="(in Python v3.11)"><span class="pre">tuple</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#str" title="(in Python v3.11)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3.11/library/functions.html#int" title="(in Python v3.11)"><span class="pre">int</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3.11/library/functions.html#int" title="(in Python v3.11)"><span class="pre">int</span></a><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">()</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3.11/library/constants.html#None" title="(in Python v3.11)"><span class="pre">None</span></a></span></span><a class="headerlink" href="#pyarts3.retrieval.InformationReport.__init__" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="pyarts3.retrieval.InformationReport.degrees_of_freedom">
+<span class="sig-name descname"><span class="pre">degrees_of_freedom</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3.11/library/functions.html#float" title="(in Python v3.11)"><span class="pre">float</span></a></em><a class="headerlink" href="#pyarts3.retrieval.InformationReport.degrees_of_freedom" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pyarts3.retrieval.InformationReport.describe">
+<span class="sig-name descname"><span class="pre">describe</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">max_states</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">10</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/pyarts3/retrieval.html#InformationReport.describe"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pyarts3.retrieval.InformationReport.describe" title="Link to this definition"></a></dt>
+<dd><p>Explain the report, showing at most <code class="docutils literal notranslate"><span class="pre">max_states</span></code> state entries.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="pyarts3.retrieval.InformationReport.information_bits">
+<span class="sig-name descname"><span class="pre">information_bits</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3.11/library/functions.html#float" title="(in Python v3.11)"><span class="pre">float</span></a></em><a class="headerlink" href="#pyarts3.retrieval.InformationReport.information_bits" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="pyarts3.retrieval.InformationReport.innovation_chi_square">
+<span class="sig-name descname"><span class="pre">innovation_chi_square</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3.11/library/functions.html#float" title="(in Python v3.11)"><span class="pre">float</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3.11/library/constants.html#None" title="(in Python v3.11)"><span class="pre">None</span></a></em><a class="headerlink" href="#pyarts3.retrieval.InformationReport.innovation_chi_square" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="pyarts3.retrieval.InformationReport.innovation_expected_mean">
+<span class="sig-name descname"><span class="pre">innovation_expected_mean</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3.11/library/functions.html#int" title="(in Python v3.11)"><span class="pre">int</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3.11/library/constants.html#None" title="(in Python v3.11)"><span class="pre">None</span></a></em><a class="headerlink" href="#pyarts3.retrieval.InformationReport.innovation_expected_mean" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="pyarts3.retrieval.InformationReport.measurement_correlation_condition">
+<span class="sig-name descname"><span class="pre">measurement_correlation_condition</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3.11/library/functions.html#float" title="(in Python v3.11)"><span class="pre">float</span></a></em><a class="headerlink" href="#pyarts3.retrieval.InformationReport.measurement_correlation_condition" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="pyarts3.retrieval.InformationReport.measurement_modes">
+<span class="sig-name descname"><span class="pre">measurement_modes</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a></em><a class="headerlink" href="#pyarts3.retrieval.InformationReport.measurement_modes" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="pyarts3.retrieval.InformationReport.mode_variance_reduction">
+<span class="sig-name descname"><span class="pre">mode_variance_reduction</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a></em><a class="headerlink" href="#pyarts3.retrieval.InformationReport.mode_variance_reduction" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pyarts3.retrieval.InformationReport.plot">
+<span class="sig-name descname"><span class="pre">plot</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/pyarts3/retrieval.html#InformationReport.plot"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pyarts3.retrieval.InformationReport.plot" title="Link to this definition"></a></dt>
+<dd><p>Return <code class="docutils literal notranslate"><span class="pre">(figure,</span> <span class="pre">axes)</span></code> with mode and state uncertainty diagnostics.</p>
+<p>Both panels are dimensionless, so quantities with different physical
+units can be compared. This does not call <code class="docutils literal notranslate"><span class="pre">matplotlib.pyplot.show</span></code>.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="pyarts3.retrieval.InformationReport.posterior_standard_deviation">
+<span class="sig-name descname"><span class="pre">posterior_standard_deviation</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a></em><a class="headerlink" href="#pyarts3.retrieval.InformationReport.posterior_standard_deviation" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="pyarts3.retrieval.InformationReport.prior_correlation_condition">
+<span class="sig-name descname"><span class="pre">prior_correlation_condition</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3.11/library/functions.html#float" title="(in Python v3.11)"><span class="pre">float</span></a></em><a class="headerlink" href="#pyarts3.retrieval.InformationReport.prior_correlation_condition" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="pyarts3.retrieval.InformationReport.prior_standard_deviation">
+<span class="sig-name descname"><span class="pre">prior_standard_deviation</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a></em><a class="headerlink" href="#pyarts3.retrieval.InformationReport.prior_standard_deviation" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pyarts3.retrieval.InformationReport.reduction">
+<span class="sig-name descname"><span class="pre">reduction</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">rank</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_lost_dofs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_lost_information_bits</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/pyarts3/retrieval.html#InformationReport.reduction"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pyarts3.retrieval.InformationReport.reduction" title="Link to this definition"></a></dt>
+<dd><p>Select leading modes for ReducedOEM by rank or absolute loss limits.</p>
+<p>Supply either an explicit integer rank in 1..n, or one or both finite,
+nonnegative loss limits. Limits select the smallest rank satisfying
+all supplied limits, retaining at least one column even for zero
+information. Limits are absolute DOFS/bits, not fractions. Nothing is
+rounded from the total DOFS; a broad weak spectrum can require many
+more modes than that total suggests. Zero limits discard only modes
+with zero information in the computed spectrum.</p>
+<p>The returned matrices are B = L_a V_r and C = U_q.T L_e^-1, where
+q = min(rank, m). The reduced prior and noise covariances are identity.
+C contains weighted combinations, not a selection of physical channels.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="pyarts3.retrieval.InformationReport.singular_values">
+<span class="sig-name descname"><span class="pre">singular_values</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a></em><a class="headerlink" href="#pyarts3.retrieval.InformationReport.singular_values" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="pyarts3.retrieval.InformationReport.state_blocks">
+<span class="sig-name descname"><span class="pre">state_blocks</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#tuple" title="(in Python v3.11)"><span class="pre">tuple</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#tuple" title="(in Python v3.11)"><span class="pre">tuple</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#str" title="(in Python v3.11)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3.11/library/functions.html#int" title="(in Python v3.11)"><span class="pre">int</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3.11/library/functions.html#int" title="(in Python v3.11)"><span class="pre">int</span></a><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">()</span></em><a class="headerlink" href="#pyarts3.retrieval.InformationReport.state_blocks" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="pyarts3.retrieval.InformationReport.state_labels">
+<span class="sig-name descname"><span class="pre">state_labels</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#tuple" title="(in Python v3.11)"><span class="pre">tuple</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#str" title="(in Python v3.11)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span></em><a class="headerlink" href="#pyarts3.retrieval.InformationReport.state_labels" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="pyarts3.retrieval.InformationReport.state_modes">
+<span class="sig-name descname"><span class="pre">state_modes</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a></em><a class="headerlink" href="#pyarts3.retrieval.InformationReport.state_modes" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="pyarts3.retrieval.InformationReport.variance_reduction">
+<span class="sig-name descname"><span class="pre">variance_reduction</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a></em><a class="headerlink" href="#pyarts3.retrieval.InformationReport.variance_reduction" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="pyarts3.retrieval.ReductionReport">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">pyarts3.retrieval.</span></span><span class="sig-name descname"><span class="pre">ReductionReport</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">model_state_basis_mat</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">measurement_basis_mat</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">retained_degrees_of_freedom</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3.11/library/functions.html#float" title="(in Python v3.11)"><span class="pre">float</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">discarded_degrees_of_freedom</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3.11/library/functions.html#float" title="(in Python v3.11)"><span class="pre">float</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">retained_information_bits</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3.11/library/functions.html#float" title="(in Python v3.11)"><span class="pre">float</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">discarded_information_bits</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3.11/library/functions.html#float" title="(in Python v3.11)"><span class="pre">float</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">_state_modes</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">_posterior_factors</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/pyarts3/retrieval.html#ReductionReport"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pyarts3.retrieval.ReductionReport" title="Link to this definition"></a></dt>
+<dd><p>Fixed state/measurement reductions and their local linear information loss.</p>
+<p>Assign both reduction matrices to <code class="docutils literal notranslate"><span class="pre">ws.oem</span></code> before calling <code class="docutils literal notranslate"><span class="pre">ws.oemCalcReduced()</span></code>. Losses describe the Jacobian
+used for the information report, not a bound on nonlinear retrieval error.
+The underlying state modes are shared with that read-only report.
+Reports compare and hash by object identity; compare their arrays explicitly
+when checking numerical agreement.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="pyarts3.retrieval.ReductionReport.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">model_state_basis_mat</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">measurement_basis_mat</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">retained_degrees_of_freedom</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3.11/library/functions.html#float" title="(in Python v3.11)"><span class="pre">float</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">discarded_degrees_of_freedom</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3.11/library/functions.html#float" title="(in Python v3.11)"><span class="pre">float</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">retained_information_bits</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3.11/library/functions.html#float" title="(in Python v3.11)"><span class="pre">float</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">discarded_information_bits</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3.11/library/functions.html#float" title="(in Python v3.11)"><span class="pre">float</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">_state_modes</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">_posterior_factors</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3.11/library/constants.html#None" title="(in Python v3.11)"><span class="pre">None</span></a></span></span><a class="headerlink" href="#pyarts3.retrieval.ReductionReport.__init__" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="pyarts3.retrieval.ReductionReport.discarded_degrees_of_freedom">
+<span class="sig-name descname"><span class="pre">discarded_degrees_of_freedom</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3.11/library/functions.html#float" title="(in Python v3.11)"><span class="pre">float</span></a></em><a class="headerlink" href="#pyarts3.retrieval.ReductionReport.discarded_degrees_of_freedom" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="pyarts3.retrieval.ReductionReport.discarded_information_bits">
+<span class="sig-name descname"><span class="pre">discarded_information_bits</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3.11/library/functions.html#float" title="(in Python v3.11)"><span class="pre">float</span></a></em><a class="headerlink" href="#pyarts3.retrieval.ReductionReport.discarded_information_bits" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="pyarts3.retrieval.ReductionReport.measurement_basis_mat">
+<span class="sig-name descname"><span class="pre">measurement_basis_mat</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a></em><a class="headerlink" href="#pyarts3.retrieval.ReductionReport.measurement_basis_mat" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="pyarts3.retrieval.ReductionReport.model_state_basis_mat">
+<span class="sig-name descname"><span class="pre">model_state_basis_mat</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a></em><a class="headerlink" href="#pyarts3.retrieval.ReductionReport.model_state_basis_mat" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pyarts3.retrieval.ReductionReport.posterior_covariance">
+<span class="sig-name descname"><span class="pre">posterior_covariance</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/pyarts3/retrieval.html#ReductionReport.posterior_covariance"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pyarts3.retrieval.ReductionReport.posterior_covariance" title="Link to this definition"></a></dt>
+<dd><p>Return the local full-state covariance, retaining discarded priors.</p>
+<p>This allocates an n by n matrix. It is exact for a linear Gaussian
+model when all nonzero modes are retained. Otherwise it is the
+posterior of the truncated linear model. It is not recomputed at the
+state returned by a subsequent ReducedOEM call.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="pyarts3.retrieval.ReductionReport.rank">
+<em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">rank</span></span><a class="headerlink" href="#pyarts3.retrieval.ReductionReport.rank" title="Link to this definition"></a></dt>
+<dd><p>Number of retained columns, and hence reduced state variables.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="pyarts3.retrieval.ReductionReport.retained_degrees_of_freedom">
+<span class="sig-name descname"><span class="pre">retained_degrees_of_freedom</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3.11/library/functions.html#float" title="(in Python v3.11)"><span class="pre">float</span></a></em><a class="headerlink" href="#pyarts3.retrieval.ReductionReport.retained_degrees_of_freedom" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="pyarts3.retrieval.ReductionReport.retained_information_bits">
+<span class="sig-name descname"><span class="pre">retained_information_bits</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3.11/library/functions.html#float" title="(in Python v3.11)"><span class="pre">float</span></a></em><a class="headerlink" href="#pyarts3.retrieval.ReductionReport.retained_information_bits" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="pyarts3.retrieval.information">
+<span class="sig-prename descclassname"><span class="pre">pyarts3.retrieval.</span></span><span class="sig-name descname"><span class="pre">information</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">measurement_jac</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">model_state_covmat</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">measurement_vec_error_covmat</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">state_labels</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">measurement</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">prior_prediction</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">relative_tolerance</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1e-10</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_dense_elements</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">10000000</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/pyarts3/retrieval.html#information"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pyarts3.retrieval.information" title="Link to this definition"></a></dt>
+<dd><p>Validate covariance inputs and calculate local retrieval information.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>measurement_jac</strong> (<code class="docutils literal notranslate"><span class="pre">array_like</span></code>) – Jacobian with shape <code class="docutils literal notranslate"><span class="pre">(m,</span> <span class="pre">n)</span></code> in the actual retrieved coordinates
+and measurement units.
+It must describe the state at which this local analysis is intended.</p></li>
+<li><p><strong>model_state_covmat</strong> – Prior and observation-error covariances, each a
+<a class="reference internal" href="pyarts3.arts.CovarianceMatrix.html#pyarts3.arts.CovarianceMatrix" title="pyarts3.arts.CovarianceMatrix"><code class="xref py py-class docutils literal notranslate"><span class="pre">CovarianceMatrix</span></code></a> or <code class="docutils literal notranslate"><span class="pre">array_like</span></code>.
+Square arrays are full
+covariances; one-dimensional arrays contain independent <em>variances</em>,
+not standard deviations. Native blocks and stored inverses are checked.</p></li>
+<li><p><strong>measurement_vec_error_covmat</strong> – Prior and observation-error covariances, each a
+<a class="reference internal" href="pyarts3.arts.CovarianceMatrix.html#pyarts3.arts.CovarianceMatrix" title="pyarts3.arts.CovarianceMatrix"><code class="xref py py-class docutils literal notranslate"><span class="pre">CovarianceMatrix</span></code></a> or <code class="docutils literal notranslate"><span class="pre">array_like</span></code>.
+Square arrays are full
+covariances; one-dimensional arrays contain independent <em>variances</em>,
+not standard deviations. Native blocks and stored inverses are checked.</p></li>
+<li><p><strong>state_labels</strong> (<code class="docutils literal notranslate"><span class="pre">sequence</span> <span class="pre">of</span> <span class="pre">str</span></code>) – Optional labels, one per state coordinate in Jacobian-column order.</p></li>
+<li><p><strong>measurement</strong> (<code class="docutils literal notranslate"><span class="pre">array_like</span></code>) – Optional arrays with shape <code class="docutils literal notranslate"><span class="pre">(m,)</span></code>. Supply both to compare
+measurements with an explicit <span class="math notranslate nohighlight">\(F(\vec{x}_a)\)</span>. The
+Jacobian must then be appropriate around <span class="math notranslate nohighlight">\(\vec{x}_a\)</span>. A spectrum fitted at
+another state is not a prior prediction.</p></li>
+<li><p><strong>prior_prediction</strong> (<code class="docutils literal notranslate"><span class="pre">array_like</span></code>) – Optional arrays with shape <code class="docutils literal notranslate"><span class="pre">(m,)</span></code>. Supply both to compare
+measurements with an explicit <span class="math notranslate nohighlight">\(F(\vec{x}_a)\)</span>. The
+Jacobian must then be appropriate around <span class="math notranslate nohighlight">\(\vec{x}_a\)</span>. A spectrum fitted at
+another state is not a prior prediction.</p></li>
+<li><p><strong>relative_tolerance</strong> (<a class="reference external" href="https://docs.python.org/3.11/library/functions.html#float" title="(in Python v3.11)"><em>float</em></a>) – Relative, scaled tolerance for covariance symmetry/inverse checks.</p></li>
+<li><p><strong>max_dense_elements</strong> (<a class="reference external" href="https://docs.python.org/3.11/library/functions.html#int" title="(in Python v3.11)"><em>int</em></a>) – Limit on estimated dense analysis storage and on dense covariance
+factors. The initial implementation uses an exact SVD and returns all
+n state modes. LAPACK can require additional temporary workspace.
+Independent measurement variances do not allocate an m-by-m matrix.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Dimensionless information spectrum, physical-coordinate uncertainty
+estimates, and optional prior innovation statistics. This function
+does not evaluate the forward model or modify any of its inputs.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#pyarts3.retrieval.InformationReport" title="pyarts3.retrieval.InformationReport"><em>InformationReport</em></a></p>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>With covariance factors
+<span class="math notranslate nohighlight">\(\mathbf{S}_a=\mathbf{L}_a\mathbf{L}_a^{\top}\)</span> and
+<span class="math notranslate nohighlight">\(\mathbf{S}_\epsilon=\mathbf{L}_\epsilon\mathbf{L}_\epsilon^{\top}\)</span>,
+the singular values of the whitened Jacobian</p>
+<div class="math notranslate nohighlight">
+\[\widetilde{\mathbf{J}} = \mathbf{L}_\epsilon^{-1}\mathbf{J}\mathbf{L}_a\]</div>
+<p>are the mode signal-to-noise ratios. The posterior mode variance fractions
+are <span class="math notranslate nohighlight">\(1/(1+s_i^2)\)</span>. Values apply to the assumed linear Gaussian model;
+high information does not establish correct uncertainties.
+No explicit covariance or posterior-precision inverse is formed.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="pyarts3.retrieval.information_from_workspace">
+<span class="sig-prename descclassname"><span class="pre">pyarts3.retrieval.</span></span><span class="sig-name descname"><span class="pre">information_from_workspace</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ws</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">prior_prediction</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">options</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/pyarts3/retrieval.html#information_from_workspace"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pyarts3.retrieval.information_from_workspace" title="Link to this definition"></a></dt>
+<dd><p>Analyze the Jacobian and covariances already present in a workspace.</p>
+<p>No agenda is executed. Supply <code class="docutils literal notranslate"><span class="pre">prior_prediction</span></code> explicitly to enable
+innovation checking using <code class="docutils literal notranslate"><span class="pre">ws.oem.measurement_vec</span></code>. The caller must ensure
+that the Jacobian describes the intended state and coordinates.
+Field labels and <code class="docutils literal notranslate"><span class="pre">state_blocks</span></code> (name, start, size) are inferred from
+<code class="docutils literal notranslate"><span class="pre">jac_targets</span></code>. Offsets refer to the supplied Jacobian’s columns; field
+indices are flattened target indices, not altitude or physical units.
+Keys alone do not identify logarithmic or other coordinate transforms.
+Missing target metadata leaves generic <code class="docutils literal notranslate"><span class="pre">x[i]</span></code> labels. Explicit
+<code class="docutils literal notranslate"><span class="pre">state_labels</span></code> override the automatic per-coordinate labels.
+Remaining options are forwarded to <a class="reference internal" href="#pyarts3.retrieval.information" title="pyarts3.retrieval.information"><code class="xref py py-func docutils literal notranslate"><span class="pre">information()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="pyarts3.retrieval._CovarianceFactor">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">pyarts3.retrieval.</span></span><span class="sig-name descname"><span class="pre">_CovarianceFactor</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">components</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">size</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">standard_deviation</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">condition</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/pyarts3/retrieval.html#_CovarianceFactor"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pyarts3.retrieval._CovarianceFactor" title="Link to this definition"></a></dt>
+<dd><p>Square-root factors on disjoint coordinate subsets, with diagonal fast paths.</p>
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="pyarts3.recipe.html" class="btn btn-neutral float-left" title="pyarts3.recipe" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="pyarts3.utils.html" class="btn btn-neutral float-right" title="pyarts3.utils" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright The ARTS Developers.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

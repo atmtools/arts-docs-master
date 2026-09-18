@@ -30,7 +30,7 @@
     <link rel="author" title="About these documents" href="about.html" />
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="pyarts3.utils" href="pyarts3.utils.html" />
+    <link rel="next" title="pyarts3.retrieval" href="pyarts3.retrieval.html" />
     <link rel="prev" title="pyarts3.plots" href="pyarts3.plots.html" /> 
 </head>
 
@@ -94,8 +94,14 @@
 <li class="toctree-l4"><a class="reference internal" href="#pyarts3.recipe.heating_rates.integrate_spectral"><code class="docutils literal notranslate"><span class="pre">integrate_spectral()</span></code></a></li>
 </ul>
 </li>
+<li class="toctree-l3"><a class="reference internal" href="#flux-results">Flux results</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#pyarts3.recipe.AtmosphericFlux.Flux"><code class="docutils literal notranslate"><span class="pre">Flux</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#pyarts3.recipe.SpectralAtmosphericFlux.Flux"><code class="docutils literal notranslate"><span class="pre">Flux</span></code></a></li>
 </ul>
 </li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="pyarts3.retrieval.html">pyarts3.retrieval</a></li>
 <li class="toctree-l2"><a class="reference internal" href="pyarts3.utils.html">pyarts3.utils</a></li>
 <li class="toctree-l2"><a class="reference internal" href="pyarts3.spectroscopy.html">pyarts3.spectroscopy</a></li>
 <li class="toctree-l2"><a class="reference internal" href="pyarts3.workspace.html">pyarts3.workspace</a></li>
@@ -147,15 +153,15 @@
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>atm_profile</strong> (<a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#dict" title="(in Python v3.11)"><em>dict</em></a><em>, </em><em>optional</em>) – A dictionary of atmospheric data. Defaults to {}.</p></li>
-<li><p><strong>surf_temperature</strong> (<a class="reference external" href="https://docs.python.org/3.11/library/functions.html#float" title="(in Python v3.11)"><em>float</em></a><em>, </em><em>optional</em>) – A surface temperature. Defaults to None.</p></li>
+<li><p><strong>atm_profile</strong> (dict, <em>optional</em>) – A dictionary of atmospheric data. Defaults to {}.</p></li>
+<li><p><strong>surf_temperature</strong> (float, <em>optional</em>) – A surface temperature. Defaults to None.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>The solar and thermal fluxes and the center altitudes of the layers.</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flux, Flux, <a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)">numpy.ndarray</a></p>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#tuple" title="(in Python v3.11)"><em>tuple</em></a>[<a class="reference internal" href="#pyarts3.recipe.AtmosphericFlux.Flux" title="pyarts3.recipe.AtmosphericFlux.Flux"><em>Flux</em></a>, <a class="reference internal" href="#pyarts3.recipe.AtmosphericFlux.Flux" title="pyarts3.recipe.AtmosphericFlux.Flux"><em>Flux</em></a>, <a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>]</p>
 </dd>
 </dl>
 </dd></dl>
@@ -168,18 +174,18 @@
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>visible_surf_reflectivity</strong> (<a class="reference external" href="https://docs.python.org/3.11/library/functions.html#float" title="(in Python v3.11)"><em>float</em></a><em>, </em><em>optional</em>) – The surface reflectivity constant for Disort in visible. Defaults to 0.3.</p></li>
-<li><p><strong>thermal_surf_reflectivity</strong> (<a class="reference external" href="https://docs.python.org/3.11/library/functions.html#float" title="(in Python v3.11)"><em>float</em></a><em>, </em><em>optional</em>) – The surface reflectivity constant for Disort in thermal. Defaults to 0.05.</p></li>
-<li><p><strong>atmospheric_altitude</strong> (<a class="reference external" href="https://docs.python.org/3.11/library/functions.html#float" title="(in Python v3.11)"><em>float</em></a><em>, </em><em>optional</em>) – The top-of-the-atmosphere altitude [m]. Defaults to 50e3.</p></li>
-<li><p><strong>surf_temperature</strong> (<a class="reference external" href="https://docs.python.org/3.11/library/functions.html#float" title="(in Python v3.11)"><em>float</em></a><em>, </em><em>optional</em>) – The surface temperature [K]. Defaults to 300.0.</p></li>
-<li><p><strong>max_level_step</strong> (<a class="reference external" href="https://docs.python.org/3.11/library/functions.html#float" title="(in Python v3.11)"><em>float</em></a><em>, </em><em>optional</em>) – The maximum thickness of layers [m]. Defaults to 1e3.</p></li>
-<li><p><strong>NQuad</strong> (<a class="reference external" href="https://docs.python.org/3.11/library/functions.html#int" title="(in Python v3.11)"><em>int</em></a><em>, </em><em>optional</em>) – The number of quadratures used by Disort. Defaults to 16.</p></li>
-<li><p><strong>atm_latitude</strong> (<a class="reference external" href="https://docs.python.org/3.11/library/functions.html#float" title="(in Python v3.11)"><em>float</em></a><em>, </em><em>optional</em>) – Latitude of profile [degrees]. Defaults to 0.0.</p></li>
-<li><p><strong>atm_longitude</strong> (<a class="reference external" href="https://docs.python.org/3.11/library/functions.html#float" title="(in Python v3.11)"><em>float</em></a><em>, </em><em>optional</em>) – Longitude of profile [degrees]. Defaults to 0.0.</p></li>
-<li><p><strong>solar_latitude</strong> (<a class="reference external" href="https://docs.python.org/3.11/library/functions.html#float" title="(in Python v3.11)"><em>float</em></a><em>, </em><em>optional</em>) – Latitude of sun [degrees]. Defaults to 0.0.</p></li>
-<li><p><strong>solar_longitude</strong> (<a class="reference external" href="https://docs.python.org/3.11/library/functions.html#float" title="(in Python v3.11)"><em>float</em></a><em>, </em><em>optional</em>) – Longitude of sun [degrees]. Defaults to 0.0.</p></li>
-<li><p><strong>species</strong> (<a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#list" title="(in Python v3.11)"><em>list</em></a><em>, </em><em>optional</em>) – The list of absorption species. Defaults to [ “H2O-161”, “O2-66”, “N2-44”, “CO2-626”, “O3-XFIT”, ].</p></li>
-<li><p><strong>remove_lines_percentile</strong> (<a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#dict" title="(in Python v3.11)"><em>dict</em></a><em> | </em><a class="reference external" href="https://docs.python.org/3.11/library/functions.html#float" title="(in Python v3.11)"><em>float</em></a><em> | </em><em>None</em><em>, </em><em>optional</em>) – The percentile of lines to remove [0, 100].  Per species if dict. Defaults to None.</p></li>
+<li><p><strong>visible_surf_reflectivity</strong> (float, <em>optional</em>) – The surface reflectivity constant for Disort in visible. Defaults to 0.3.</p></li>
+<li><p><strong>thermal_surf_reflectivity</strong> (float, <em>optional</em>) – The surface reflectivity constant for Disort in thermal. Defaults to 0.05.</p></li>
+<li><p><strong>atmospheric_altitude</strong> (float, <em>optional</em>) – The top-of-the-atmosphere altitude [m]. Defaults to 50e3.</p></li>
+<li><p><strong>surf_temperature</strong> (float, <em>optional</em>) – The surface temperature [K]. Defaults to 300.0.</p></li>
+<li><p><strong>max_level_step</strong> (float, <em>optional</em>) – The maximum thickness of layers [m]. Defaults to 1e3.</p></li>
+<li><p><strong>NQuad</strong> (int, <em>optional</em>) – The number of quadratures used by Disort. Defaults to 16.</p></li>
+<li><p><strong>atm_latitude</strong> (float, <em>optional</em>) – Latitude of profile [degrees]. Defaults to 0.0.</p></li>
+<li><p><strong>atm_longitude</strong> (float, <em>optional</em>) – Longitude of profile [degrees]. Defaults to 0.0.</p></li>
+<li><p><strong>solar_latitude</strong> (float, <em>optional</em>) – Latitude of sun [degrees]. Defaults to 0.0.</p></li>
+<li><p><strong>solar_longitude</strong> (float, <em>optional</em>) – Longitude of sun [degrees]. Defaults to 0.0.</p></li>
+<li><p><strong>species</strong> (list, <em>optional</em>) – The list of absorption species. Defaults to [ “H2O-161”, “O2-66”, “N2-44”, “CO2-626”, “O3-XFIT”, ].</p></li>
+<li><p><strong>remove_lines_percentile</strong> (dict | float | None, <em>optional</em>) – The percentile of lines to remove [0, 100].  Per species if dict. Defaults to None.</p></li>
 </ul>
 </dd>
 </dl>
@@ -192,18 +198,18 @@
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>core</strong> (<a class="reference external" href="https://docs.python.org/3.11/library/functions.html#bool" title="(in Python v3.11)"><em>bool</em></a><em>, </em><em>optional</em>) – See <code class="xref py py-meth docutils literal notranslate"><span class="pre">ArrayOfAtmPoint.to_dict()</span></code>. Defaults to True.</p></li>
-<li><p><strong>specs</strong> (<a class="reference external" href="https://docs.python.org/3.11/library/functions.html#bool" title="(in Python v3.11)"><em>bool</em></a><em>, </em><em>optional</em>) – See <code class="xref py py-meth docutils literal notranslate"><span class="pre">ArrayOfAtmPoint.to_dict()</span></code>. Defaults to True.</p></li>
-<li><p><strong>nlte</strong> (<a class="reference external" href="https://docs.python.org/3.11/library/functions.html#bool" title="(in Python v3.11)"><em>bool</em></a><em>, </em><em>optional</em>) – See <code class="xref py py-meth docutils literal notranslate"><span class="pre">ArrayOfAtmPoint.to_dict()</span></code>. Defaults to False.</p></li>
-<li><p><strong>ssprops</strong> (<a class="reference external" href="https://docs.python.org/3.11/library/functions.html#bool" title="(in Python v3.11)"><em>bool</em></a><em>, </em><em>optional</em>) – See <code class="xref py py-meth docutils literal notranslate"><span class="pre">ArrayOfAtmPoint.to_dict()</span></code>. Defaults to False.</p></li>
-<li><p><strong>isots</strong> (<a class="reference external" href="https://docs.python.org/3.11/library/functions.html#bool" title="(in Python v3.11)"><em>bool</em></a><em>, </em><em>optional</em>) – See <code class="xref py py-meth docutils literal notranslate"><span class="pre">ArrayOfAtmPoint.to_dict()</span></code>. Defaults to False.</p></li>
+<li><p><strong>core</strong> (bool, <em>optional</em>) – See <a class="reference internal" href="pyarts3.arts.ArrayOfAtmPoint.html#pyarts3.arts.ArrayOfAtmPoint.to_dict" title="pyarts3.arts.ArrayOfAtmPoint.to_dict"><code class="xref py py-meth docutils literal notranslate"><span class="pre">to_dict()</span></code></a>. Defaults to True.</p></li>
+<li><p><strong>specs</strong> (bool, <em>optional</em>) – See <a class="reference internal" href="pyarts3.arts.ArrayOfAtmPoint.html#pyarts3.arts.ArrayOfAtmPoint.to_dict" title="pyarts3.arts.ArrayOfAtmPoint.to_dict"><code class="xref py py-meth docutils literal notranslate"><span class="pre">to_dict()</span></code></a>. Defaults to True.</p></li>
+<li><p><strong>nlte</strong> (bool, <em>optional</em>) – See <a class="reference internal" href="pyarts3.arts.ArrayOfAtmPoint.html#pyarts3.arts.ArrayOfAtmPoint.to_dict" title="pyarts3.arts.ArrayOfAtmPoint.to_dict"><code class="xref py py-meth docutils literal notranslate"><span class="pre">to_dict()</span></code></a>. Defaults to False.</p></li>
+<li><p><strong>ssprops</strong> (bool, <em>optional</em>) – See <a class="reference internal" href="pyarts3.arts.ArrayOfAtmPoint.html#pyarts3.arts.ArrayOfAtmPoint.to_dict" title="pyarts3.arts.ArrayOfAtmPoint.to_dict"><code class="xref py py-meth docutils literal notranslate"><span class="pre">to_dict()</span></code></a>. Defaults to False.</p></li>
+<li><p><strong>isots</strong> (bool, <em>optional</em>) – See <a class="reference internal" href="pyarts3.arts.ArrayOfAtmPoint.html#pyarts3.arts.ArrayOfAtmPoint.to_dict" title="pyarts3.arts.ArrayOfAtmPoint.to_dict"><code class="xref py py-meth docutils literal notranslate"><span class="pre">to_dict()</span></code></a>. Defaults to False.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>Atmospheric field dictionary</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#dict" title="(in Python v3.11)">dict</a></p>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#dict" title="(in Python v3.11)"><em>dict</em></a></p>
 </dd>
 </dl>
 </dd></dl>
@@ -226,13 +232,13 @@
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p><strong>numpy.ndarray</strong> – The propagation matrix at the frequency and point of interest
+<dd class="field-even"><p><strong>spectral_propmat</strong> – The propagation matrix at the frequency and point of interest
 Note that the first dimention is the size of the frequency
 grid and that the second dimension contains 7 variables, the
 first of which is unpolarized absorption.</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>spectral_propmat</p>
+<dd class="field-odd"><p><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a></p>
 </dd>
 </dl>
 </dd></dl>
@@ -264,16 +270,16 @@ first of which is unpolarized absorption.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>freq_grid</strong> (<a class="reference internal" href="pyarts3.arts.AscendingGrid.html#pyarts3.arts.AscendingGrid" title="pyarts3.arts.AscendingGrid"><em>pyarts3.arts.AscendingGrid</em></a>) – The frequency grid</p></li>
-<li><p><strong>atm_profile</strong> (<a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#dict" title="(in Python v3.11)"><em>dict</em></a><em>, </em><em>optional</em>) – The atmospheric profile. Defaults to {}.</p></li>
-<li><p><strong>surf_temperature</strong> (<a class="reference external" href="https://docs.python.org/3.11/library/functions.html#float" title="(in Python v3.11)"><em>float</em></a><em>, </em><em>optional</em>) – The surface temperature. Defaults to None.</p></li>
+<li><p><strong>freq_grid</strong> (<a class="reference internal" href="pyarts3.arts.AscendingGrid.html#pyarts3.arts.AscendingGrid" title="pyarts3.arts.AscendingGrid"><em>AscendingGrid</em></a>) – The frequency grid</p></li>
+<li><p><strong>atm_profile</strong> (dict, <em>optional</em>) – The atmospheric profile. Defaults to {}.</p></li>
+<li><p><strong>surf_temperature</strong> (float, <em>optional</em>) – The surface temperature. Defaults to None.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>Flux profile and average layer altitudes</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flux, <a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)">numpy.ndarray</a></p>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#tuple" title="(in Python v3.11)"><em>tuple</em></a>[<a class="reference internal" href="#pyarts3.recipe.SpectralAtmosphericFlux.Flux" title="pyarts3.recipe.SpectralAtmosphericFlux.Flux"><em>Flux</em></a>, <a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>]</p>
 </dd>
 </dl>
 </dd></dl>
@@ -286,18 +292,18 @@ first of which is unpolarized absorption.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>visible_surf_reflectivity</strong> (<a class="reference external" href="https://docs.python.org/3.11/library/functions.html#float" title="(in Python v3.11)"><em>float</em></a><em>, </em><em>optional</em>) – The surface reflectivity constant for Disort in visible. Defaults to 0.3.</p></li>
-<li><p><strong>thermal_surf_reflectivity</strong> (<a class="reference external" href="https://docs.python.org/3.11/library/functions.html#float" title="(in Python v3.11)"><em>float</em></a><em>, </em><em>optional</em>) – The surface reflectivity constant for Disort in thermal. Defaults to 0.05.</p></li>
-<li><p><strong>atmospheric_altitude</strong> (<a class="reference external" href="https://docs.python.org/3.11/library/functions.html#float" title="(in Python v3.11)"><em>float</em></a><em>, </em><em>optional</em>) – The top-of-the-atmosphere altitude [m]. Defaults to 50e3.</p></li>
-<li><p><strong>surf_temperature</strong> (<a class="reference external" href="https://docs.python.org/3.11/library/functions.html#float" title="(in Python v3.11)"><em>float</em></a><em>, </em><em>optional</em>) – The surface temperature [K]. Defaults to 300.0.</p></li>
-<li><p><strong>max_level_step</strong> (<a class="reference external" href="https://docs.python.org/3.11/library/functions.html#float" title="(in Python v3.11)"><em>float</em></a><em>, </em><em>optional</em>) – The maximum thickness of layers [m]. Defaults to 1e3.</p></li>
-<li><p><strong>NQuad</strong> (<a class="reference external" href="https://docs.python.org/3.11/library/functions.html#int" title="(in Python v3.11)"><em>int</em></a><em>, </em><em>optional</em>) – The number of quadratures used by Disort. Defaults to 16.</p></li>
-<li><p><strong>atm_latitude</strong> (<a class="reference external" href="https://docs.python.org/3.11/library/functions.html#float" title="(in Python v3.11)"><em>float</em></a><em>, </em><em>optional</em>) – Latitude of profile [degrees]. Defaults to 0.0.</p></li>
-<li><p><strong>atm_longitude</strong> (<a class="reference external" href="https://docs.python.org/3.11/library/functions.html#float" title="(in Python v3.11)"><em>float</em></a><em>, </em><em>optional</em>) – Longitude of profile [degrees]. Defaults to 0.0.</p></li>
-<li><p><strong>solar_latitude</strong> (<a class="reference external" href="https://docs.python.org/3.11/library/functions.html#float" title="(in Python v3.11)"><em>float</em></a><em>, </em><em>optional</em>) – Latitude of sun [degrees]. Defaults to 0.0.</p></li>
-<li><p><strong>solar_longitude</strong> (<a class="reference external" href="https://docs.python.org/3.11/library/functions.html#float" title="(in Python v3.11)"><em>float</em></a><em>, </em><em>optional</em>) – Longitude of sun [degrees]. Defaults to 0.0.</p></li>
-<li><p><strong>species</strong> (<a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#list" title="(in Python v3.11)"><em>list</em></a><em>, </em><em>optional</em>) – The list of absorption species. Defaults to [ “H2O-161”, “O2-66”, “N2-44”, “CO2-626”, “O3-XFIT”, ].</p></li>
-<li><p><strong>remove_lines_percentile</strong> (<a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#dict" title="(in Python v3.11)"><em>dict</em></a><em> | </em><a class="reference external" href="https://docs.python.org/3.11/library/functions.html#float" title="(in Python v3.11)"><em>float</em></a><em> | </em><em>None</em><em>, </em><em>optional</em>) – The percentile of lines to remove [0, 100].  Per species if dict. Defaults to None.</p></li>
+<li><p><strong>visible_surf_reflectivity</strong> (float, <em>optional</em>) – The surface reflectivity constant for Disort in visible. Defaults to 0.3.</p></li>
+<li><p><strong>thermal_surf_reflectivity</strong> (float, <em>optional</em>) – The surface reflectivity constant for Disort in thermal. Defaults to 0.05.</p></li>
+<li><p><strong>atmospheric_altitude</strong> (float, <em>optional</em>) – The top-of-the-atmosphere altitude [m]. Defaults to 50e3.</p></li>
+<li><p><strong>surf_temperature</strong> (float, <em>optional</em>) – The surface temperature [K]. Defaults to 300.0.</p></li>
+<li><p><strong>max_level_step</strong> (float, <em>optional</em>) – The maximum thickness of layers [m]. Defaults to 1e3.</p></li>
+<li><p><strong>NQuad</strong> (int, <em>optional</em>) – The number of quadratures used by Disort. Defaults to 16.</p></li>
+<li><p><strong>atm_latitude</strong> (float, <em>optional</em>) – Latitude of profile [degrees]. Defaults to 0.0.</p></li>
+<li><p><strong>atm_longitude</strong> (float, <em>optional</em>) – Longitude of profile [degrees]. Defaults to 0.0.</p></li>
+<li><p><strong>solar_latitude</strong> (float, <em>optional</em>) – Latitude of sun [degrees]. Defaults to 0.0.</p></li>
+<li><p><strong>solar_longitude</strong> (float, <em>optional</em>) – Longitude of sun [degrees]. Defaults to 0.0.</p></li>
+<li><p><strong>species</strong> (list, <em>optional</em>) – The list of absorption species. Defaults to [ “H2O-161”, “O2-66”, “N2-44”, “CO2-626”, “O3-XFIT”, ].</p></li>
+<li><p><strong>remove_lines_percentile</strong> (dict | float | None, <em>optional</em>) – The percentile of lines to remove [0, 100].  Per species if dict. Defaults to None.</p></li>
 </ul>
 </dd>
 </dl>
@@ -310,18 +316,18 @@ first of which is unpolarized absorption.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>core</strong> (<a class="reference external" href="https://docs.python.org/3.11/library/functions.html#bool" title="(in Python v3.11)"><em>bool</em></a><em>, </em><em>optional</em>) – See <code class="xref py py-meth docutils literal notranslate"><span class="pre">ArrayOfAtmPoint.to_dict()</span></code>. Defaults to True.</p></li>
-<li><p><strong>specs</strong> (<a class="reference external" href="https://docs.python.org/3.11/library/functions.html#bool" title="(in Python v3.11)"><em>bool</em></a><em>, </em><em>optional</em>) – See <code class="xref py py-meth docutils literal notranslate"><span class="pre">ArrayOfAtmPoint.to_dict()</span></code>. Defaults to True.</p></li>
-<li><p><strong>nlte</strong> (<a class="reference external" href="https://docs.python.org/3.11/library/functions.html#bool" title="(in Python v3.11)"><em>bool</em></a><em>, </em><em>optional</em>) – See <code class="xref py py-meth docutils literal notranslate"><span class="pre">ArrayOfAtmPoint.to_dict()</span></code>. Defaults to False.</p></li>
-<li><p><strong>ssprops</strong> (<a class="reference external" href="https://docs.python.org/3.11/library/functions.html#bool" title="(in Python v3.11)"><em>bool</em></a><em>, </em><em>optional</em>) – See <code class="xref py py-meth docutils literal notranslate"><span class="pre">ArrayOfAtmPoint.to_dict()</span></code>. Defaults to False.</p></li>
-<li><p><strong>isots</strong> (<a class="reference external" href="https://docs.python.org/3.11/library/functions.html#bool" title="(in Python v3.11)"><em>bool</em></a><em>, </em><em>optional</em>) – See <code class="xref py py-meth docutils literal notranslate"><span class="pre">ArrayOfAtmPoint.to_dict()</span></code>. Defaults to False.</p></li>
+<li><p><strong>core</strong> (bool, <em>optional</em>) – See <a class="reference internal" href="pyarts3.arts.ArrayOfAtmPoint.html#pyarts3.arts.ArrayOfAtmPoint.to_dict" title="pyarts3.arts.ArrayOfAtmPoint.to_dict"><code class="xref py py-meth docutils literal notranslate"><span class="pre">to_dict()</span></code></a>. Defaults to True.</p></li>
+<li><p><strong>specs</strong> (bool, <em>optional</em>) – See <a class="reference internal" href="pyarts3.arts.ArrayOfAtmPoint.html#pyarts3.arts.ArrayOfAtmPoint.to_dict" title="pyarts3.arts.ArrayOfAtmPoint.to_dict"><code class="xref py py-meth docutils literal notranslate"><span class="pre">to_dict()</span></code></a>. Defaults to True.</p></li>
+<li><p><strong>nlte</strong> (bool, <em>optional</em>) – See <a class="reference internal" href="pyarts3.arts.ArrayOfAtmPoint.html#pyarts3.arts.ArrayOfAtmPoint.to_dict" title="pyarts3.arts.ArrayOfAtmPoint.to_dict"><code class="xref py py-meth docutils literal notranslate"><span class="pre">to_dict()</span></code></a>. Defaults to False.</p></li>
+<li><p><strong>ssprops</strong> (bool, <em>optional</em>) – See <a class="reference internal" href="pyarts3.arts.ArrayOfAtmPoint.html#pyarts3.arts.ArrayOfAtmPoint.to_dict" title="pyarts3.arts.ArrayOfAtmPoint.to_dict"><code class="xref py py-meth docutils literal notranslate"><span class="pre">to_dict()</span></code></a>. Defaults to False.</p></li>
+<li><p><strong>isots</strong> (bool, <em>optional</em>) – See <a class="reference internal" href="pyarts3.arts.ArrayOfAtmPoint.html#pyarts3.arts.ArrayOfAtmPoint.to_dict" title="pyarts3.arts.ArrayOfAtmPoint.to_dict"><code class="xref py py-meth docutils literal notranslate"><span class="pre">to_dict()</span></code></a>. Defaults to False.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>Atmospheric field dictionary</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#dict" title="(in Python v3.11)">dict</a></p>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#dict" title="(in Python v3.11)"><em>dict</em></a></p>
 </dd>
 </dl>
 </dd></dl>
@@ -408,6 +414,19 @@ The selected axis is removed; all other axes retain their order.</p>
 </dd></dl>
 
 </section>
+<section id="flux-results">
+<h2>Flux results<a class="headerlink" href="#flux-results" title="Link to this heading"></a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="pyarts3.recipe.AtmosphericFlux.Flux">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">pyarts3.recipe.AtmosphericFlux.</span></span><span class="sig-name descname"><span class="pre">Flux</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#str" title="(in Python v3.11)"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">up</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">diffuse_down</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">direct_down</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/pyarts3/recipe/AtmosphericFlux.html#Flux"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pyarts3.recipe.AtmosphericFlux.Flux" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="pyarts3.recipe.SpectralAtmosphericFlux.Flux">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">pyarts3.recipe.SpectralAtmosphericFlux.</span></span><span class="sig-name descname"><span class="pre">Flux</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">up</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">diffuse_down</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">direct_down</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/pyarts3/recipe/SpectralAtmosphericFlux.html#Flux"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pyarts3.recipe.SpectralAtmosphericFlux.Flux" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</section>
 </section>
 
 
@@ -415,7 +434,7 @@ The selected axis is removed; all other axes retain their order.</p>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
         <a href="pyarts3.plots.html" class="btn btn-neutral float-left" title="pyarts3.plots" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="pyarts3.utils.html" class="btn btn-neutral float-right" title="pyarts3.utils" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="pyarts3.retrieval.html" class="btn btn-neutral float-right" title="pyarts3.retrieval" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

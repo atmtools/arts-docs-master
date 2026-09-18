@@ -208,6 +208,7 @@ pyarts3.arts
   pyarts3.arts.JplSpeciesInfo
   pyarts3.arts.JupiterEllipsoid
   pyarts3.arts.LatGrid
+  pyarts3.arts.LevenbergMarquardtSettings
   pyarts3.arts.LineByLineCutoffType
   pyarts3.arts.LineByLineLineshape
   pyarts3.arts.LineByLineVariable
@@ -226,6 +227,7 @@ pyarts3.arts
   pyarts3.arts.MGDMass
   pyarts3.arts.MGDSingleMoment
   pyarts3.arts.MGDTwoMoment
+  pyarts3.arts.MGDTwoMomentType
   pyarts3.arts.MarsEllipsoid
   pyarts3.arts.Matrix
   pyarts3.arts.Matrix33
@@ -249,7 +251,13 @@ pyarts3.arts
   pyarts3.arts.NumericBinaryOperator
   pyarts3.arts.NumericTernaryOperator
   pyarts3.arts.NumericUnaryOperator
+  pyarts3.arts.OptimalEstimationData
+  pyarts3.arts.OptimalEstimationDiagnostics
+  pyarts3.arts.OptimalEstimationMethod
+  pyarts3.arts.OptimalEstimationSettings
+  pyarts3.arts.OptimalEstimationStatus
   pyarts3.arts.PSDData
+  pyarts3.arts.PType
   pyarts3.arts.PairOfBlockMatrix
   pyarts3.arts.ParticleHabit
   pyarts3.arts.ParticleProperties
@@ -289,6 +297,7 @@ pyarts3.arts
   pyarts3.arts.ScatteringMetaData
   pyarts3.arts.ScatteringSpeciesProperty
   pyarts3.arts.ScatteringTroSpectralVector
+  pyarts3.arts.SensorKey
   pyarts3.arts.SensorKeyType
   pyarts3.arts.SensorMetaInfo
   pyarts3.arts.SensorObsel
@@ -490,7 +499,7 @@ pyarts3.arts
   * - :class:`~pyarts3.arts.Any`
     - Meta type for any workspace group (see :doc:`workspace.groups`)
   * - :class:`~pyarts3.arts.ArrayOfAbsorptionLine`
-    - A list of :class:`AbsorptionLine`
+    - A list of :class:`~pyarts3.arts.AbsorptionLine`
   * - :class:`~pyarts3.arts.ArrayOfAgenda`
     - A list of :class:`~pyarts3.arts.Agenda`
   * - :class:`~pyarts3.arts.ArrayOfArrayOfArrayOfPropagationPathPoint`
@@ -829,6 +838,8 @@ pyarts3.arts
     - Choice of ellipsoid.
   * - :class:`~pyarts3.arts.LatGrid`
     - A 1-dimensional vector of :class:`~pyarts3.arts.Numeric` that are guaranteed to be within the range [-90, 90].
+  * - :class:`~pyarts3.arts.LevenbergMarquardtSettings`
+    - Named Levenberg--Marquardt damping controls for OEM.
   * - :class:`~pyarts3.arts.LineByLineCutoffType`
     - A type of line by line cutoff.
   * - :class:`~pyarts3.arts.LineByLineLineshape`
@@ -860,11 +871,13 @@ pyarts3.arts
   * - :class:`~pyarts3.arts.MCAntenna`
     - Monte Carlo Antenna pattern class
   * - :class:`~pyarts3.arts.MGDMass`
-    - Modified-gamma PSD constrained by mass density; exactly one of n0 and lambda_ must be NaN.
+    - Modified-gamma PSD constrained by mass density; exactly one of ``n0`` and ``lambda_`` must be NaN.
   * - :class:`~pyarts3.arts.MGDSingleMoment`
     - Modified gamma PSD single moment
   * - :class:`~pyarts3.arts.MGDTwoMoment`
     - Modified-gamma PSD constrained by mass density and a second moment.
+  * - :class:`~pyarts3.arts.MGDTwoMomentType`
+    - Enumeration.
   * - :class:`~pyarts3.arts.MarsEllipsoid`
     - Choice of ellipsoid.
   * - :class:`~pyarts3.arts.Matrix`
@@ -911,8 +924,20 @@ pyarts3.arts
     - A simple functional type.
   * - :class:`~pyarts3.arts.NumericUnaryOperator`
     - A simple functional type.
+  * - :class:`~pyarts3.arts.OptimalEstimationData`
+    - Owning OEM problem, basis information and retrieval results. Used by oemCalc and oemCalcReduced.
+  * - :class:`~pyarts3.arts.OptimalEstimationDiagnostics`
+    - Named OEM status, normalized costs, iteration count, damping history, and messages. Unavailable costs are NaN.
+  * - :class:`~pyarts3.arts.OptimalEstimationMethod`
+    - Algorithm and linear solver used by optimal estimation.
+  * - :class:`~pyarts3.arts.OptimalEstimationSettings`
+    - Algorithm, convergence, solver and output controls for optimal estimation.
+  * - :class:`~pyarts3.arts.OptimalEstimationStatus`
+    - Outcome of an optimal-estimation retrieval, reported by OptimalEstimationDiagnostics.
   * - :class:`~pyarts3.arts.PSDData`
     - Particle-size distribution values and derivatives by atmospheric property.
+  * - :class:`~pyarts3.arts.PType`
+    - Enumeration.
   * - :class:`~pyarts3.arts.PairOfBlockMatrix`
     - A pair of :class:`~pyarts3.arts.BlockMatrix` objects.
   * - :class:`~pyarts3.arts.ParticleHabit`
@@ -991,6 +1016,8 @@ pyarts3.arts
     - Meta data for scattering species.
   * - :class:`~pyarts3.arts.ScatteringTroSpectralVector`
     - Scattering TRO spectral vector
+  * - :class:`~pyarts3.arts.SensorKey`
+    - Identifies a sensor quantity and its sensor and measurement elements.
   * - :class:`~pyarts3.arts.SensorKeyType`
     - A key for identifying a sensor property
   * - :class:`~pyarts3.arts.SensorMetaInfo`
@@ -1058,11 +1085,11 @@ pyarts3.arts
   * - :class:`~pyarts3.arts.SpecmatVector`
     - A vector of :class:`~pyarts3.arts.Specmat`
   * - :class:`~pyarts3.arts.SpectralRadianceOperator`
-    - An operator for getting the :attr:`~pyarts3.Workspace.spectral_rad`
+    - An operator for getting the :attr:`~pyarts3.workspace.Workspace.spectral_rad`
   * - :class:`~pyarts3.arts.SpectralRadianceSurfaceAgendaOperator`
     - This is the operator for free customization of the agenda.  See :attr:`~pyarts3.arts.SpectralRadianceSurfaceAgendaOperator` for more information.
   * - :class:`~pyarts3.arts.SpectralRadianceTransformOperator`
-    - Transformation of :attr:`~pyarts3.Workspace.spectral_rad` and :attr:`~pyarts3.Workspace.spectral_rad_jac`
+    - Transformation of :attr:`~pyarts3.workspace.Workspace.spectral_rad` and :attr:`~pyarts3.workspace.Workspace.spectral_rad_jac`
   * - :class:`~pyarts3.arts.SpectralRadianceUnitType`
     - Choice of spectral radiance unit in conversions.
   * - :class:`~pyarts3.arts.Stokvec`
@@ -1178,15 +1205,15 @@ pyarts3.arts
   * - :class:`~pyarts3.arts.cppvdisort`
     - A low-level polarized VDISORT object.
   * - :class:`~pyarts3.arts.disort_settings_agenda_setup_layer_emission_type`
-    - For atmospheric emission settings with :func:`~pyarts3.Workspace.disort_settings_agendaSetup`.
+    - For atmospheric emission settings with :func:`~pyarts3.workspace.Workspace.disort_settings_agendaSetup`.
   * - :class:`~pyarts3.arts.disort_settings_agenda_setup_scattering_type`
-    - For atmospheric scattering settings with :func:`~pyarts3.Workspace.disort_settings_agendaSetup`.
+    - For atmospheric scattering settings with :func:`~pyarts3.workspace.Workspace.disort_settings_agendaSetup`.
   * - :class:`~pyarts3.arts.disort_settings_agenda_setup_space_type`
-    - For space boundary settings with :func:`~pyarts3.Workspace.disort_settings_agendaSetup`.
+    - For space boundary settings with :func:`~pyarts3.workspace.Workspace.disort_settings_agendaSetup`.
   * - :class:`~pyarts3.arts.disort_settings_agenda_setup_sun_type`
-    - For direct radiation settings with :func:`~pyarts3.Workspace.disort_settings_agendaSetup`.
+    - For direct radiation settings with :func:`~pyarts3.workspace.Workspace.disort_settings_agendaSetup`.
   * - :class:`~pyarts3.arts.disort_settings_agenda_setup_surface_type`
-    - For surface boundary settings with :func:`~pyarts3.Workspace.disort_settings_agendaSetup`.
+    - For surface boundary settings with :func:`~pyarts3.workspace.Workspace.disort_settings_agendaSetup`.
   * - :class:`~pyarts3.arts.disort_settings_downwelling_wrapper_agendaOperator`
     - This is the operator for free customization of the agenda.  See :attr:`~pyarts3.arts.disort_settings_downwelling_wrapper_agendaOperator` for more information.
   * - :class:`~pyarts3.arts.inversion_iterate_agendaOperator`
@@ -1196,7 +1223,7 @@ pyarts3.arts
   * - :class:`~pyarts3.arts.ray_path_observer_agendaOperator`
     - This is the operator for free customization of the agenda.  See :attr:`~pyarts3.arts.ray_path_observer_agendaOperator` for more information.
   * - :class:`~pyarts3.arts.ray_path_observer_agendaSetGeometricMaxStep`
-    - For use with :func:`~pyarts3.Workspace.ray_path_observer_agendaSetGeometric`.  Determines how to densify the geometric path.
+    - For use with :func:`~pyarts3.workspace.Workspace.ray_path_observer_agendaSetGeometric`.  Determines how to densify the geometric path.
   * - :class:`~pyarts3.arts.ray_point_back_propagation_agendaOperator`
     - This is the operator for free customization of the agenda.  See :attr:`~pyarts3.arts.ray_point_back_propagation_agendaOperator` for more information.
   * - :class:`~pyarts3.arts.single_propmat_agendaOperator`
@@ -1238,8 +1265,8 @@ pyarts3.arts
 .. list-table::
 
     * - ``pyarts3.arts.MassMeanSize``
-      - :class:`~MGDTwoMomentType`
+      - :class:`~pyarts3.arts.MGDTwoMomentType`
       - MGDTwoMomentType.MassMeanSize
     * - ``pyarts3.arts.MassNumberDensity``
-      - :class:`~MGDTwoMomentType`
+      - :class:`~pyarts3.arts.MGDTwoMomentType`
       - MGDTwoMomentType.MassNumberDensity

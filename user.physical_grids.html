@@ -63,11 +63,11 @@
 <li class="toctree-l2"><a class="reference internal" href="user.surf_field.html">The surface and planet</a></li>
 <li class="toctree-l2"><a class="reference internal" href="user.subsurf_field.html">The subsurface</a></li>
 <li class="toctree-l2"><a class="reference internal" href="user.sensors.html">Sensor description</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user.oem.html">Configuring an optimal-estimation retrieval</a></li>
 <li class="toctree-l2"><a class="reference internal" href="user.tmatrix.html">T-matrix interface</a></li>
 <li class="toctree-l2"><a class="reference internal" href="user.heating.html">Radiative heating rates</a></li>
 <li class="toctree-l2 current"><a class="current reference internal" href="#">Physical grids</a></li>
 <li class="toctree-l2"><a class="reference internal" href="user.surface_emissivity.html">Empirical microwave surface emissivity</a></li>
-<li class="toctree-l2"><a class="reference internal" href="user.oem.html">Retrieval transformations</a></li>
 <li class="toctree-l2"><a class="reference internal" href="user.disort.html">DISORT input and output conventions</a></li>
 <li class="toctree-l2"><a class="reference internal" href="user.radiative_transfer.html">Radiative-transfer layer options</a></li>
 <li class="toctree-l2"><a class="reference internal" href="concepts.html">Mathematics and physical concepts</a></li>
@@ -129,32 +129,16 @@ descending order.  The range is regardless of sorting [-inf, inf].</p>
 <p>The latitude grid is a vector of latitudes, in degrees,
 that defines a horizontal coordinate upon an ellipsoid.
 It is always in ascending order, and its range is [-90, 90].</p>
-<p>Use these methods to check the latitude grid for correctness:</p>
-<ul class="simple">
-<li><p><code class="xref py py-func docutils literal notranslate"><span class="pre">atm_fieldCheck()</span></code></p></li>
-<li><p><code class="xref py py-func docutils literal notranslate"><span class="pre">surf_fieldCheck()</span></code></p></li>
-<li><p><code class="xref py py-func docutils literal notranslate"><span class="pre">subsurf_fieldCheck()</span></code></p></li>
-</ul>
-<p>The only way to fix this if the grid is not valid is
-to regrid the data manually.</p>
+<p><a class="reference internal" href="pyarts3.arts.LatGrid.html#pyarts3.arts.LatGrid" title="pyarts3.arts.LatGrid"><code class="xref py py-class docutils literal notranslate"><span class="pre">LatGrid</span></code></a> validates the latitude grid when constructed
+or assigned. Invalid data must be regridded before it can be used.</p>
 </li>
 <li><p>Longitude grid.</p>
 <p>The longitude grid is a vector of longitudes, in degrees,
 that defines a horizontal coordinate upon an ellipsoid.
 It is always in ascending order, and its range is [-180, 180).</p>
-<p>Use these methods to check the longitudes grid for correctness:</p>
-<ul class="simple">
-<li><p><code class="xref py py-func docutils literal notranslate"><span class="pre">atm_fieldCheck()</span></code></p></li>
-<li><p><code class="xref py py-func docutils literal notranslate"><span class="pre">surf_fieldCheck()</span></code></p></li>
-<li><p><code class="xref py py-func docutils literal notranslate"><span class="pre">subsurf_fieldCheck()</span></code></p></li>
-</ul>
-<p>If these fail because of the longitude grid,
-there are methods to fix the cyclicity of the grid:</p>
-<ul class="simple">
-<li><p><code class="xref py py-func docutils literal notranslate"><span class="pre">atm_fieldFixCyclicity()</span></code></p></li>
-<li><p><code class="xref py py-func docutils literal notranslate"><span class="pre">surf_fieldFixCyclicity()</span></code></p></li>
-<li><p><code class="xref py py-func docutils literal notranslate"><span class="pre">subsurf_fieldFixCyclicity()</span></code></p></li>
-</ul>
+<p><a class="reference internal" href="pyarts3.arts.LonGrid.html#pyarts3.arts.LonGrid" title="pyarts3.arts.LonGrid"><code class="xref py py-class docutils literal notranslate"><span class="pre">LonGrid</span></code></a> validates the longitude grid when constructed
+or assigned. Convert longitude conventions and regrid the data as needed
+before constructing the grid.</p>
 </li>
 <li><p>Frequency grid.</p>
 <p>The frequency grid is a vector of frequencies, in hertz,

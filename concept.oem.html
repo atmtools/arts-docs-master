@@ -65,11 +65,11 @@
 <li class="toctree-l2"><a class="reference internal" href="user.surf_field.html">The surface and planet</a></li>
 <li class="toctree-l2"><a class="reference internal" href="user.subsurf_field.html">The subsurface</a></li>
 <li class="toctree-l2"><a class="reference internal" href="user.sensors.html">Sensor description</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user.oem.html">Configuring an optimal-estimation retrieval</a></li>
 <li class="toctree-l2"><a class="reference internal" href="user.tmatrix.html">T-matrix interface</a></li>
 <li class="toctree-l2"><a class="reference internal" href="user.heating.html">Radiative heating rates</a></li>
 <li class="toctree-l2"><a class="reference internal" href="user.physical_grids.html">Physical grids</a></li>
 <li class="toctree-l2"><a class="reference internal" href="user.surface_emissivity.html">Empirical microwave surface emissivity</a></li>
-<li class="toctree-l2"><a class="reference internal" href="user.oem.html">Retrieval transformations</a></li>
 <li class="toctree-l2"><a class="reference internal" href="user.disort.html">DISORT input and output conventions</a></li>
 <li class="toctree-l2"><a class="reference internal" href="user.radiative_transfer.html">Radiative-transfer layer options</a></li>
 <li class="toctree-l2 current"><a class="reference internal" href="concepts.html">Mathematics and physical concepts</a><ul class="current">
@@ -80,7 +80,14 @@
 <li class="toctree-l3"><a class="reference internal" href="concept.heating.html">Radiative heating rates</a></li>
 <li class="toctree-l3 current"><a class="current reference internal" href="#">Optimal estimation</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="#linearization">Linearization</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#covariances-and-coordinates">Covariances and coordinates</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#levenberg-marquardt-damping">Levenberg–Marquardt damping</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#state-step-convergence-measures">State-step convergence measures</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#gain-averaging-kernel-and-retrieval-uncertainty">Gain, averaging kernel, and retrieval uncertainty</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#information-carried-by-the-measurements">Information carried by the measurements</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#transforming-the-jacobian-matrix">Transforming the Jacobian matrix</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#matching-grid-cross-correlation">Matching-grid cross correlation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#reduced-optimal-estimation">Reduced optimal estimation</a></li>
 </ul>
 </li>
 </ul>
@@ -123,16 +130,18 @@
              
   <section id="optimal-estimation">
 <span id="sec-oem"></span><h1>Optimal estimation<a class="headerlink" href="#optimal-estimation" title="Link to this heading"></a></h1>
+<p>For configuration and interpretation of retrieval outputs, see
+<a class="reference internal" href="user.oem.html#sec-user-oem"><span class="std std-ref">Configuring an optimal-estimation retrieval</span></a>.</p>
 <p>The core expression of optimal estimation in ARTS
-follows from <span id="id1">Rodgers [<a class="reference internal" href="bibliography.html#id143" title="C.D. Rodgers. Inverse methods for atmospheric sounding: Theory and practise. World Scientific Publishing, 1 edition, 2000.">30</a>]</span>.
+follows from <span id="id1">Rodgers [<a class="reference internal" href="bibliography.html#id143" title="C.D. Rodgers. Inverse methods for atmospheric sounding: Theory and practise. World Scientific Publishing, 1 edition, 2000.">31</a>]</span>.
 He formulates the core expression of a measurement as</p>
 <div class="math notranslate nohighlight">
 \[\vec{y} = F\left(\vec{x}\right) + \epsilon,\]</div>
 <p>where <span class="math notranslate nohighlight">\(\vec{y}\)</span> is a measurement vector
-(i.e., <a class="reference internal" href="pyarts3.workspace.Workspace.measurement_vec.html#pyarts3.workspace.Workspace.measurement_vec" title="pyarts3.workspace.Workspace.measurement_vec"><code class="xref py py-attr docutils literal notranslate"><span class="pre">measurement_vec</span></code></a>
+(i.e., <a class="reference internal" href="pyarts3.arts.OptimalEstimationData.html#pyarts3.arts.OptimalEstimationData.measurement_vec" title="pyarts3.arts.OptimalEstimationData.measurement_vec"><code class="xref py py-attr docutils literal notranslate"><span class="pre">measurement_vec</span></code></a>
 in the ARTS workspace),
 <span class="math notranslate nohighlight">\(\vec{x}\)</span> is the state of the model
-(i.e., <a class="reference internal" href="pyarts3.workspace.Workspace.model_state_vec.html#pyarts3.workspace.Workspace.model_state_vec" title="pyarts3.workspace.Workspace.model_state_vec"><code class="xref py py-attr docutils literal notranslate"><span class="pre">model_state_vec</span></code></a>
+(i.e., <a class="reference internal" href="pyarts3.arts.OptimalEstimationData.html#pyarts3.arts.OptimalEstimationData.model_state_vec" title="pyarts3.arts.OptimalEstimationData.model_state_vec"><code class="xref py py-attr docutils literal notranslate"><span class="pre">model_state_vec</span></code></a>
 in the ARTS workspace),
 <span class="math notranslate nohighlight">\(F\)</span> is the model (i.e., ARTS itself), and
 <span class="math notranslate nohighlight">\(\epsilon\)</span> is some measurement error that cannot
@@ -154,18 +163,17 @@ that minimizes some cost-function, which in ARTS is defined as</p>
 <span class="math notranslate nohighlight">\(\mathbf{S}_a\)</span> is the covariance of the model state a priori.</p>
 <section id="linearization">
 <h2>Linearization<a class="headerlink" href="#linearization" title="Link to this heading"></a></h2>
-<p>The optimal estimation methods in ARTS only work if it is possible to
-linearize <span class="math notranslate nohighlight">\(F\left(\vec{x}\right)\)</span> around <span class="math notranslate nohighlight">\(\vec{x}\)</span>.
-This is equivalent to stating that</p>
+<p>The iterative methods use a local linear approximation to the forward model
+around the current state <span class="math notranslate nohighlight">\(\vec{x}_i\)</span>:</p>
 <div class="math notranslate nohighlight">
-\[\vec{y} = \vec{y}_f + \mathbf{J} \left(\vec{x} - \vec{x}_a\right)\]</div>
-<p>where we can take the partial derivative to find that</p>
+\[F(\vec{x}) \approx F(\vec{x}_i) + \mathbf{J}_i (\vec{x} - \vec{x}_i).\]</div>
+<p>Here</p>
 <div class="math notranslate nohighlight">
-\[\mathbf{J} = \frac{\partial \vec{y}}{\partial \vec{x}}\]</div>
+\[\mathbf{J}_i = \left.\frac{\partial F}{\partial \vec{x}}\right|_{\vec{x}_i}\]</div>
 <p>is the Jacobian matrix
-(i.e., <a class="reference internal" href="pyarts3.workspace.Workspace.measurement_jac.html#pyarts3.workspace.Workspace.measurement_jac" title="pyarts3.workspace.Workspace.measurement_jac"><code class="xref py py-attr docutils literal notranslate"><span class="pre">measurement_jac</span></code></a>
+(i.e., <a class="reference internal" href="pyarts3.arts.OptimalEstimationData.html#pyarts3.arts.OptimalEstimationData.measurement_jac" title="pyarts3.arts.OptimalEstimationData.measurement_jac"><code class="xref py py-attr docutils literal notranslate"><span class="pre">measurement_jac</span></code></a>
 in the ARTS workspace).</p>
-<p>One approach to minimize <span class="math notranslate nohighlight">\(\vec{x}\)</span> is to
+<p>One approach to minimize the cost function is to
 use a Gauss-Newton approach to update the state
 of the atmosphere.  This might look like</p>
 <div class="math notranslate nohighlight">
@@ -175,9 +183,216 @@ of the atmosphere.  This might look like</p>
 \mathbf{J}\left(\vec{x}_i-\vec{x}_a\right)\right],\]</div>
 <div class="math notranslate nohighlight">
 \[\vec{y}_f = F\left(\vec{x}_i\right)\]</div>
-<p>for <span class="math notranslate nohighlight">\(i\)</span> starting at <span class="math notranslate nohighlight">\(a\)</span> or <span class="math notranslate nohighlight">\(0\)</span> and increasing the
-count until the cost functions above are not decreasing anymore, or
-too slowly to warrant more iterations.</p>
+<p>The Jacobian and simulated measurement in this expression are evaluated at
+the current state.  Iteration stops according to the convergence criterion
+and iteration limit.  The state-step measures are defined below;
+settings are described in <a class="reference internal" href="user.oem.html#sec-user-oem"><span class="std std-ref">Configuring an optimal-estimation retrieval</span></a>.  A decrease in cost alone does not
+establish convergence.</p>
+</section>
+<section id="covariances-and-coordinates">
+<span id="sec-oem-covariance"></span><h2>Covariances and coordinates<a class="headerlink" href="#covariances-and-coordinates" title="Link to this heading"></a></h2>
+<p>A covariance matrix has variances on its diagonal.  Its off-diagonal entries
+can be expressed in terms of standard deviations and a correlation matrix:</p>
+<div class="math notranslate nohighlight">
+\[S_{ij}=\sigma_i R_{ij}\sigma_j.\]</div>
+<p>Thus each covariance entry has the product of the units of its two coordinates.
+The covariance is symmetric and positive semidefinite; the inverses in the
+optimal-estimation expressions require positive definiteness.  A positive
+diagonal alone does not imply positive definiteness.  The inverse covariance
+is the precision matrix.  In general, correlations imply</p>
+<div class="math notranslate nohighlight">
+\[(\mathbf{S}^{-1})_{ii} \ne \frac{1}{S_{ii}}.\]</div>
+<p>For a coordinate transformation <span class="math notranslate nohighlight">\(\vec{x}=f(\vec{t})\)</span>, the local
+covariance transformation is</p>
+<div class="math notranslate nohighlight">
+\[\mathbf{S}_x \approx \mathbf{B}\mathbf{S}_t\mathbf{B}^{\top},
+\qquad \mathbf{B}=\frac{\partial f}{\partial\vec{t}}.\]</div>
+<p>This is exact for an affine transformation.  A nonlinear transformation
+also changes the shape of the distribution; a Gaussian prior in native
+coordinates need not remain Gaussian in transformed coordinates.</p>
+<p>For correlated measurement errors, the quadratic measurement cost can be
+written using a whitened residual.  With a Cholesky factorization
+<span class="math notranslate nohighlight">\(\mathbf{S}_\epsilon=\mathbf{L}\mathbf{L}^{\top}\)</span>,</p>
+<div class="math notranslate nohighlight">
+\[\vec{r}_w=\mathbf{L}^{-1}\bigl(\vec{y}-F(\vec{x})\bigr),
+\qquad \chi_y^2=\frac{\vec{r}_w^{\top}\vec{r}_w}{m}.\]</div>
+<p>Numerical state scaling is distinct from a change of statistical coordinates.
+For a diagonal matrix of positive scales <span class="math notranslate nohighlight">\(\mathbf{T}\)</span>, solving
+<span class="math notranslate nohighlight">\(\mathbf{H}\Delta\vec{x}=-\vec{g}\)</span> is equivalent in exact arithmetic to</p>
+<div class="math notranslate nohighlight">
+\[(\mathbf{T}\mathbf{H}\mathbf{T})\vec{z}=-\mathbf{T}\vec{g},
+\qquad \Delta\vec{x}=\mathbf{T}\vec{z}.\]</div>
+<p>This changes the conditioning of the linear system while retaining the
+same objective and solution in the original coordinates.</p>
+<p>For the measurement-space system, define</p>
+<div class="math notranslate nohighlight">
+\[\mathbf{M}=\mathbf{J}\mathbf{S}_a\mathbf{J}^{\top}+\mathbf{S}_\epsilon,
+\qquad
+\vec{r}=\vec{y}-F(\vec{x}_i)+\mathbf{J}(\vec{x}_i-\vec{x}_a).\]</div>
+<p>Then solve <span class="math notranslate nohighlight">\(\mathbf{M}\vec{u}=\vec{r}\)</span> and update
+<span class="math notranslate nohighlight">\(\vec{x}_{i+1}=\vec{x}_a+\mathbf{S}_a\mathbf{J}^{\top}\vec{u}\)</span>.
+For a diagonal matrix of positive measurement scales <span class="math notranslate nohighlight">\(\mathbf{D}\)</span>,
+the equivalent scaled solve is</p>
+<div class="math notranslate nohighlight">
+\[(\mathbf{D}^{-1}\mathbf{M}\mathbf{D}^{-1})\vec{v}
+  =\mathbf{D}^{-1}\vec{r},
+\qquad \vec{u}=\mathbf{D}^{-1}\vec{v}.\]</div>
+<p>Choosing <span class="math notranslate nohighlight">\(D_{ii}=\sqrt{S_{\epsilon,ii}}\)</span> scales by measurement noise
+standard deviations. This is not full whitening when measurement errors
+are correlated. This measurement scaling matrix is distinct from the
+prior-precision damping matrix introduced below.</p>
+</section>
+<section id="levenberg-marquardt-damping">
+<span id="sec-oem-damping"></span><h2>Levenberg–Marquardt damping<a class="headerlink" href="#levenberg-marquardt-damping" title="Link to this heading"></a></h2>
+<p>Let <span class="math notranslate nohighlight">\(J=m\chi^2\)</span> denote the unnormalized objective.  Define its
+half-gradient and the Gauss–Newton approximation to its half-Hessian by</p>
+<div class="math notranslate nohighlight">
+\[\vec{g}=\mathbf{J}^{\top}\mathbf{S}_\epsilon^{-1}
+  \bigl(F(\vec{x})-\vec{y}\bigr)
+  +\mathbf{S}_a^{-1}(\vec{x}-\vec{x}_a),
+\qquad
+\mathbf{H}=\mathbf{J}^{\top}\mathbf{S}_\epsilon^{-1}\mathbf{J}
+  +\mathbf{S}_a^{-1}.\]</div>
+<p>The damped step used by ARTS is</p>
+<div class="math notranslate nohighlight">
+\[(\mathbf{H}+\gamma\mathbf{D})\Delta\vec{x}=-\vec{g},
+\qquad
+\mathbf{D}=\operatorname{diag}
+            \bigl(\operatorname{diag}(\mathbf{S}_a^{-1})\bigr).\]</div>
+<p>Larger <span class="math notranslate nohighlight">\(\gamma\)</span> penalizes larger steps in the precision-scaled
+coordinates.  At <span class="math notranslate nohighlight">\(\gamma=0\)</span>, the step equals the Gauss–Newton step.
+The damping penalty modifies the local step, not the objective being
+minimized.</p>
+<p>For a candidate step, the predicted decrease in the full, unnormalized
+objective is</p>
+<div class="math notranslate nohighlight">
+\[\Delta J_{\rm predicted}
+  =-2\vec{g}^{\top}\Delta\vec{x}
+    -\Delta\vec{x}^{\top}\mathbf{H}\Delta\vec{x}.\]</div>
+<p>The corresponding actual decrease and their ratio are</p>
+<div class="math notranslate nohighlight">
+\[\Delta J_{\rm actual}=J(\vec{x})-J(\vec{x}+\Delta\vec{x}),
+\qquad
+\rho=\frac{\Delta J_{\rm actual}}{\Delta J_{\rm predicted}}.\]</div>
+<p>For an affine forward model, the local quadratic is exact, giving
+<span class="math notranslate nohighlight">\(\rho=1\)</span> whenever the predicted reduction is nonzero.  The factor
+of two is required because <span class="math notranslate nohighlight">\(\vec{g}\)</span> and <span class="math notranslate nohighlight">\(\mathbf{H}\)</span> refer
+to half the objective.  A ratio of two would mix the full cost with its
+half-cost prediction.  A zero predicted reduction makes the ratio
+undefined; near zero, rounding of the computed costs can dominate it.</p>
+</section>
+<section id="state-step-convergence-measures">
+<span id="sec-oem-convergence"></span><h2>State-step convergence measures<a class="headerlink" href="#state-step-convergence-measures" title="Link to this heading"></a></h2>
+<p>For <span class="math notranslate nohighlight">\(n\)</span> retrieved state elements, the state-space formulation uses
+the Rodgers 5.31 measure</p>
+<div class="math notranslate nohighlight">
+\[d_{531}=\frac{|\Delta\vec{x}^{\top}\vec{g}|}{n},\]</div>
+<p>where the half-gradient <span class="math notranslate nohighlight">\(\vec{g}\)</span> is evaluated before the step.
+The measurement-space formulation uses the Rodgers 5.30 measure</p>
+<div class="math notranslate nohighlight">
+\[d_{530}=\frac{\Delta\vec{x}^{\top}\mathbf{H}\Delta\vec{x}}{n}.\]</div>
+<p>Both quantities are dimensionless.  The measures agree for an exact
+undamped Gauss–Newton step, but need not agree for damped or approximate
+steps.  They are distinct from relative changes in the cost function and
+from an unweighted distance between state vectors.</p>
+<p>The undamped step and its decrement are</p>
+<div class="math notranslate nohighlight">
+\[\Delta\vec{x}_{\rm GN}=-\mathbf{H}^{-1}\vec{g},
+\qquad
+\delta=-\vec{g}^{\top}\Delta\vec{x}_{\rm GN}
+       =\vec{g}^{\top}\mathbf{H}^{-1}\vec{g}.\]</div>
+<p>For positive-definite <span class="math notranslate nohighlight">\(\mathbf{H}\)</span>, <span class="math notranslate nohighlight">\(\delta\geq0\)</span>, and
+<span class="math notranslate nohighlight">\(\delta=0\)</span> exactly when <span class="math notranslate nohighlight">\(\vec{g}=0\)</span>.  Its normalized value
+<span class="math notranslate nohighlight">\(\delta/n\)</span> equals both state-step measures for an exact undamped
+solve.  The full objective’s predicted decrease for this step is
+<span class="math notranslate nohighlight">\(\delta\)</span>.  A small undamped decrement thus provides a stationarity
+measure when cost differences approach numerical resolution.  By
+contrast, arbitrarily strong damping can make a damped step arbitrarily
+small while the gradient remains nonzero.</p>
+</section>
+<section id="gain-averaging-kernel-and-retrieval-uncertainty">
+<span id="sec-oem-uncertainty"></span><h2>Gain, averaging kernel, and retrieval uncertainty<a class="headerlink" href="#gain-averaging-kernel-and-retrieval-uncertainty" title="Link to this heading"></a></h2>
+<p>In the linear Gaussian model, the posterior covariance, gain, and
+averaging kernel are</p>
+<div class="math notranslate nohighlight">
+\[\widehat{\mathbf{S}}=
+  \bigl(\mathbf{S}_a^{-1}+\mathbf{J}^{\top}
+  \mathbf{S}_\epsilon^{-1}\mathbf{J}\bigr)^{-1},
+\qquad
+\mathbf{G}=\widehat{\mathbf{S}}\mathbf{J}^{\top}\mathbf{S}_\epsilon^{-1},
+\qquad
+\mathbf{A}=\mathbf{G}\mathbf{J}.\]</div>
+<p>The observation and smoothing contributions in state coordinates are</p>
+<div class="math notranslate nohighlight">
+\[\mathbf{S}_{\rm obs}=\mathbf{G}\mathbf{S}_\epsilon\mathbf{G}^{\top},
+\qquad
+\mathbf{S}_{\rm smooth}=(\mathbf{I}-\mathbf{A})\mathbf{S}_a
+                        (\mathbf{I}-\mathbf{A})^{\top}.\]</div>
+<p>With the stated covariances and model assumptions,
+<span class="math notranslate nohighlight">\(\widehat{\mathbf{S}}=\mathbf{S}_{\rm obs}+\mathbf{S}_{\rm smooth}\)</span>.
+For a nonlinear retrieval, evaluating these expressions at the retrieved
+state gives a local approximation.  Their uncertainty interpretation
+requires that the prior covariance represents the assumed prior uncertainty.
+The observation contribution alone is not the full posterior covariance.</p>
+</section>
+<section id="information-carried-by-the-measurements">
+<span id="sec-oem-information"></span><h2>Information carried by the measurements<a class="headerlink" href="#information-carried-by-the-measurements" title="Link to this heading"></a></h2>
+<p>Factor the prior and measurement covariances as
+<span class="math notranslate nohighlight">\(\mathbf{S}_a=\mathbf{L}_a\mathbf{L}_a^{\top}\)</span> and
+<span class="math notranslate nohighlight">\(\mathbf{S}_\epsilon=\mathbf{L}_\epsilon\mathbf{L}_\epsilon^{\top}\)</span>.
+The dimensionless sensitivity matrix and its singular value decomposition are</p>
+<div class="math notranslate nohighlight">
+\[\widetilde{\mathbf{J}}=
+  \mathbf{L}_\epsilon^{-1}\mathbf{J}\mathbf{L}_a
+  =\mathbf{U}\mathbf{\Sigma}\mathbf{V}^{\top}.\]</div>
+<p>Each singular value <span class="math notranslate nohighlight">\(s_i\)</span> measures the response of a unit-prior
+state mode relative to the measurement error.  Missing singular values
+when <span class="math notranslate nohighlight">\(m&lt;n\)</span> are zero.  In coordinates
+<span class="math notranslate nohighlight">\(\vec{z}=\mathbf{L}_a^{-1}(\vec{x}-\vec{x}_a)\)</span>, the columns of
+<span class="math notranslate nohighlight">\(\mathbf{V}\)</span> describe independent prior modes.  Their posterior
+variances are <span class="math notranslate nohighlight">\(1/(1+s_i^2)\)</span>, giving the mode variance reductions</p>
+<div class="math notranslate nohighlight">
+\[a_i=\frac{s_i^2}{1+s_i^2}.\]</div>
+<p>These are the eigenvalues of the averaging kernel expressed in prior
+coordinates.  Their use as an information spectrum is described by
+<span id="id2">Nesser <em>et al.</em> [<a class="reference internal" href="bibliography.html#id217" title="Hannah Nesser, Daniel J. Jacob, Joannes D. Maasakkers, Tia R. Scarpelli, Melissa P. Sulprizio, Yuzhong Zhang, and Chris H. Rycroft. Reduced-cost construction of Jacobian matrices for high-resolution inversions of satellite observations of atmospheric composition. Atmospheric Measurement Techniques, 14(8):5521–5534, 2021. URL: https://amt.copernicus.org/articles/14/5521/2021/, doi:10.5194/amt-14-5521-2021.">25</a>]</span>.  A mode with <span class="math notranslate nohighlight">\(s_i=1\)</span> loses half its prior
+variance; an unobserved mode with <span class="math notranslate nohighlight">\(s_i=0\)</span> retains its prior variance.</p>
+<p>The physical state modes are the columns of
+<span class="math notranslate nohighlight">\(\mathbf{P}=\mathbf{L}_a\mathbf{V}\)</span>.  They satisfy
+<span class="math notranslate nohighlight">\(\mathbf{P}^{\top}\mathbf{S}_a^{-1}\mathbf{P}=\mathbf{I}\)</span>.
+The posterior covariance can be reconstructed as</p>
+<div class="math notranslate nohighlight">
+\[\widehat{\mathbf{S}}=
+  \mathbf{P}\operatorname{diag}\left(\frac{1}{1+s_i^2}\right)
+  \mathbf{P}^{\top}.\]</div>
+<p>The marginal variance reduction for state element <span class="math notranslate nohighlight">\(j\)</span> is
+<span class="math notranslate nohighlight">\(1-\widehat{S}_{jj}/S_{a,jj}\)</span>.  This refers to an individual
+coordinate and is generally different from the variance reduction of
+a mode combining several state elements.  A mode’s sign is arbitrary;
+equal singular values also allow rotations within their shared subspace.</p>
+<p>Two scalar summaries are the degrees of freedom for signal and the
+Gaussian entropy reduction in bits:</p>
+<div class="math notranslate nohighlight">
+\[d_s=\operatorname{tr}(\mathbf{A})=\sum_{i=1}^{n}a_i,
+\qquad
+H=\frac{1}{2}\log_2\frac{\det\mathbf{S}_a}{\det\widehat{\mathbf{S}}}
+ =\frac{1}{2}\sum_{i=1}^{n}\log_2(1+s_i^2).\]</div>
+<p>These quantities depend on the Jacobian and assumed covariances, not on
+the realized measurement residual.  For a nonlinear forward model they
+describe only the local linear approximation at the Jacobian’s state.</p>
+<p>For a measurement and a forward prediction at the prior mean, define
+the innovation and its covariance by</p>
+<div class="math notranslate nohighlight">
+\[\vec{r}=\vec{y}-F(\vec{x}_a),
+\qquad
+\mathbf{S}_r=\mathbf{S}_\epsilon+
+                \mathbf{J}\mathbf{S}_a\mathbf{J}^{\top}.\]</div>
+<p>Under the linear Gaussian model with independent prior and observation
+errors, <span class="math notranslate nohighlight">\(\vec{r}^{\top}\mathbf{S}_r^{-1}\vec{r}\)</span> follows a
+chi-squared distribution with <span class="math notranslate nohighlight">\(m\)</span> degrees of freedom and mean
+<span class="math notranslate nohighlight">\(m\)</span>.  This is a check of a prior prediction and the assumed
+uncertainties.  Replacing the prior prediction with a fitted measurement
+does not give this distribution.</p>
 </section>
 <section id="transforming-the-jacobian-matrix">
 <h2>Transforming the Jacobian matrix<a class="headerlink" href="#transforming-the-jacobian-matrix" title="Link to this heading"></a></h2>
@@ -232,12 +447,9 @@ so that</p>
 <p>for any transformation or mapping to work.  It must also be possible
 to take the partial derivative of <span class="math notranslate nohighlight">\(\vec{t}\)</span> with regards
 to <span class="math notranslate nohighlight">\(\vec{x}\)</span>.</p>
-<p>If we put this in the form of the linearized forward simulation,</p>
-<div class="math notranslate nohighlight">
-\[\vec{y}_f = \mathbf{J} \vec{x} = \mathbf{J} f\left(\vec{t}\right).\]</div>
-<p>Here <span class="math notranslate nohighlight">\(\mathbf{J}\)</span> is still the partial derivative with regards to
-<span class="math notranslate nohighlight">\(\vec{x}\)</span>.  However, all partial derivatives will have been
-computed in terms of <span class="math notranslate nohighlight">\(\vec{t}\)</span>, since this is the native unit.
+<p>The Jacobian <span class="math notranslate nohighlight">\(\mathbf{J}\)</span> is the derivative with respect to
+the retrieved coordinates <span class="math notranslate nohighlight">\(\vec{x}\)</span>.  The forward model first
+computes derivatives in its native coordinates <span class="math notranslate nohighlight">\(\vec{t}\)</span>.
 If we introduce</p>
 <div class="math notranslate nohighlight">
 \[\mathbf{J}' = \frac{\partial \vec{y}}{\partial \vec{t}},\]</div>
@@ -250,7 +462,7 @@ To make use of this style of transformation, we must provide
 matching <span class="math notranslate nohighlight">\(f\)</span> and <span class="math notranslate nohighlight">\(f^{-1}\)</span>, as well as a way to compute
 the partial derivative of <span class="math notranslate nohighlight">\(f^{-1}\)</span> with regards to
 <span class="math notranslate nohighlight">\(\vec{x}\)</span>.</p>
-<p>See <a class="reference internal" href="user.oem.html"><span class="doc">Retrieval transformations</span></a> for assigning these operators to a Jacobian target.</p>
+<p>See <a class="reference internal" href="user.oem.html"><span class="doc">Configuring an optimal-estimation retrieval</span></a> for assigning these operators to a Jacobian target.</p>
 <section id="relative-retrievals">
 <h4>Relative retrievals<a class="headerlink" href="#relative-retrievals" title="Link to this heading"></a></h4>
 <p>This is a model state vector transformation.
@@ -369,6 +581,182 @@ and are not updated between iterations.</p>
 </div>
 </section>
 </section>
+</section>
+<section id="matching-grid-cross-correlation">
+<h2>Matching-grid cross correlation<a class="headerlink" href="#matching-grid-cross-correlation" title="Link to this heading"></a></h2>
+<p>Let the marginal prior covariances of temperature and log-water be
+<span class="math notranslate nohighlight">\(\mathbf{S}_T=\operatorname{diag}(\sigma_{T,i}^2)\)</span> and
+<span class="math notranslate nohighlight">\(\mathbf{S}_q=\operatorname{diag}(\sigma_{q,i}^2)\)</span>, where
+<span class="math notranslate nohighlight">\(q_i=\ln(\mathrm{VMR}_i)\)</span>.  Correlating only matching grid points
+with coefficient <span class="math notranslate nohighlight">\(\rho\)</span> gives</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}C_{ij} = \delta_{ij}\rho\sigma_{T,i}\sigma_{q,i},
+\qquad
+\mathbf{S}_a = \begin{pmatrix} \mathbf{S}_T &amp; \mathbf{C} \\ \mathbf{C}^{\top} &amp; \mathbf{S}_q \end{pmatrix}.\end{split}\]</div>
+<p>For positive marginal variances this two-target covariance is positive
+definite exactly when <span class="math notranslate nohighlight">\(|\rho|&lt;1\)</span>.  The conditional prior mean is</p>
+<div class="math notranslate nohighlight">
+\[E[q_i-q_{a,i}\mid T_i-T_{a,i}]
+= \rho\frac{\sigma_{q,i}}{\sigma_{T,i}}(T_i-T_{a,i}),\]</div>
+<p>and its conditional variance is
+<span class="math notranslate nohighlight">\(\sigma_{q,i}^2(1-\rho^2)\)</span>.  Correlation therefore expresses a
+statistical preference with residual uncertainty, while preserving the
+unconditional marginal variances.  With more than two correlated targets,
+all pair coefficients must jointly define a positive-definite covariance.</p>
+</section>
+<section id="reduced-optimal-estimation">
+<span id="sec-reduced-oem"></span><h2>Reduced optimal estimation<a class="headerlink" href="#reduced-optimal-estimation" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">oemCalcReduced</span></code> uses a fixed state expansion and measurement projection:</p>
+<div class="math notranslate nohighlight">
+\[\vec{x}=\vec{x}_a+\mathbf{B}\vec{z},\qquad
+\vec{y}_r=\mathbf{C}\vec{y},\qquad
+\mathbf{J}_r=\mathbf{C}\mathbf{J}\mathbf{B}.\]</div>
+<p>For <span class="math notranslate nohighlight">\(n\)</span> full states and <span class="math notranslate nohighlight">\(m\)</span> full measurements,
+<span class="math notranslate nohighlight">\(\mathbf{B}\in\mathbb{R}^{n\times r}\)</span> has independent columns and
+<span class="math notranslate nohighlight">\(\mathbf{C}\in\mathbb{R}^{q\times m}\)</span> has independent rows. Substitution
+in the prior penalty and propagation of measurement errors give</p>
+<div class="math notranslate nohighlight">
+\[\mathbf{S}_{a,r}=(\mathbf{B}^{\top}\mathbf{S}_a^{-1}\mathbf{B})^{-1},
+\qquad
+\mathbf{S}_{\epsilon,r}=\mathbf{C}\mathbf{S}_\epsilon\mathbf{C}^{\top}.\]</div>
+<p>The reduced objective is</p>
+<div class="math notranslate nohighlight">
+\[\Phi_r(\vec{z}) =
+    \vec{z}^{\top}\mathbf{S}_{a,r}^{-1}\vec{z}
+    + \left[\mathbf{C}(\vec{y}-\vec{F}(\vec{x}_a+\mathbf{B}\vec{z}))\right]^{\top}
+      \mathbf{S}_{\epsilon,r}^{-1}
+      \left[\mathbf{C}(\vec{y}-\vec{F}(\vec{x}_a+\mathbf{B}\vec{z}))\right].\]</div>
+<p>This restricts the state to an affine subspace; it does not marginalize
+discarded state variability into the measurement error. The reduced gain
+and its mapping back to the original coordinates are</p>
+<div class="math notranslate nohighlight">
+\[\mathbf{G}_r =
+    (\mathbf{S}_{a,r}^{-1}
+     +\mathbf{J}_r^{\top}\mathbf{S}_{\epsilon,r}^{-1}\mathbf{J}_r)^{-1}
+     \mathbf{J}_r^{\top}\mathbf{S}_{\epsilon,r}^{-1},
+\qquad \mathbf{G}=\mathbf{B}\mathbf{G}_r\mathbf{C}.\]</div>
+<p>LM uses the projected damping matrix</p>
+<div class="math notranslate nohighlight">
+\[\mathbf{D}_r =
+    \mathbf{B}^{\top}\operatorname{diag}(\mathbf{S}_a^{-1})\mathbf{B}.\]</div>
+<p>Thus invertible, square reductions preserve the objective and the exact LM
+linear step under coordinate transformation. Numerical tolerances can still
+affect the iteration path; the convergence measure uses the reduced state
+dimension.</p>
+<p>For the whitened singular-value decomposition
+<span class="math notranslate nohighlight">\(\mathbf{L}_\epsilon^{-1}\mathbf{J}\mathbf{L}_a
+=\mathbf{U}\boldsymbol{\Sigma}\mathbf{V}^{\top}\)</span>, first consider the full
+orthogonal matrices <span class="math notranslate nohighlight">\(\mathbf{U}\in\mathbb{R}^{m\times m}\)</span> and
+<span class="math notranslate nohighlight">\(\mathbf{V}\in\mathbb{R}^{n\times n}\)</span>. The complete bases</p>
+<div class="math notranslate nohighlight">
+\[\mathbf{B}_{\rm full}=\mathbf{L}_a\mathbf{V},\qquad
+\mathbf{C}_{\rm full}=\mathbf{U}^{\top}\mathbf{L}_\epsilon^{-1}\]</div>
+<p>are invertible coordinate transformations. No information is lost,
+including in the null spaces:</p>
+<div class="math notranslate nohighlight">
+\[\mathbf{S}_a=\mathbf{B}_{\rm full}\mathbf{B}_{\rm full}^{\top},
+\qquad
+\mathbf{S}_\epsilon=
+    \mathbf{C}_{\rm full}^{-1}\mathbf{C}_{\rm full}^{-\top},
+\qquad
+\mathbf{C}_{\rm full}\mathbf{J}\mathbf{B}_{\rm full}
+    =\boldsymbol{\Sigma}.\]</div>
+<p>Here <span class="math notranslate nohighlight">\(\boldsymbol{\Sigma}\in\mathbb{R}^{m\times n}\)</span> has
+<span class="math notranslate nohighlight">\(\min(m,n)\)</span> singular values, ordered from largest to smallest, on
+its diagonal and zeros elsewhere. Additional directions of the larger
+basis carry zero local information. The bases and singular values together
+preserve the full local Gaussian problem.</p>
+<p>Reduction is a separate choice: take the first <span class="math notranslate nohighlight">\(r\)</span> columns of
+<span class="math notranslate nohighlight">\(\mathbf{B}_{\rm full}\)</span> and first <span class="math notranslate nohighlight">\(q=\min(r,m)\)</span> rows of
+<span class="math notranslate nohighlight">\(\mathbf{C}_{\rm full}\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[\mathbf{B}=\mathbf{L}_a\mathbf{V}_r,\qquad
+\mathbf{C}=\mathbf{U}_q^{\top}\mathbf{L}_\epsilon^{-1},
+\qquad q=\min(r,m).\]</div>
+<p>Both reduced covariances are then identity matrices. The discarded local
+degrees of freedom and information are</p>
+<div class="math notranslate nohighlight">
+\[\Delta d_s=\sum_{i&gt;r}\frac{s_i^2}{1+s_i^2},\qquad
+\Delta H=\frac12\sum_{i&gt;r}\log_2(1+s_i^2).\]</div>
+<p>An information-budget reduction chooses the smallest retained rank satisfying
+the prescribed upper bounds on <span class="math notranslate nohighlight">\(\Delta d_s\)</span> and/or <span class="math notranslate nohighlight">\(\Delta H\)</span>.
+The bounds apply to the sums, so many individually weak modes can collectively
+require retention. Zero-information modes have <span class="math notranslate nohighlight">\(s_i=0\)</span>; their location
+is determined by the singular directions of the whitened Jacobian, not by
+individual zero entries in the physical matrices. A zero budget removes
+only zero contributions in the computed spectrum. Finite-precision residuals
+in mathematically null modes can require a positive budget.</p>
+<p>Retaining every nonzero singular mode preserves the posterior of the linear
+Gaussian problem. Dropping nonzero modes is approximate. Measurement
+compression preserves the likelihood’s state dependence on the retained
+subspace if it retains the column space of
+<span class="math notranslate nohighlight">\(\mathbf{L}_\epsilon^{-1}\mathbf{J}\mathbf{B}\)</span>. Discarded orthogonal
+noise residuals contribute a constant to the full objective. In general,
+selecting physical channels does not satisfy this condition, particularly
+when their errors are correlated.</p>
+<p>For a single retrieved parameter with Jacobian column <span class="math notranslate nohighlight">\(\vec{j}\)</span>,
+the one informative measurement combination has weights</p>
+<div class="math notranslate nohighlight">
+\[\mathbf{C}=
+\frac{\vec{j}^{\top}\mathbf{S}_\epsilon^{-1}}
+     {\sqrt{\vec{j}^{\top}\mathbf{S}_\epsilon^{-1}\vec{j}}},
+\qquad
+y_r=\mathbf{C}\vec{y},\qquad
+F_r=\mathbf{C}\vec{F},\qquad
+\mathbf{C}\mathbf{S}_\epsilon\mathbf{C}^{\top}=1.\]</div>
+<p>The overall sign is arbitrary. This retains the local measurement Fisher
+information <span class="math notranslate nohighlight">\(\vec{j}^{\top}\mathbf{S}_\epsilon^{-1}\vec{j}\)</span>.</p>
+<p>For independent channel noise with variances <span class="math notranslate nohighlight">\(\sigma_i^2\)</span>, the
+weights are proportional to <span class="math notranslate nohighlight">\(j_i/\sigma_i^2\)</span>. A flat part of a
+spectrum carries little wind information when wind primarily shifts a line:
+if <span class="math notranslate nohighlight">\(F(\nu,v)\approx F_0(\nu-\delta\nu(v))\)</span>, then</p>
+<div class="math notranslate nohighlight">
+\[\frac{\partial F}{\partial v}\approx
+    -\frac{d\delta\nu}{dv}\frac{\partial F_0}{\partial\nu}.\]</div>
+<p>Opposite line slopes therefore enter with opposite signs. The exact
+center of a symmetric line has zero first-order shift sensitivity; a
+weighted line contrast is distinct from retaining just that center channel.
+Saturation and pressure broadening can also leave informative slopes outside
+the narrow central feature. Far-wing weights become small according to the
+Jacobian and noise, not according to a prescribed frequency window.</p>
+<p>Another measurement compression preserves explicit groups of proportional
+Jacobian rows. Write <span class="math notranslate nohighlight">\(\mathbf J=\mathbf T\mathbf R\)</span>, where row
+<span class="math notranslate nohighlight">\(i\)</span> of <span class="math notranslate nohighlight">\(\mathbf T\)</span> has one nonzero amplitude <span class="math notranslate nohighlight">\(a_i\)</span> in
+the column corresponding to its group. The rows of <span class="math notranslate nohighlight">\(\mathbf R\)</span>
+are the distinct sensitivity directions. A sufficient measurement projection
+for this linear Gaussian model is</p>
+<div class="math notranslate nohighlight">
+\[\mathbf C=\mathbf T^\top\mathbf S_\epsilon^{-1},\qquad
+\mathbf H=\mathbf T^\top\mathbf S_\epsilon^{-1}\mathbf T,\qquad
+\mathbf C\mathbf J=\mathbf H\mathbf R,\qquad
+\mathbf C\mathbf S_\epsilon\mathbf C^\top=\mathbf H.\]</div>
+<p>The grouped directions have disjoint channel support, so <span class="math notranslate nohighlight">\(\mathbf T\)</span>
+has independent columns and <span class="math notranslate nohighlight">\(\mathbf H\)</span> is positive definite. Both
+the likelihood precision and its state-dependent linear term are preserved.
+With diagonal measurement noise, each row of <span class="math notranslate nohighlight">\(\mathbf C\)</span> can instead
+be normalized to unit noise variance:</p>
+<div class="math notranslate nohighlight">
+\[C_{g i}=\frac{a_i/\sigma_i^2}
+                 {\sqrt{\sum_{k\in g}a_k^2/\sigma_k^2}},\quad i\in g,
+\qquad C_{g i}=0,\quad i\notin g.\]</div>
+<p>Here <span class="math notranslate nohighlight">\(\mathbf C\)</span> has one nonzero per channel. Correlated noise can
+require entries outside a channel’s group. Grouping proportional rows may
+retain more measurements than an SVD: it does not combine general linear
+dependencies between different row directions. A zero-sensitivity group may
+also be retained without adding state information. For nonlinear forward
+models, these statements apply at the chosen linearization.</p>
+<p>For retained singular modes, the truncated local posterior must preserve
+discarded prior uncertainty:</p>
+<div class="math notranslate nohighlight">
+\[\widehat{\mathbf{S}}_r=\mathbf{S}_a+
+   \mathbf{B}\left[(\mathbf{I}+\mathbf{J}_r^{\top}
+   \mathbf{S}_{\epsilon,r}^{-1}\mathbf{J}_r)^{-1}-\mathbf{I}\right]
+   \mathbf{B}^{\top}.\]</div>
+<p>Using only the projected reduced covariance assigns zero uncertainty to
+discarded modes. This expression describes the truncated local model;
+a null mode of one nonlinear Jacobian need not remain null elsewhere.
+Neither the loss estimates nor this covariance bound the error of a
+particular nonlinear retrieval.</p>
 </section>
 </section>
 

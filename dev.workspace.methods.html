@@ -79,6 +79,7 @@
 </li>
 <li class="toctree-l3"><a class="reference internal" href="dev.workspace.options.html">Workspace options</a></li>
 <li class="toctree-l3"><a class="reference internal" href="dev.workspace.variables.html">Workspace variables</a></li>
+<li class="toctree-l3"><a class="reference internal" href="dev.workspace.shortnames.html">Short-forms for naming workspace variables</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="dev.plots.html">Plot Modules for GUI Integration</a></li>
@@ -95,6 +96,9 @@
 <li class="toctree-l2"><a class="reference internal" href="dev.disort.html#implementation-array-layouts">Implementation array layouts</a></li>
 <li class="toctree-l2"><a class="reference internal" href="dev.surface_emissivity.html">Surface emissivity integration</a></li>
 <li class="toctree-l2"><a class="reference internal" href="dev.radiative_transfer.html">Radiative-transfer implementation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dev.oem.html">Developing the OEM interface</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dev.oem.html#matching-grid-covariance-helper">Matching-grid covariance helper</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dev.oem.html#python-attribute-guards">Python attribute guards</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="indices.html">Indices</a></li>
@@ -237,12 +241,12 @@ list but make sure that any naming conflicts regarding <code class="docutils lit
 before doing so.  Adding a method to this list may also require changing the
 actual signature (which is why the method is generated, so that a change in
 the required actual signature is immediately made apparent).</p>
-<p>The methods that begin with <code class="docutils literal notranslate"><span class="pre">RetrievalAdd...</span></code> are partly generated.
+<p>The methods that begin with <code class="docutils literal notranslate"><span class="pre">oemAdd...</span></code> are partly generated.
 These methods all require a corresponding <code class="docutils literal notranslate"><span class="pre">jac_targetsAdd...</span></code> method
 that fills in the <code class="docutils literal notranslate"><span class="pre">jac_targets</span></code> workspace variable.  To keep that
-part of the signature consistent, the additional <code class="docutils literal notranslate"><span class="pre">RetrievalAdd...</span></code> information
+part of the signature consistent, the additional <code class="docutils literal notranslate"><span class="pre">oemAdd...</span></code> information
 is simply appended to the <code class="docutils literal notranslate"><span class="pre">in</span></code>, <code class="docutils literal notranslate"><span class="pre">out</span></code>, and <code class="docutils literal notranslate"><span class="pre">gin</span></code>-lists of the
-corresponding <code class="docutils literal notranslate"><span class="pre">jac_targetsAdd...</span></code> method using the local <code class="docutils literal notranslate"><span class="pre">jac2ret</span></code> lambda.</p>
+corresponding <code class="docutils literal notranslate"><span class="pre">jac_targetsAdd...</span></code> method using the local <code class="docutils literal notranslate"><span class="pre">jac2oem</span></code> lambda.</p>
 </section>
 </section>
 <section id="generated-files">
@@ -326,7 +330,7 @@ method that creates or set a workspace variable.</p>
 Since <a class="reference internal" href="pyarts3.workspace.Workspace.ray_path.html#pyarts3.workspace.Workspace.ray_path" title="pyarts3.workspace.Workspace.ray_path"><code class="xref py py-attr docutils literal notranslate"><span class="pre">ray_path</span></code></a> is in <code class="docutils literal notranslate"><span class="pre">out</span></code> but not in <code class="docutils literal notranslate"><span class="pre">in</span></code>,
 it is expected that the method overwrite any existing value of <a class="reference internal" href="pyarts3.workspace.Workspace.ray_path.html#pyarts3.workspace.Workspace.ray_path" title="pyarts3.workspace.Workspace.ray_path"><code class="xref py py-attr docutils literal notranslate"><span class="pre">ray_path</span></code></a>.</p>
 <p>The arguments <a class="reference internal" href="pyarts3.workspace.Workspace.atm_field.html#pyarts3.workspace.Workspace.atm_field" title="pyarts3.workspace.Workspace.atm_field"><code class="xref py py-attr docutils literal notranslate"><span class="pre">atm_field</span></code></a>, <a class="reference internal" href="pyarts3.workspace.Workspace.surf_field.html#pyarts3.workspace.Workspace.surf_field" title="pyarts3.workspace.Workspace.surf_field"><code class="xref py py-attr docutils literal notranslate"><span class="pre">surf_field</span></code></a>,
-<code class="xref py py-attr docutils literal notranslate"><span class="pre">latitude</span></code>, and <code class="xref py py-attr docutils literal notranslate"><span class="pre">longitude</span></code>
+<a class="reference internal" href="pyarts3.workspace.Workspace.lat.html#pyarts3.workspace.Workspace.lat" title="pyarts3.workspace.Workspace.lat"><code class="xref py py-attr docutils literal notranslate"><span class="pre">lat</span></code></a>, and <a class="reference internal" href="pyarts3.workspace.Workspace.lon.html#pyarts3.workspace.Workspace.lon" title="pyarts3.workspace.Workspace.lon"><code class="xref py py-attr docutils literal notranslate"><span class="pre">lon</span></code></a>
 are defined in <code class="docutils literal notranslate"><span class="pre">in</span></code> and are passed to the method as immutable references to the respective
 workspace variables.</p>
 <p>All other fields are there to provide context and to generate the documentation.
@@ -398,7 +402,7 @@ of these workspace variables instead of creating new ones.</p>
 <a class="reference internal" href="pyarts3.workspace.Workspace.freq_grid.html#pyarts3.workspace.Workspace.freq_grid" title="pyarts3.workspace.Workspace.freq_grid"><code class="xref py py-attr docutils literal notranslate"><span class="pre">freq_grid</span></code></a>,
 <a class="reference internal" href="pyarts3.workspace.Workspace.jac_targets.html#pyarts3.workspace.Workspace.jac_targets" title="pyarts3.workspace.Workspace.jac_targets"><code class="xref py py-attr docutils literal notranslate"><span class="pre">jac_targets</span></code></a>,
 <a class="reference internal" href="pyarts3.workspace.Workspace.select_species.html#pyarts3.workspace.Workspace.select_species" title="pyarts3.workspace.Workspace.select_species"><code class="xref py py-attr docutils literal notranslate"><span class="pre">select_species</span></code></a>,
-<code class="xref py py-attr docutils literal notranslate"><span class="pre">absorption_bands</span></code>,
+<a class="reference internal" href="pyarts3.workspace.Workspace.abs_bands.html#pyarts3.workspace.Workspace.abs_bands" title="pyarts3.workspace.Workspace.abs_bands"><code class="xref py py-attr docutils literal notranslate"><span class="pre">abs_bands</span></code></a>,
 <a class="reference internal" href="pyarts3.workspace.Workspace.abs_ecs_data.html#pyarts3.workspace.Workspace.abs_ecs_data" title="pyarts3.workspace.Workspace.abs_ecs_data"><code class="xref py py-attr docutils literal notranslate"><span class="pre">abs_ecs_data</span></code></a>,
 <a class="reference internal" href="pyarts3.workspace.Workspace.atm_point.html#pyarts3.workspace.Workspace.atm_point" title="pyarts3.workspace.Workspace.atm_point"><code class="xref py py-attr docutils literal notranslate"><span class="pre">atm_point</span></code></a>, and
 <a class="reference internal" href="pyarts3.workspace.Workspace.ray_point.html#pyarts3.workspace.Workspace.ray_point" title="pyarts3.workspace.Workspace.ray_point"><code class="xref py py-attr docutils literal notranslate"><span class="pre">ray_point</span></code></a> are just defined in <code class="docutils literal notranslate"><span class="pre">in</span></code> and are passed to the method
@@ -432,7 +436,7 @@ automatically turned into links to ARTS-related variables and methods.</p>
 
 <span class="s">User choices of *spectral_rad_unit* does not adversely affect this method</span>
 <span class="s">unless the *measurement_vec* or *measurement_jac* are further modified</span>
-<span class="s">before consumption by, e.g., *OEM*</span>
+<span class="s">before consumption by, e.g., *oemCalc*</span>
 <span class="dl">)--</span><span class="s">&quot;</span><span class="p">,</span>
 <span class="w">      </span><span class="p">.</span><span class="n">author</span><span class="w">         </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="s">&quot;Richard Larsson&quot;</span><span class="p">},</span>
 <span class="w">      </span><span class="p">.</span><span class="n">out</span><span class="w">            </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="s">&quot;measurement_vec&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;measurement_jac&quot;</span><span class="p">},</span>
@@ -473,7 +477,7 @@ it is expected that the method overwrite any existing values they might hold.</p
 <a class="reference internal" href="pyarts3.workspace.Workspace.jac_targets.html#pyarts3.workspace.Workspace.jac_targets" title="pyarts3.workspace.Workspace.jac_targets"><code class="xref py py-attr docutils literal notranslate"><span class="pre">jac_targets</span></code></a>,
 <a class="reference internal" href="pyarts3.workspace.Workspace.atm_field.html#pyarts3.workspace.Workspace.atm_field" title="pyarts3.workspace.Workspace.atm_field"><code class="xref py py-attr docutils literal notranslate"><span class="pre">atm_field</span></code></a>,
 <a class="reference internal" href="pyarts3.workspace.Workspace.surf_field.html#pyarts3.workspace.Workspace.surf_field" title="pyarts3.workspace.Workspace.surf_field"><code class="xref py py-attr docutils literal notranslate"><span class="pre">surf_field</span></code></a>,
-<code class="xref py py-attr docutils literal notranslate"><span class="pre">spectral_rad_unit</span></code>, and
+<a class="reference internal" href="pyarts3.workspace.Workspace.spectral_rad_transform_operator.html#pyarts3.workspace.Workspace.spectral_rad_transform_operator" title="pyarts3.workspace.Workspace.spectral_rad_transform_operator"><code class="xref py py-attr docutils literal notranslate"><span class="pre">spectral_rad_transform_operator</span></code></a>, and
 <a class="reference internal" href="pyarts3.workspace.Workspace.spectral_rad_observer_agenda.html#pyarts3.workspace.Workspace.spectral_rad_observer_agenda" title="pyarts3.workspace.Workspace.spectral_rad_observer_agenda"><code class="xref py py-attr docutils literal notranslate"><span class="pre">spectral_rad_observer_agenda</span></code></a>
 are defined in <code class="docutils literal notranslate"><span class="pre">in</span></code> and are passed to the method
 as immutable references to the respective workspace variables.</p>
@@ -506,6 +510,119 @@ In other words, even if a sub-method has an output that is not in <code class="d
 it will not be passed to the user.</p>
 <p>The call order and documentation is available here
 see <a class="reference internal" href="pyarts3.workspace.Workspace.atm_fieldRead.html#pyarts3.workspace.Workspace.atm_fieldRead" title="pyarts3.workspace.Workspace.atm_fieldRead"><code class="xref py py-meth docutils literal notranslate"><span class="pre">atm_fieldRead()</span></code></a></p>
+</section>
+<section id="keeping-key-alternatives-consistent">
+<h3>Keeping key alternatives consistent<a class="headerlink" href="#keeping-key-alternatives-consistent" title="Link to this heading"></a></h3>
+<p>Keep the sorted type list and Python conversion priority together in a helper
+such as <code class="docutils literal notranslate"><span class="pre">AtmKeyValStruct</span></code> in <code class="docutils literal notranslate"><span class="pre">src/workspace_methods.cpp</span></code>:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="n">struct</span> <span class="n">AtmKeyValStruct</span> <span class="p">{</span>
+  <span class="n">const</span> <span class="n">char</span><span class="o">*</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;AtmKey,QuantumLevelIdentifier,ScatteringSpeciesProperty,SpeciesEnum,SpeciesIsotope&quot;</span><span class="p">;</span>
+  <span class="n">ArrayOfIndex</span> <span class="nb">ord</span><span class="p">{</span><span class="mi">0</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">};</span>
+<span class="p">};</span>
+</pre></div>
+</div>
+<p>Use both members in the method metadata:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="o">.</span><span class="n">gin_type</span> <span class="o">=</span> <span class="p">{</span><span class="n">AtmKeyValStruct</span><span class="p">{}</span><span class="o">.</span><span class="n">str</span><span class="p">,</span> <span class="n">AtmKeyValStruct</span><span class="p">{}</span><span class="o">.</span><span class="n">str</span><span class="p">,</span> <span class="s2">&quot;Numeric&quot;</span><span class="p">},</span>
+<span class="o">.</span><span class="n">python_generic_sorting</span> <span class="o">=</span> <span class="p">{</span><span class="n">AtmKeyValStruct</span><span class="p">{}</span><span class="o">.</span><span class="n">ord</span><span class="p">,</span> <span class="n">AtmKeyValStruct</span><span class="p">{}</span><span class="o">.</span><span class="n">ord</span><span class="p">,</span> <span class="p">{}},</span>
+</pre></div>
+</div>
+<p>The C++ implementation lists the same alternatives in workspace-group order:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="n">using</span> <span class="n">GenericAtmKey</span> <span class="o">=</span> <span class="n">Generic</span><span class="o">&lt;</span><span class="n">const</span> <span class="n">AtmKey</span><span class="p">,</span> <span class="n">const</span> <span class="n">QuantumLevelIdentifier</span><span class="p">,</span>
+                              <span class="n">const</span> <span class="n">ScatteringSpeciesProperty</span><span class="p">,</span>
+                              <span class="n">const</span> <span class="n">SpeciesEnum</span><span class="p">,</span> <span class="n">const</span> <span class="n">SpeciesIsotope</span><span class="o">&gt;</span><span class="p">;</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">str</span></code> contains the same alternative set as <code class="docutils literal notranslate"><span class="pre">AtmKeyVal</span></code>, but in sorted
+workspace-group order. <code class="docutils literal notranslate"><span class="pre">ord</span></code> indexes that sorted list to recover the original
+<code class="docutils literal notranslate"><span class="pre">AtmKeyVal</span></code> conversion priority. The value variant itself retains its order.
+This helper centralizes both declarations; neither is derived automatically
+from the variant. When adding a key, update the sorted string, permutation,
+and affected C++ Generic signatures together. When changing only conversion
+priority, update the permutation without reordering the Generic alternatives.
+Validation checks registration, sortedness, and the permutation, but cannot
+verify that the intended priority matches the value variant.</p>
+<p>Use the full helper only for methods that support all its alternatives.
+In particular, <code class="docutils literal notranslate"><span class="pre">jac_targetsAddAtmosphere</span></code> and its retrieval wrapper now
+also accept <code class="docutils literal notranslate"><span class="pre">ScatteringSpeciesProperty</span></code>. A method supporting a subset needs
+its own matching list and permutation.</p>
+<p>Future methods accepting both atmospheric and surface keys should declare a
+combined Generic alias with each alternative listed once, sorted by
+<code class="docutils literal notranslate"><span class="pre">WorkspaceGroupInfo&lt;T&gt;::index</span></code>. A corresponding metadata helper must
+produce the same set of alternatives. Both correlation arguments can then
+use this combined key set, allowing either atmospheric/surface ordering.
+Accepting those types only establishes the interface; cross-domain
+covariance mapping and its validation still need implementation.</p>
+</section>
+<section id="python-generic-conversion-priority">
+<h3>Python generic conversion priority<a class="headerlink" href="#python-generic-conversion-priority" title="Link to this heading"></a></h3>
+<p>Use <code class="docutils literal notranslate"><span class="pre">python_generic_sorting</span></code> (<code class="docutils literal notranslate"><span class="pre">ArrayOfArrayOfIndex</span></code>) to override implicit
+Python conversion priority for a particular method. An empty outer array
+uses the default order. Otherwise provide one entry per <code class="docutils literal notranslate"><span class="pre">gin</span></code>; empty inner
+entries retain the default. Nonempty entries are permutations of zero-based
+positions in the sorted <code class="docutils literal notranslate"><span class="pre">gin_type</span></code> alternatives:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="o">.</span><span class="n">gin_type</span> <span class="o">=</span> <span class="p">{</span><span class="n">AtmKeyValStruct</span><span class="p">{}</span><span class="o">.</span><span class="n">str</span><span class="p">,</span> <span class="s2">&quot;Index&quot;</span><span class="p">},</span>
+<span class="o">.</span><span class="n">python_generic_sorting</span> <span class="o">=</span> <span class="p">{</span><span class="n">AtmKeyValStruct</span><span class="p">{}</span><span class="o">.</span><span class="n">ord</span><span class="p">,</span> <span class="p">{}},</span>
+</pre></div>
+</div>
+<p>This tries atmospheric keys in <code class="docutils literal notranslate"><span class="pre">AtmKeyVal</span></code> order, so <code class="docutils literal notranslate"><span class="pre">&quot;H2O&quot;</span></code> reaches
+<code class="docutils literal notranslate"><span class="pre">SpeciesEnum</span></code> before broader key conversions. C++ Generic order is unchanged;
+explicitly typed Python objects retain their type. Metadata validation rejects
+incomplete permutations, duplicate or out-of-range positions, and overrides
+for <code class="docutils literal notranslate"><span class="pre">Any</span></code>, nongeneric inputs, or inputs also used as generic outputs.
+The generator emits this priority in the static index array, with no runtime
+sorting. When extending or reordering a method’s inputs, keep this array
+aligned with <code class="docutils literal notranslate"><span class="pre">gin</span></code>.</p>
+</section>
+<section id="troubleshooting-generic-signature-and-linker-errors">
+<h3>Troubleshooting Generic signature and linker errors<a class="headerlink" href="#troubleshooting-generic-signature-and-linker-errors" title="Link to this heading"></a></h3>
+<p>An <code class="docutils literal notranslate"><span class="pre">undefined</span> <span class="pre">reference</span></code> or <code class="docutils literal notranslate"><span class="pre">undefined</span> <span class="pre">symbol</span></code> for a workspace method
+containing <code class="docutils literal notranslate"><span class="pre">Generic&lt;...&gt;</span></code> can mean that its implementation does not match
+the generated declaration. C++ treats the mismatching definition as another
+overload, so it may compile successfully while leaving the generated method
+undefined.</p>
+<p>Generic alternatives must be unique workspace groups in increasing
+<code class="docutils literal notranslate"><span class="pre">WorkspaceGroupInfo&lt;T&gt;::index</span></code> order, with uniform pointee constness.
+These requirements are checked at compile time. For example,
+<code class="docutils literal notranslate"><span class="pre">Generic&lt;Vector,</span> <span class="pre">Numeric&gt;</span></code> is rejected; use <code class="docutils literal notranslate"><span class="pre">Generic&lt;Numeric,</span> <span class="pre">Vector&gt;</span></code>.</p>
+<p>Metadata validation reports the method and <code class="docutils literal notranslate"><span class="pre">gin_type</span></code>/<code class="docutils literal notranslate"><span class="pre">gout_type</span></code> slot
+for invalid groups or unordered alternatives. Fix the declaration or shared
+key-list helper directly. New types need registration in
+<code class="docutils literal notranslate"><span class="pre">src/workspace_groups.cpp</span></code>: arrays need their own <code class="docutils literal notranslate"><span class="pre">ArrayOf...</span></code> entry
+(see <code class="docutils literal notranslate"><span class="pre">add_arrays_of</span></code>), and arts-options enums need <code class="docutils literal notranslate"><span class="pre">add_select_options</span></code>
+registration. A type registered only in <code class="docutils literal notranslate"><span class="pre">workspace_group_friends.cpp</span></code> is
+not a workspace group and cannot be a Generic alternative. Regenerate the
+workspace code after registration.</p>
+<p>When this happens:</p>
+<ul class="simple">
+<li><p>Find the method declaration in <code class="docutils literal notranslate"><span class="pre">build/src/auto_wsm.h</span></code> (adjust the build
+directory if necessary) and compare it with the definition in <code class="docutils literal notranslate"><span class="pre">src/m_*.cc</span></code>.</p></li>
+<li><p>Compare the exact alternative lists and their order with <code class="docutils literal notranslate"><span class="pre">gin_type</span></code> and
+<code class="docutils literal notranslate"><span class="pre">gout_type</span></code> in the method metadata. Check for missing or extra types,
+pointee constness, and value versus reference parameters as well.
+Top-level <code class="docutils literal notranslate"><span class="pre">const</span></code> on a by-value parameter does not change its signature;
+<code class="docutils literal notranslate"><span class="pre">const</span></code> on a Generic alternative does.</p></li>
+<li><p>Correct the metadata or the implementation, then rebuild to regenerate the
+declaration. Do not edit <code class="docutils literal notranslate"><span class="pre">auto_wsm.h</span></code> directly. If the signatures already
+match, check that the source file is included in the build and that the
+definition has the expected namespace and external linkage.</p></li>
+</ul>
+<p>For an earlier compiler diagnostic, enable <code class="docutils literal notranslate"><span class="pre">-Wmissing-prototypes</span></code> with
+Clang/AppleClang, or <code class="docutils literal notranslate"><span class="pre">-Wmissing-declarations</span></code> with GCC. These flags warn
+when an externally visible function definition has no matching prior
+declaration. Implementation files must include <code class="docutils literal notranslate"><span class="pre">workspace.h</span></code> (or the
+generated declaration header) for this check to work. With Clang, a Generic
+order mismatch then produces a warning at the definition such as:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="n">warning</span><span class="p">:</span> <span class="n">no</span> <span class="n">previous</span> <span class="n">prototype</span> <span class="k">for</span> <span class="n">function</span> <span class="s1">&#39;MyMethod&#39;</span> <span class="p">[</span><span class="o">-</span><span class="n">Wmissing</span><span class="o">-</span><span class="n">prototypes</span><span class="p">]</span>
+</pre></div>
+</div>
+<p>Use <code class="docutils literal notranslate"><span class="pre">-Werror=missing-prototypes</span></code> with Clang or
+<code class="docutils literal notranslate"><span class="pre">-Werror=missing-declarations</span></code> with GCC to make this a compilation error.
+The flags can be added to a single compiler invocation when investigating
+an error, or to a developer build’s C++ flags. They also diagnose unrelated
+externally visible helpers without declarations; give those helpers a
+proper declaration or internal linkage as appropriate. Do not follow the
+compiler’s suggestion to make a workspace method <code class="docutils literal notranslate"><span class="pre">static</span></code>: the generated
+adapter must be able to link to it.</p>
 </section>
 </section>
 </section>
