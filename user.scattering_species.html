@@ -1,0 +1,259 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link href="_static/favicon-16x16.png" sizes="16x16" rel="icon" type="image/png">
+    <link href="_static/favicon-32x32.png" sizes="32x32" rel="icon" type="image/png">
+    <link rel="apple-touch-icon" sizes="180x180" href="_static/apple-touch-icon.png" type="image/png">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Scattering species &mdash; ARTS 3.0.0dev11 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="_static/plot_directive.css" />
+      <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=73457b95" />
+
+  
+    <link rel="canonical" href="https://atmtools.github.io/arts-docs-master/user.scattering_species.html" />
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=0f9bcd94"></script>
+      <script src="_static/doctools.js?v=9bcbadda"></script>
+      <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="_static/copybutton.js?v=f281be69"></script>
+      <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+      <script>window.MathJax = {"loader": {"load": ["[tex]/boldsymbol"]}, "tex": {"inlineMath": [["$", "$"], ["\\(", "\\)"]], "processEscapes": true, "packages": {"[+]": ["boldsymbol"]}}, "options": {"ignoreHtmlClass": "tex2jax_ignore|mathjax_ignore|document", "processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="author" title="About these documents" href="about.html" />
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Sensor description" href="user.sensors.html" />
+    <link rel="prev" title="The subsurface" href="user.subsurf_field.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html">
+            
+              <img src="_static/arts-logo-light-bg.svg" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="about.html">About</a></li>
+<li class="toctree-l1"><a class="reference internal" href="installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples.html">Examples</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="users.html">Guide</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="user.atm_field.html">The atmosphere</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user.surf_field.html">The surface and planet</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user.subsurf_field.html">The subsurface</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Scattering species</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#points-and-spectral-points">Points and spectral points</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#types-of-scattering-species">Types of scattering species</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#where-the-scattering-species-are-used">Where the scattering species are used</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#derivatives">Derivatives</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="user.sensors.html">Sensor description</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user.sensor_builder.html">Building a sensor</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user.oem.html">Configuring an optimal-estimation retrieval</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user.lbl.html">Line-by-line interfaces</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user.tmatrix.html">T-matrix interface</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user.heating.html">Radiative heating rates</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user.physical_grids.html">Physical grids</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user.surface_emissivity.html">Empirical microwave surface emissivity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user.disort.html">DISORT input and output conventions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user.radiative_transfer.html">Radiative-transfer layer options</a></li>
+<li class="toctree-l2"><a class="reference internal" href="concepts.html">Mathematics and physical concepts</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="workspace.html">The Workspace</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pyarts3.html">API Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="devs.html">For Developers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="indices.html">Indices</a></li>
+<li class="toctree-l1"><a class="reference internal" href="bibliography.html">Bibliography</a></li>
+<li class="toctree-l1"><a class="reference internal" href="contact.html">Contact</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">ARTS</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="users.html">Guide</a></li>
+      <li class="breadcrumb-item active">Scattering species</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/user.scattering_species.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="scattering-species">
+<span id="sec-scattering-species"></span><h1>Scattering species<a class="headerlink" href="#scattering-species" title="Link to this heading"></a></h1>
+<p>A scattering species is a population of scatterers whose bulk scattering
+properties, the extinction, the absorption and the phase matrix, follow from
+the local state of the medium it is in.  The workspace holds two arrays of
+them, <a class="reference internal" href="pyarts3.arts.ArrayOfScatteringSpecies.html#pyarts3.arts.ArrayOfScatteringSpecies" title="pyarts3.arts.ArrayOfScatteringSpecies"><code class="xref py py-class docutils literal notranslate"><span class="pre">ArrayOfScatteringSpecies</span></code></a>:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="pyarts3.workspace.Workspace.atm_scat_species.html#pyarts3.workspace.Workspace.atm_scat_species" title="pyarts3.workspace.Workspace.atm_scat_species"><code class="xref py py-attr docutils literal notranslate"><span class="pre">atm_scat_species</span></code></a> for the atmosphere,</p></li>
+<li><p><a class="reference internal" href="pyarts3.workspace.Workspace.subsurf_scat_species.html#pyarts3.workspace.Workspace.subsurf_scat_species" title="pyarts3.workspace.Workspace.subsurf_scat_species"><code class="xref py py-attr docutils literal notranslate"><span class="pre">subsurf_scat_species</span></code></a> for the subsurface.</p></li>
+</ul>
+<p>The bulk scattering properties of an array are the sums over its species.</p>
+<section id="points-and-spectral-points">
+<h2>Points and spectral points<a class="headerlink" href="#points-and-spectral-points" title="Link to this heading"></a></h2>
+<p>A species is evaluated at a point of its medium together with the spectral
+point at the same position:</p>
+<ul class="simple">
+<li><p>in the atmosphere, an <a class="reference internal" href="pyarts3.arts.AtmPoint.html#pyarts3.arts.AtmPoint" title="pyarts3.arts.AtmPoint"><code class="xref py py-class docutils literal notranslate"><span class="pre">AtmPoint</span></code></a> and an
+<a class="reference internal" href="pyarts3.arts.AtmSpectralPoint.html#pyarts3.arts.AtmSpectralPoint" title="pyarts3.arts.AtmSpectralPoint"><code class="xref py py-class docutils literal notranslate"><span class="pre">AtmSpectralPoint</span></code></a>;</p></li>
+<li><p>in the subsurface, a <a class="reference internal" href="pyarts3.arts.SubsurfacePoint.html#pyarts3.arts.SubsurfacePoint" title="pyarts3.arts.SubsurfacePoint"><code class="xref py py-class docutils literal notranslate"><span class="pre">SubsurfacePoint</span></code></a> and a
+<a class="reference internal" href="pyarts3.arts.SubsurfaceSpectralPoint.html#pyarts3.arts.SubsurfaceSpectralPoint" title="pyarts3.arts.SubsurfaceSpectralPoint"><code class="xref py py-class docutils literal notranslate"><span class="pre">SubsurfaceSpectralPoint</span></code></a>.</p></li>
+</ul>
+<p>The point holds the local state of the medium, see <a class="reference internal" href="user.atm_field.html#sec-atmospheric-field"><span class="std std-ref">The atmosphere</span></a>
+and <a class="reference internal" href="user.subsurf_field.html#sec-subsurface-field"><span class="std std-ref">The subsurface</span></a>.  The spectral point holds the properties of
+the spectral field, <a class="reference internal" href="pyarts3.workspace.Workspace.atm_spectral_field.html#pyarts3.workspace.Workspace.atm_spectral_field" title="pyarts3.workspace.Workspace.atm_spectral_field"><code class="xref py py-attr docutils literal notranslate"><span class="pre">atm_spectral_field</span></code></a> or
+<a class="reference internal" href="pyarts3.workspace.Workspace.subsurf_spectral_field.html#pyarts3.workspace.Workspace.subsurf_spectral_field" title="pyarts3.workspace.Workspace.subsurf_spectral_field"><code class="xref py py-attr docutils literal notranslate"><span class="pre">subsurf_spectral_field</span></code></a>, on the frequencies
+of the calculation.  A method that evaluates the species takes both at every
+position it uses.  Each species reads only what it needs, by the names it holds
+or by the keys of its model, and a species that needs what its medium does not
+have raises an error.</p>
+</section>
+<section id="types-of-scattering-species">
+<h2>Types of scattering species<a class="headerlink" href="#types-of-scattering-species" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="pyarts3.arts.HenyeyGreensteinScatterer.html#pyarts3.arts.HenyeyGreensteinScatterer" title="pyarts3.arts.HenyeyGreensteinScatterer"><code class="xref py py-class docutils literal notranslate"><span class="pre">HenyeyGreensteinScatterer</span></code></a> holds the names of three
+spectral properties: the extinction [m<sup>-1</sup>], the single scattering
+albedo and the asymmetry parameter <span class="math notranslate nohighlight">\(g\)</span>.  Its phase function is that
+of Henyey and Greenstein, <span class="math notranslate nohighlight">\(p\)</span>, and its scattering matrix has
+<span class="math notranslate nohighlight">\(F_{11}=F_{22}=p\)</span>,
+<span class="math notranslate nohighlight">\(F_{33}=F_{44}=p\,(3\cos\Theta-\cos^3\Theta)/2\)</span> and
+<span class="math notranslate nohighlight">\(F_{12}=F_{34}=0\)</span>: it produces no polarization and is regular at
+forward and backward scattering.  It works in both media.</p></li>
+<li><p><a class="reference internal" href="pyarts3.arts.GasScatterer.html#pyarts3.arts.GasScatterer" title="pyarts3.arts.GasScatterer"><code class="xref py py-class docutils literal notranslate"><span class="pre">GasScatterer</span></code></a> is molecular scattering, for example
+<a class="reference internal" href="pyarts3.arts.GasScatterer.html#pyarts3.arts.GasScatterer.air_simple_rayleigh" title="pyarts3.arts.GasScatterer.air_simple_rayleigh"><code class="xref py py-func docutils literal notranslate"><span class="pre">air_simple_rayleigh()</span></code></a>.  It takes the number
+density of the gas from the pressure and temperature of the atmospheric
+point, so it works in the atmosphere only.</p></li>
+<li><p><a class="reference internal" href="pyarts3.arts.ScatteringHabit.html#pyarts3.arts.ScatteringHabit" title="pyarts3.arts.ScatteringHabit"><code class="xref py py-class docutils literal notranslate"><span class="pre">ScatteringHabit</span></code></a> combines the single scattering data
+of a <a class="reference internal" href="pyarts3.arts.ParticleHabit.html#pyarts3.arts.ParticleHabit" title="pyarts3.arts.ParticleHabit"><code class="xref py py-class docutils literal notranslate"><span class="pre">ParticleHabit</span></code></a>, for example from the T-matrix
+method (<a class="reference internal" href="user.tmatrix.html"><span class="doc">T-matrix interface</span></a>), with a particle size distribution.  The
+parameters of the distribution are properties of the atmospheric field,
+identified by <a class="reference internal" href="pyarts3.arts.ScatteringSpeciesProperty.html#pyarts3.arts.ScatteringSpeciesProperty" title="pyarts3.arts.ScatteringSpeciesProperty"><code class="xref py py-class docutils literal notranslate"><span class="pre">ScatteringSpeciesProperty</span></code></a>, so it works
+in the atmosphere only.</p></li>
+<li><p><a class="reference internal" href="pyarts3.arts.ScatteringGeneralSpectralTRO.html#pyarts3.arts.ScatteringGeneralSpectralTRO" title="pyarts3.arts.ScatteringGeneralSpectralTRO"><code class="xref py py-class docutils literal notranslate"><span class="pre">ScatteringGeneralSpectralTRO</span></code></a> is a Python function of
+the point, the spectral point, the frequency grid and the degree, which
+returns the bulk scattering properties as a Legendre series,
+<a class="reference internal" href="pyarts3.arts.ScatteringTroSpectralVector.html#pyarts3.arts.ScatteringTroSpectralVector" title="pyarts3.arts.ScatteringTroSpectralVector"><code class="xref py py-class docutils literal notranslate"><span class="pre">ScatteringTroSpectralVector</span></code></a>.  The point is an
+<a class="reference internal" href="pyarts3.arts.AtmPoint.html#pyarts3.arts.AtmPoint" title="pyarts3.arts.AtmPoint"><code class="xref py py-class docutils literal notranslate"><span class="pre">AtmPoint</span></code></a> or a <a class="reference internal" href="pyarts3.arts.SubsurfacePoint.html#pyarts3.arts.SubsurfacePoint" title="pyarts3.arts.SubsurfacePoint"><code class="xref py py-class docutils literal notranslate"><span class="pre">SubsurfacePoint</span></code></a>,
+depending on where the species is used, and the function decides which it
+supports.  Its <code class="docutils literal notranslate"><span class="pre">degree</span></code> is that of the series where the calling method
+does not choose it.</p></li>
+</ul>
+<p>Here an atmospheric ice species is a Henyey-Greenstein scatterer, and its
+properties are evaluated at two frequencies:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">pyarts3</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pyarts</span>
+
+<span class="n">ice</span> <span class="o">=</span> <span class="n">pyarts</span><span class="o">.</span><span class="n">arts</span><span class="o">.</span><span class="n">HenyeyGreensteinScatterer</span><span class="p">(</span><span class="s2">&quot;ice extinction&quot;</span><span class="p">,</span> <span class="s2">&quot;ice ssa&quot;</span><span class="p">,</span> <span class="s2">&quot;ice g&quot;</span><span class="p">)</span>
+<span class="n">atm_scat_species</span> <span class="o">=</span> <span class="n">pyarts</span><span class="o">.</span><span class="n">arts</span><span class="o">.</span><span class="n">ArrayOfScatteringSpecies</span><span class="p">()</span>
+<span class="n">atm_scat_species</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">ice</span><span class="p">)</span>
+
+<span class="n">atm_spectral_point</span> <span class="o">=</span> <span class="n">pyarts</span><span class="o">.</span><span class="n">arts</span><span class="o">.</span><span class="n">AtmSpectralPoint</span><span class="p">()</span>
+<span class="n">atm_spectral_point</span><span class="p">[</span><span class="s2">&quot;ice extinction&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="mf">1e-4</span><span class="p">,</span> <span class="mf">2e-4</span><span class="p">]</span>
+<span class="n">atm_spectral_point</span><span class="p">[</span><span class="s2">&quot;ice ssa&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.9</span><span class="p">,</span> <span class="mf">0.9</span><span class="p">]</span>
+<span class="n">atm_spectral_point</span><span class="p">[</span><span class="s2">&quot;ice g&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.7</span><span class="p">]</span>
+
+<span class="n">bulk</span> <span class="o">=</span> <span class="n">atm_scat_species</span><span class="o">.</span><span class="n">tro_spectral</span><span class="p">(</span><span class="n">pyarts</span><span class="o">.</span><span class="n">arts</span><span class="o">.</span><span class="n">AtmPoint</span><span class="p">(),</span> <span class="n">atm_spectral_point</span><span class="p">,</span> <span class="p">[</span><span class="mf">89e9</span><span class="p">,</span> <span class="mf">183e9</span><span class="p">],</span> <span class="mi">8</span><span class="p">)</span>
+<span class="n">bulk</span><span class="o">.</span><span class="n">extinction_matrix</span>  <span class="c1"># the extinction of each frequency</span>
+</pre></div>
+</div>
+<p>In a workspace, the same names are properties of
+<a class="reference internal" href="pyarts3.workspace.Workspace.atm_spectral_field.html#pyarts3.workspace.Workspace.atm_spectral_field" title="pyarts3.workspace.Workspace.atm_spectral_field"><code class="xref py py-attr docutils literal notranslate"><span class="pre">atm_spectral_field</span></code></a>, see
+<a class="reference internal" href="user.atm_field.html#sec-atmospheric-field"><span class="std std-ref">The atmosphere</span></a>, and the methods evaluate the spectral points
+themselves.  The same species as a Python function:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">ice_series</span><span class="p">(</span><span class="n">point</span><span class="p">,</span> <span class="n">spectral_point</span><span class="p">,</span> <span class="n">f_grid</span><span class="p">,</span> <span class="n">degree</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">ice</span><span class="o">.</span><span class="n">tro_spectral</span><span class="p">(</span><span class="n">point</span><span class="p">,</span> <span class="n">spectral_point</span><span class="p">,</span> <span class="n">f_grid</span><span class="p">,</span> <span class="n">degree</span><span class="p">)</span>
+
+<span class="n">atm_scat_species</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">pyarts</span><span class="o">.</span><span class="n">arts</span><span class="o">.</span><span class="n">ScatteringGeneralSpectralTRO</span><span class="p">(</span><span class="n">ice_series</span><span class="p">,</span> <span class="mi">8</span><span class="p">))</span>
+</pre></div>
+</div>
+</section>
+<section id="where-the-scattering-species-are-used">
+<h2>Where the scattering species are used<a class="headerlink" href="#where-the-scattering-species-are-used" title="Link to this heading"></a></h2>
+<p><a class="reference internal" href="pyarts3.workspace.Workspace.atm_scat_species.html#pyarts3.workspace.Workspace.atm_scat_species" title="pyarts3.workspace.Workspace.atm_scat_species"><code class="xref py py-attr docutils literal notranslate"><span class="pre">atm_scat_species</span></code></a> is used by the
+scattering of the propagation matrices along a path
+(<code class="docutils literal notranslate"><span class="pre">spectral_propmat_scatAddSpectralScatteringSpeciesTRO</span></code>), and through them
+by the DISORT and VDISORT settings with the “ScatteringSpecies” option, by
+first-order solar scattering, by Monte Carlo and by the radar methods.
+<a class="reference internal" href="pyarts3.workspace.Workspace.subsurf_scat_species.html#pyarts3.workspace.Workspace.subsurf_scat_species" title="pyarts3.workspace.Workspace.subsurf_scat_species"><code class="xref py py-attr docutils literal notranslate"><span class="pre">subsurf_scat_species</span></code></a> is the volume
+scattering of the subsurface for VDISORT, see <a class="reference internal" href="user.disort.html"><span class="doc">DISORT input and output conventions</span></a>.</p>
+</section>
+<section id="derivatives">
+<h2>Derivatives<a class="headerlink" href="#derivatives" title="Link to this heading"></a></h2>
+<p>A species gives the derivatives of its bulk scattering properties by the
+quantities it reads: a Henyey-Greenstein scatterer by its three spectral
+properties, and a habit by the temperature and the properties of its size
+distribution.  The derivatives by everything it does not read are zero.
+Retrieval targets on the spectral fields are described in <a class="reference internal" href="user.oem.html"><span class="doc">Configuring an optimal-estimation retrieval</span></a>.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="user.subsurf_field.html" class="btn btn-neutral float-left" title="The subsurface" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="user.sensors.html" class="btn btn-neutral float-right" title="Sensor description" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright The ARTS Developers.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

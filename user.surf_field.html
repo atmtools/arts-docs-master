@@ -69,11 +69,15 @@
 <li class="toctree-l4"><a class="reference internal" href="#data-types">Data types</a></li>
 </ul>
 </li>
+<li class="toctree-l3"><a class="reference internal" href="#the-spectral-surface-field">The spectral surface field</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="user.subsurf_field.html">The subsurface</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user.scattering_species.html">Scattering species</a></li>
 <li class="toctree-l2"><a class="reference internal" href="user.sensors.html">Sensor description</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user.sensor_builder.html">Building a sensor</a></li>
 <li class="toctree-l2"><a class="reference internal" href="user.oem.html">Configuring an optimal-estimation retrieval</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user.lbl.html">Line-by-line interfaces</a></li>
 <li class="toctree-l2"><a class="reference internal" href="user.tmatrix.html">T-matrix interface</a></li>
 <li class="toctree-l2"><a class="reference internal" href="user.heating.html">Radiative heating rates</a></li>
 <li class="toctree-l2"><a class="reference internal" href="user.physical_grids.html">Physical grids</a></li>
@@ -393,6 +397,39 @@ If you want to pass in a custom class all you need is to define <code class="doc
 </div>
 </section>
 </section>
+</section>
+<section id="the-spectral-surface-field">
+<h2>The spectral surface field<a class="headerlink" href="#the-spectral-surface-field" title="Link to this heading"></a></h2>
+<p>Some properties depend on frequency as well as position.  They are held in a field of their own,
+<a class="reference internal" href="pyarts3.arts.SurfaceSpectralField.html#pyarts3.arts.SurfaceSpectralField" title="pyarts3.arts.SurfaceSpectralField"><code class="xref py py-class docutils literal notranslate"><span class="pre">SurfaceSpectralField</span></code></a>, of which the workspace has <a class="reference internal" href="pyarts3.workspace.Workspace.surf_spectral_field.html#pyarts3.workspace.Workspace.surf_spectral_field" title="pyarts3.workspace.Workspace.surf_spectral_field"><code class="xref py py-attr docutils literal notranslate"><span class="pre">surf_spectral_field</span></code></a>.
+It maps names, <a class="reference internal" href="pyarts3.arts.SurfaceSpectralPropertyTag.html#pyarts3.arts.SurfaceSpectralPropertyTag" title="pyarts3.arts.SurfaceSpectralPropertyTag"><code class="xref py py-class docutils literal notranslate"><span class="pre">SurfaceSpectralPropertyTag</span></code></a>, to <a class="reference internal" href="pyarts3.arts.SurfaceSpectralData.html#pyarts3.arts.SurfaceSpectralData" title="pyarts3.arts.SurfaceSpectralData"><code class="xref py py-class docutils literal notranslate"><span class="pre">SurfaceSpectralData</span></code></a>.
+The names are free-form; the methods and models that use a property name it.</p>
+<p>A property is one of these data types:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="pyarts3.arts.Numeric.html#pyarts3.arts.Numeric" title="pyarts3.arts.Numeric"><code class="xref py py-class docutils literal notranslate"><span class="pre">Numeric</span></code></a>: the same at all frequencies and positions.</p></li>
+<li><p><a class="reference internal" href="pyarts3.arts.SpectralGeodeticField3.html#pyarts3.arts.SpectralGeodeticField3" title="pyarts3.arts.SpectralGeodeticField3"><code class="xref py py-class docutils literal notranslate"><span class="pre">SpectralGeodeticField3</span></code></a>: data on grids of frequency [Hz], geodetic latitude, and longitude, in that order.
+It is interpolated linearly in all dimensions, or, with <code class="docutils literal notranslate"><span class="pre">log_interpolation</span></code>, its logarithm is.
+Outside a grid, the extrapolation of that side of that dimension applies
+(<code class="docutils literal notranslate"><span class="pre">frq_upp</span></code>, <code class="docutils literal notranslate"><span class="pre">frq_low</span></code>, <code class="docutils literal notranslate"><span class="pre">lat_upp</span></code>, <code class="docutils literal notranslate"><span class="pre">lat_low</span></code>, <code class="docutils literal notranslate"><span class="pre">lon_upp</span></code> and <code class="docutils literal notranslate"><span class="pre">lon_low</span></code>); by default it is an error, except for grids of a single value, which are used as they are.</p></li>
+<li><p><a class="reference internal" href="pyarts3.arts.NumericTernaryOperator.html#pyarts3.arts.NumericTernaryOperator" title="pyarts3.arts.NumericTernaryOperator"><code class="xref py py-class docutils literal notranslate"><span class="pre">NumericTernaryOperator</span></code></a>: a function of frequency, geodetic latitude, and longitude.</p></li>
+</ul>
+<p>Called with a frequency grid and a position, <code class="docutils literal notranslate"><span class="pre">surf_spectral_field(freq_grid,</span> <span class="pre">lat,</span> <span class="pre">lon)</span></code> gives a <a class="reference internal" href="pyarts3.arts.SurfaceSpectralPoint.html#pyarts3.arts.SurfaceSpectralPoint" title="pyarts3.arts.SurfaceSpectralPoint"><code class="xref py py-class docutils literal notranslate"><span class="pre">SurfaceSpectralPoint</span></code></a>:
+every property as a vector on the frequency grid.  Methods evaluate the field like this at each position they use,
+on the frequencies they compute.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pyarts3</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pyarts</span>
+
+<span class="n">surf_spectral_field</span> <span class="o">=</span> <span class="n">pyarts</span><span class="o">.</span><span class="n">arts</span><span class="o">.</span><span class="n">SurfaceSpectralField</span><span class="p">()</span>
+<span class="n">surf_spectral_field</span><span class="p">[</span><span class="s2">&quot;depolarization factor&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">pyarts</span><span class="o">.</span><span class="n">arts</span><span class="o">.</span><span class="n">SpectralGeodeticField3</span><span class="p">(</span>
+    <span class="n">data</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[[</span><span class="mf">0.1</span><span class="p">]],</span> <span class="p">[[</span><span class="mf">0.2</span><span class="p">]]]),</span>
+    <span class="n">grid_names</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;frequency&quot;</span><span class="p">,</span> <span class="s2">&quot;latitude&quot;</span><span class="p">,</span> <span class="s2">&quot;longitude&quot;</span><span class="p">],</span>
+    <span class="n">grids</span><span class="o">=</span><span class="p">[[</span><span class="mf">280e9</span><span class="p">,</span> <span class="mf">490e9</span><span class="p">],</span> <span class="p">[</span><span class="mf">0.0</span><span class="p">],</span> <span class="p">[</span><span class="mf">0.0</span><span class="p">]],</span>
+<span class="p">)</span>
+<span class="n">surf_spectral_point</span> <span class="o">=</span> <span class="n">surf_spectral_field</span><span class="p">([</span><span class="mf">280e9</span><span class="p">,</span> <span class="mf">490e9</span><span class="p">],</span> <span class="mf">10.0</span><span class="p">,</span> <span class="mf">20.0</span><span class="p">)</span>
+<span class="n">surf_spectral_point</span><span class="p">[</span><span class="s2">&quot;depolarization factor&quot;</span><span class="p">]</span>  <span class="c1"># [0.1, 0.2]</span>
+</pre></div>
+</div>
+<p>Properties of the spectral field can be retrieved, see <a class="reference internal" href="user.oem.html"><span class="doc">Configuring an optimal-estimation retrieval</span></a>.</p>
 </section>
 </section>
 

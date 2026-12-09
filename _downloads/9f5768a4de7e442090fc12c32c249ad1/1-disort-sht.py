@@ -73,7 +73,7 @@ rain_first_moment = pyarts.arts.ScatteringSpeciesProperty(
 psd = MGDSingleMoment(rain_first_moment, "Wang16", 270, 300, False)
 rain = ScatteringHabit(rain_habit, psd)
 
-ws.scat_species = [rain]
+ws.atm_scat_species = [rain]
 
 # %% Demonstration
 #
@@ -84,7 +84,7 @@ point = AtmPoint()
 point["t"] = 280
 point[rain_first_moment] = 1e-4
 
-bulk_props = rain.get_bulk_scattering_properties_tro_spectral(point, f_grid, 1)
+bulk_props = rain.tro_spectral(point, pyarts.arts.AtmSpectralPoint(), f_grid, 1)
 
 # %% Grids and Planet
 p_grid = load(prefix + "p_grid.xml")
@@ -135,10 +135,10 @@ ws.spectral_rad_space_agendaSet(option="UniformCosmicBackground")
 ws.spectral_rad_surface_agendaSet(option="Blackbody")
 
 ws.disort_settings_agendaSetup(scattering_setting="ScatteringSpecies")
-ws.disort_quadrature_dimension = 40
-ws.disort_fourier_mode_dimension = 1
+ws.quadrature_dimension = 40
+ws.fourier_mode_dimension = 1
 ws.spectral_propmat_scat_spectral_agendaSet()
-ws.disort_legendre_polynomial_dimension = 40
+ws.legendre_polynomial_dimension = 40
 ws.spectral_rad_transform_operatorSet(option="Tb")
 ws.spectral_rad_space_agendaSet(option="UniformCosmicBackground")
 ws.spectral_rad_surface_agendaSet(option="Blackbody")
@@ -149,9 +149,9 @@ def calculate_tbs_disort():
     ws.disort_spectral_rad_fieldProfile(
         lon=lon,
         lat=lat,
-        disort_quadrature_dimension=NQuad,
-        disort_legendre_polynomial_dimension=40,
-        disort_fourier_mode_dimension=1,
+        quadrature_dimension=NQuad,
+        legendre_polynomial_dimension=40,
+        fourier_mode_dimension=1,
         max_stepsize=100,
     )
     disort_stokes = [

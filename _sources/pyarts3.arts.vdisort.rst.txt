@@ -4,8 +4,12 @@ pyarts3.arts.vdisort
 .. toctree::
   :hidden:
 
-  pyarts3.arts.vdisort.ArrayOfBDRF
   pyarts3.arts.vdisort.DeltaMTransportData
+  pyarts3.arts.vdisort.FourierOptics
+  pyarts3.arts.vdisort.FresnelSurface
+  pyarts3.arts.vdisort.LambertianSurface
+  pyarts3.arts.vdisort.PathSettings
+  pyarts3.arts.vdisort.SurfaceReflection
   pyarts3.arts.vdisort.combine_beam_phase_matrices
   pyarts3.arts.vdisort.combine_fourier_modes
   pyarts3.arts.vdisort.combine_phase_matrices
@@ -13,13 +17,17 @@ pyarts3.arts.vdisort
   pyarts3.arts.vdisort.cox_munk_lambertian_fourier_modes
   pyarts3.arts.vdisort.cox_munk_reflection
   pyarts3.arts.vdisort.delta_m_preprocess
+  pyarts3.arts.vdisort.depolarizing_fourier_modes
+  pyarts3.arts.vdisort.fourier_modes
   pyarts3.arts.vdisort.fresnel_fourier_modes
   pyarts3.arts.vdisort.fresnel_lambertian_fourier_modes
   pyarts3.arts.vdisort.fresnel_reflection
   pyarts3.arts.vdisort.hapke_fourier_modes
   pyarts3.arts.vdisort.lambertian_fourier_modes
+  pyarts3.arts.vdisort.main_data_from_path
   pyarts3.arts.vdisort.ross_li_fourier_modes
   pyarts3.arts.vdisort.rpv_fourier_modes
+  pyarts3.arts.vdisort.scattering_optics
 
 .. automodule:: pyarts3.arts.vdisort
 
@@ -29,10 +37,18 @@ pyarts3.arts.vdisort
 
 .. list-table::
 
-  * - :class:`~pyarts3.arts.vdisort.ArrayOfBDRF`
-    - An array of polarized BDRF Fourier modes
   * - :class:`~pyarts3.arts.vdisort.DeltaMTransportData`
     - Solver-ready result of an explicitly specified polarized delta-M transform
+  * - :class:`~pyarts3.arts.vdisort.FourierOptics`
+    - Normalised phase-matrix Fourier coefficients of scattering species, with their extinction
+  * - :class:`~pyarts3.arts.vdisort.FresnelSurface`
+    - Flat Fresnel surface for main_data_from_path: emission B ([1, 0, 0, 0] - R[:, 0]); reflection only between quadrature streams
+  * - :class:`~pyarts3.arts.vdisort.LambertianSurface`
+    - Depolarizing Lambertian surface for main_data_from_path: emission [(1 - A) B, 0, 0, 0]
+  * - :class:`~pyarts3.arts.vdisort.PathSettings`
+    - Solver settings of main_data_from_path
+  * - :class:`~pyarts3.arts.vdisort.SurfaceReflection`
+    - A surface's reflection into upward directions, in VDISORT's combined representation.
 
 .. rubric:: Functions
 
@@ -42,31 +58,39 @@ pyarts3.arts.vdisort
   * - :func:`~pyarts3.arts.vdisort.combine_beam_phase_matrices`
     - Convert ordinary cosine/sine beam phase coefficients to the combined VDISORT representation.
   * - :func:`~pyarts3.arts.vdisort.combine_fourier_modes`
-    - Form a weighted sum of two polarized Fourier-mode surface models
+    - The weighted sum of two polarized surface reflections on the same directions and for the same beam
   * - :func:`~pyarts3.arts.vdisort.combine_phase_matrices`
     - Convert ordinary cosine/sine phase coefficients to the combined VDISORT representation.
   * - :func:`~pyarts3.arts.vdisort.cox_munk_fourier_modes`
-    - Construct VDISORT-ready combined Fourier modes for a polarized Cox-Munk ocean
+    - A polarized Cox-Munk ocean.
   * - :func:`~pyarts3.arts.vdisort.cox_munk_lambertian_fourier_modes`
-    - Construct a rough Fresnel Cox-Munk/depolarizing-Lambertian VDISORT mixture
+    - A rough Fresnel Cox-Munk/depolarizing-Lambertian mixture; arguments as for fourier_modes
   * - :func:`~pyarts3.arts.vdisort.cox_munk_reflection`
     - Evaluate the raw polarized Cox-Munk BPrDF in the ARTS Stokes basis
   * - :func:`~pyarts3.arts.vdisort.delta_m_preprocess`
     - Apply a caller-defined polarized delta-M split and return solver-ready transport inputs
+  * - :func:`~pyarts3.arts.vdisort.depolarizing_fourier_modes`
+    - A scalar BRDF ``raw(mu_out, mu_in, relative_azimuth)`` as a fully depolarizing surface.
+  * - :func:`~pyarts3.arts.vdisort.fourier_modes`
+    - The combined Fourier modes of a polarized BPrDF ``raw(mu_out, mu_in, relative_azimuth)`` per steradian.
   * - :func:`~pyarts3.arts.vdisort.fresnel_fourier_modes`
-    - Construct quadrature-normalized VDISORT Fourier modes for an ideal Fresnel surface
+    - An ideal flat Fresnel surface: no reflection kernel, the Fresnel matrix as the specular part.
   * - :func:`~pyarts3.arts.vdisort.fresnel_lambertian_fourier_modes`
-    - Construct an ideal Fresnel/depolarizing-Lambertian VDISORT mixture
+    - An ideal Fresnel/depolarizing-Lambertian mixture; it refuses a beam
   * - :func:`~pyarts3.arts.vdisort.fresnel_reflection`
     - Evaluate the polarized Fresnel reflection matrix of a flat dielectric interface
   * - :func:`~pyarts3.arts.vdisort.hapke_fourier_modes`
-    - Construct fully depolarizing Hapke VDISORT Fourier modes
+    - A fully depolarizing Hapke surface; arguments after number_of_modes as for fourier_modes
   * - :func:`~pyarts3.arts.vdisort.lambertian_fourier_modes`
-    - Construct exact fully depolarizing Lambertian VDISORT Fourier modes
+    - The exact, fully depolarizing Lambertian surface.
+  * - :func:`~pyarts3.arts.vdisort.main_data_from_path`
+    - A solved VDISORT problem (:class:`~pyarts3.arts.cppvdisort`) from an ARTS propagation path.
   * - :func:`~pyarts3.arts.vdisort.ross_li_fourier_modes`
-    - Construct fully depolarizing Ross-Li VDISORT Fourier modes
+    - A fully depolarizing Ross-Li surface; arguments after number_of_modes as for fourier_modes
   * - :func:`~pyarts3.arts.vdisort.rpv_fourier_modes`
-    - Construct fully depolarizing RPV VDISORT Fourier modes
+    - A fully depolarizing RPV surface; arguments after number_of_modes as for fourier_modes
+  * - :func:`~pyarts3.arts.vdisort.scattering_optics`
+    - The phase-matrix Fourier coefficients of ARTS scattering species at one atmospheric point.
 
 .. rubric:: Static Data
 

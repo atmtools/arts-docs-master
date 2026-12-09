@@ -41,6 +41,7 @@ atm_field
 
        * :func:`~pyarts3.workspace.Workspace.MCGeneral`
        * :func:`~pyarts3.workspace.Workspace.MCRadar`
+       * :func:`~pyarts3.workspace.Workspace.Profile2Path`
        * :func:`~pyarts3.workspace.Workspace.ProfileFromAltitude`
        * :func:`~pyarts3.workspace.Workspace.abs_lookup_dataCalc`
        * :func:`~pyarts3.workspace.Workspace.atm_pathFromPath`
@@ -50,7 +51,6 @@ atm_field
        * :func:`~pyarts3.workspace.Workspace.disort_settingsDownwellingObserver`
        * :func:`~pyarts3.workspace.Workspace.disort_settings_downwelling_wrapper_agendaExecute`
        * :func:`~pyarts3.workspace.Workspace.disort_settings_downwelling_wrapper_agendaExecuteOperator`
-       * :func:`~pyarts3.workspace.Workspace.disort_spectral_flux_fieldProfile`
        * :func:`~pyarts3.workspace.Workspace.disort_spectral_rad_fieldFromAgendaCdisort`
        * :func:`~pyarts3.workspace.Workspace.disort_spectral_rad_fieldProfile`
        * :func:`~pyarts3.workspace.Workspace.disort_spectral_rad_fieldProfileCdisort`
@@ -60,8 +60,12 @@ atm_field
        * :func:`~pyarts3.workspace.Workspace.jac_targetsToggleRelativeAtmTarget`
        * :func:`~pyarts3.workspace.Workspace.jac_targetsToggleRelativeHumidityAtmTarget`
        * :func:`~pyarts3.workspace.Workspace.measurement_jacAtmosphereTransformation`
+       * :func:`~pyarts3.workspace.Workspace.measurement_jacPerturbationFromRayPaths`
+       * :func:`~pyarts3.workspace.Workspace.measurement_jacPerturbationFromSensor`
        * :func:`~pyarts3.workspace.Workspace.measurement_jacTransformations`
+       * :func:`~pyarts3.workspace.Workspace.measurement_ray_pathsGeometric`
        * :func:`~pyarts3.workspace.Workspace.measurement_vecFromRadarSingleScattering`
+       * :func:`~pyarts3.workspace.Workspace.measurement_vecFromRayPaths`
        * :func:`~pyarts3.workspace.Workspace.measurement_vecFromSensor`
        * :func:`~pyarts3.workspace.Workspace.model_state_vecFromAtmosphere`
        * :func:`~pyarts3.workspace.Workspace.model_state_vecFromData`
@@ -80,6 +84,8 @@ atm_field
        * :func:`~pyarts3.workspace.Workspace.ray_pointPastGeometric`
        * :func:`~pyarts3.workspace.Workspace.ray_pointPastRefractive`
        * :func:`~pyarts3.workspace.Workspace.single_radClearskyEmissionPropagation`
+       * :func:`~pyarts3.workspace.Workspace.spectral_flux_components_profileDisortFromAtmosphere`
+       * :func:`~pyarts3.workspace.Workspace.spectral_flux_components_profileVDisortFromAtmosphere`
        * :func:`~pyarts3.workspace.Workspace.spectral_flux_profileFromPathField`
        * :func:`~pyarts3.workspace.Workspace.spectral_propmat_and_atm_path_agendaExecute`
        * :func:`~pyarts3.workspace.Workspace.spectral_propmat_and_atm_path_agendaExecuteOperator`
@@ -94,15 +100,21 @@ atm_field
        * :func:`~pyarts3.workspace.Workspace.spectral_radMonteCarlo`
        * :func:`~pyarts3.workspace.Workspace.spectral_radSinglePathEmissionFrequencyLoop`
        * :func:`~pyarts3.workspace.Workspace.spectral_radSubsurfaceDisortEmission`
-       * :func:`~pyarts3.workspace.Workspace.spectral_radSubsurfaceDisortEmissionWithJacobian`
+       * :func:`~pyarts3.workspace.Workspace.spectral_radSubsurfaceFromField`
+       * :func:`~pyarts3.workspace.Workspace.spectral_radSubsurfaceVDisort`
        * :func:`~pyarts3.workspace.Workspace.spectral_radSurfaceReflectance`
        * :func:`~pyarts3.workspace.Workspace.spectral_rad_jacAddPathPropagation`
-       * :func:`~pyarts3.workspace.Workspace.spectral_rad_jacAddSensorJacobianPerturbations`
        * :func:`~pyarts3.workspace.Workspace.spectral_rad_observer_agendaExecute`
        * :func:`~pyarts3.workspace.Workspace.spectral_rad_observer_agendaExecuteOperator`
        * :func:`~pyarts3.workspace.Workspace.spectral_rad_operatorClearsky1D`
+       * :func:`~pyarts3.workspace.Workspace.spectral_rad_path_agendaExecute`
+       * :func:`~pyarts3.workspace.Workspace.spectral_rad_path_agendaExecuteOperator`
        * :func:`~pyarts3.workspace.Workspace.spectral_rad_scat_pathSunsFirstOrder`
        * :func:`~pyarts3.workspace.Workspace.spectral_rad_scat_pathSunsFirstOrderRayleigh`
+       * :func:`~pyarts3.workspace.Workspace.vdisort_settingsDownwellingObserver`
+       * :func:`~pyarts3.workspace.Workspace.vdisort_settings_downwelling_wrapper_agendaExecute`
+       * :func:`~pyarts3.workspace.Workspace.vdisort_settings_downwelling_wrapper_agendaExecuteOperator`
+       * :func:`~pyarts3.workspace.Workspace.vdisort_spectral_rad_fieldProfile`
 
 
    .. rubric:: Modified by workspace methods
@@ -128,9 +140,9 @@ atm_field
        * :func:`~pyarts3.workspace.Workspace.atm_fieldHydrostaticPressure`
        * :func:`~pyarts3.workspace.Workspace.atm_fieldIGRF`
        * :func:`~pyarts3.workspace.Workspace.atm_fieldInitializeNonLTE`
+       * :func:`~pyarts3.workspace.Workspace.atm_fieldRigidPlanetRotation`
        * :func:`~pyarts3.workspace.Workspace.atm_fieldSchmidthFieldFromIGRF`
        * :func:`~pyarts3.workspace.Workspace.atm_fieldSetData`
-       * :func:`~pyarts3.workspace.Workspace.atm_fieldWindIncludePlanetRotation`
        * :func:`~pyarts3.workspace.Workspace.inversion_iterate_agendaExecute`
        * :func:`~pyarts3.workspace.Workspace.inversion_iterate_agendaExecuteOperator`
        * :func:`~pyarts3.workspace.Workspace.oemCalc`
@@ -152,11 +164,13 @@ atm_field
    .. rubric:: Input to workspace agendas
 
    .. hlist::
-       :columns: 1
+       :columns: 2
 
        * :attr:`~pyarts3.workspace.Workspace.disort_settings_downwelling_wrapper_agenda`
        * :attr:`~pyarts3.workspace.Workspace.spectral_propmat_and_atm_path_agenda`
        * :attr:`~pyarts3.workspace.Workspace.spectral_rad_observer_agenda`
+       * :attr:`~pyarts3.workspace.Workspace.spectral_rad_path_agenda`
+       * :attr:`~pyarts3.workspace.Workspace.vdisort_settings_downwelling_wrapper_agenda`
 
 
    .. rubric:: Modified by workspace agenda
@@ -177,13 +191,19 @@ atm_field
        * :attr:`~pyarts3.workspace.Workspace.atm_path`
        * :attr:`~pyarts3.workspace.Workspace.atm_point`
        * :attr:`~pyarts3.workspace.Workspace.atm_profile`
-       * :attr:`~pyarts3.workspace.Workspace.disort_spectral_flux_field`
+       * :attr:`~pyarts3.workspace.Workspace.atm_scat_species`
+       * :attr:`~pyarts3.workspace.Workspace.atm_spectral_field`
        * :attr:`~pyarts3.workspace.Workspace.disort_spectral_rad_field`
        * :attr:`~pyarts3.workspace.Workspace.ray_path_field`
        * :attr:`~pyarts3.workspace.Workspace.spectral_propmat_and_atm_path_agenda`
        * :attr:`~pyarts3.workspace.Workspace.spectral_rad_field`
        * :attr:`~pyarts3.workspace.Workspace.subsurf_field`
+       * :attr:`~pyarts3.workspace.Workspace.subsurf_spectral_field`
+       * :attr:`~pyarts3.workspace.Workspace.subsurf_spectral_rad_field`
+       * :attr:`~pyarts3.workspace.Workspace.subsurf_spectral_rad_field_jac`
        * :attr:`~pyarts3.workspace.Workspace.surf_field`
+       * :attr:`~pyarts3.workspace.Workspace.surf_spectral_field`
+       * :attr:`~pyarts3.workspace.Workspace.vdisort_spectral_rad_field`
 
    .. :class:`~pyarts3.arts.AtmField`
 

@@ -14,7 +14,7 @@ jac_targets
    it contributes to the :attr:`~pyarts3.workspace.Workspace.model_state_vec`.  It must know these
    things because it is able to map data between the :attr:`~pyarts3.workspace.Workspace.model_state_vec`
    and the actual model field, e.g., the :attr:`~pyarts3.workspace.Workspace.atm_field`, the :attr:`~pyarts3.workspace.Workspace.surf_field`,
-   the :attr:`~pyarts3.workspace.Workspace.subsurf_field`, the :attr:`~pyarts3.workspace.Workspace.abs_bands`, the :attr:`~pyarts3.workspace.Workspace.measurement_sensor`, etc.
+   the :attr:`~pyarts3.workspace.Workspace.subsurf_field`, the :attr:`~pyarts3.workspace.Workspace.abs_bands`, the :attr:`~pyarts3.workspace.Workspace.measurement_sensors`, etc.
 
 
 
@@ -34,6 +34,7 @@ jac_targets
    .. hlist::
        :columns: 2
 
+       * :func:`~pyarts3.workspace.Workspace.Profile2Path`
        * :func:`~pyarts3.workspace.Workspace.ProfileFromAltitude`
        * :func:`~pyarts3.workspace.Workspace.inversion_iterate_agendaExecute`
        * :func:`~pyarts3.workspace.Workspace.inversion_iterate_agendaExecuteOperator`
@@ -41,20 +42,26 @@ jac_targets
        * :func:`~pyarts3.workspace.Workspace.measurement_inversion_agendaExecuteOperator`
        * :func:`~pyarts3.workspace.Workspace.measurement_jacAtmosphereTransformation`
        * :func:`~pyarts3.workspace.Workspace.measurement_jacBandTransformation`
+       * :func:`~pyarts3.workspace.Workspace.measurement_jacPerturbationFromRayPaths`
+       * :func:`~pyarts3.workspace.Workspace.measurement_jacPerturbationFromSensor`
        * :func:`~pyarts3.workspace.Workspace.measurement_jacSensorTransformation`
        * :func:`~pyarts3.workspace.Workspace.measurement_jacSubsurfaceTransformation`
        * :func:`~pyarts3.workspace.Workspace.measurement_jacSurfaceTransformation`
        * :func:`~pyarts3.workspace.Workspace.measurement_jacTransformations`
        * :func:`~pyarts3.workspace.Workspace.measurement_vecFromRadarSingleScattering`
+       * :func:`~pyarts3.workspace.Workspace.measurement_vecFromRayPaths`
        * :func:`~pyarts3.workspace.Workspace.measurement_vecFromSensor`
        * :func:`~pyarts3.workspace.Workspace.measurement_vec_errorFromModelState`
        * :func:`~pyarts3.workspace.Workspace.model_state_vecFromAtmosphere`
+       * :func:`~pyarts3.workspace.Workspace.model_state_vecFromAtmosphereSpectral`
        * :func:`~pyarts3.workspace.Workspace.model_state_vecFromBands`
        * :func:`~pyarts3.workspace.Workspace.model_state_vecFromData`
        * :func:`~pyarts3.workspace.Workspace.model_state_vecFromRadarOnionPeeling`
        * :func:`~pyarts3.workspace.Workspace.model_state_vecFromSensor`
        * :func:`~pyarts3.workspace.Workspace.model_state_vecFromSubsurface`
+       * :func:`~pyarts3.workspace.Workspace.model_state_vecFromSubsurfaceSpectral`
        * :func:`~pyarts3.workspace.Workspace.model_state_vecFromSurface`
+       * :func:`~pyarts3.workspace.Workspace.model_state_vecFromSurfaceSpectral`
        * :func:`~pyarts3.workspace.Workspace.model_state_vecInit`
        * :func:`~pyarts3.workspace.Workspace.model_state_vecPerturbations`
        * :func:`~pyarts3.workspace.Workspace.oemCalc`
@@ -80,11 +87,11 @@ jac_targets
        * :func:`~pyarts3.workspace.Workspace.spectral_propmatAddXsecFit`
        * :func:`~pyarts3.workspace.Workspace.spectral_propmatInit`
        * :func:`~pyarts3.workspace.Workspace.spectral_propmatMemoryIntensiveAddVoigtLTE`
+       * :func:`~pyarts3.workspace.Workspace.spectral_propmatWindFix`
        * :func:`~pyarts3.workspace.Workspace.spectral_propmat_agendaExecute`
        * :func:`~pyarts3.workspace.Workspace.spectral_propmat_agendaExecuteOperator`
        * :func:`~pyarts3.workspace.Workspace.spectral_propmat_and_atm_path_agendaExecute`
        * :func:`~pyarts3.workspace.Workspace.spectral_propmat_and_atm_path_agendaExecuteOperator`
-       * :func:`~pyarts3.workspace.Workspace.spectral_propmat_jacWindFix`
        * :func:`~pyarts3.workspace.Workspace.spectral_propmat_pathAddAdaptiveHalfPath`
        * :func:`~pyarts3.workspace.Workspace.spectral_propmat_pathFromPath`
        * :func:`~pyarts3.workspace.Workspace.spectral_propmat_path_species_splitFromPath`
@@ -98,17 +105,21 @@ jac_targets
        * :func:`~pyarts3.workspace.Workspace.spectral_radDefaultTransmission`
        * :func:`~pyarts3.workspace.Workspace.spectral_radMonteCarlo`
        * :func:`~pyarts3.workspace.Workspace.spectral_radSinglePathEmissionFrequencyLoop`
-       * :func:`~pyarts3.workspace.Workspace.spectral_radSubsurfaceDisortEmissionWithJacobian`
+       * :func:`~pyarts3.workspace.Workspace.spectral_radStepByStepEmissionFromPropmat`
+       * :func:`~pyarts3.workspace.Workspace.spectral_radSubsurfaceFromField`
+       * :func:`~pyarts3.workspace.Workspace.spectral_radSubsurfaceVDisort`
        * :func:`~pyarts3.workspace.Workspace.spectral_radSurfaceBlackbody`
+       * :func:`~pyarts3.workspace.Workspace.spectral_radSurfaceDepolarization`
        * :func:`~pyarts3.workspace.Workspace.spectral_radSurfaceReflectance`
        * :func:`~pyarts3.workspace.Workspace.spectral_rad_bkgAgendasAtEndOfPath`
        * :func:`~pyarts3.workspace.Workspace.spectral_rad_closed_surface_agendaExecute`
        * :func:`~pyarts3.workspace.Workspace.spectral_rad_closed_surface_agendaExecuteOperator`
        * :func:`~pyarts3.workspace.Workspace.spectral_rad_jacAddPathPropagation`
-       * :func:`~pyarts3.workspace.Workspace.spectral_rad_jacAddSensorJacobianPerturbations`
        * :func:`~pyarts3.workspace.Workspace.spectral_rad_jacEmpty`
        * :func:`~pyarts3.workspace.Workspace.spectral_rad_observer_agendaExecute`
        * :func:`~pyarts3.workspace.Workspace.spectral_rad_observer_agendaExecuteOperator`
+       * :func:`~pyarts3.workspace.Workspace.spectral_rad_path_agendaExecute`
+       * :func:`~pyarts3.workspace.Workspace.spectral_rad_path_agendaExecuteOperator`
        * :func:`~pyarts3.workspace.Workspace.spectral_rad_scat_pathSunsFirstOrder`
        * :func:`~pyarts3.workspace.Workspace.spectral_rad_scat_pathSunsFirstOrderRayleigh`
        * :func:`~pyarts3.workspace.Workspace.spectral_rad_space_agendaExecute`
@@ -123,6 +134,7 @@ jac_targets
        * :func:`~pyarts3.workspace.Workspace.spectral_surf_refl_agendaExecute`
        * :func:`~pyarts3.workspace.Workspace.spectral_surf_refl_agendaExecuteOperator`
        * :func:`~pyarts3.workspace.Workspace.spectral_tramat_pathFromPath`
+       * :func:`~pyarts3.workspace.Workspace.subsurf_spectral_rad_fieldVDisort`
 
 
    .. rubric:: Modified by workspace methods
@@ -131,6 +143,7 @@ jac_targets
        :columns: 2
 
        * :func:`~pyarts3.workspace.Workspace.jac_targetsAddAtmosphere`
+       * :func:`~pyarts3.workspace.Workspace.jac_targetsAddAtmosphereSpectral`
        * :func:`~pyarts3.workspace.Workspace.jac_targetsAddErrorPolyFit`
        * :func:`~pyarts3.workspace.Workspace.jac_targetsAddLineParameter`
        * :func:`~pyarts3.workspace.Workspace.jac_targetsAddLineShapeParameter`
@@ -142,10 +155,18 @@ jac_targets
        * :func:`~pyarts3.workspace.Workspace.jac_targetsAddSpeciesIsotopologueRatio`
        * :func:`~pyarts3.workspace.Workspace.jac_targetsAddSpeciesVMR`
        * :func:`~pyarts3.workspace.Workspace.jac_targetsAddSubsurface`
+       * :func:`~pyarts3.workspace.Workspace.jac_targetsAddSubsurfaceSpectral`
        * :func:`~pyarts3.workspace.Workspace.jac_targetsAddSurface`
+       * :func:`~pyarts3.workspace.Workspace.jac_targetsAddSurfaceSpectral`
        * :func:`~pyarts3.workspace.Workspace.jac_targetsAddTemperature`
        * :func:`~pyarts3.workspace.Workspace.jac_targetsAddWindField`
        * :func:`~pyarts3.workspace.Workspace.jac_targetsFinalize`
+       * :func:`~pyarts3.workspace.Workspace.jac_targetsSetManualAtmSpectralTarget`
+       * :func:`~pyarts3.workspace.Workspace.jac_targetsSetManualAtmTarget`
+       * :func:`~pyarts3.workspace.Workspace.jac_targetsSetManualSubsurfaceSpectralTarget`
+       * :func:`~pyarts3.workspace.Workspace.jac_targetsSetManualSubsurfaceTarget`
+       * :func:`~pyarts3.workspace.Workspace.jac_targetsSetManualSurfaceSpectralTarget`
+       * :func:`~pyarts3.workspace.Workspace.jac_targetsSetManualSurfaceTarget`
        * :func:`~pyarts3.workspace.Workspace.jac_targetsToggleLogRelAtmTarget`
        * :func:`~pyarts3.workspace.Workspace.jac_targetsToggleLogRelSubsurfaceTarget`
        * :func:`~pyarts3.workspace.Workspace.jac_targetsToggleLogRelSurfaceTarget`
@@ -157,6 +178,7 @@ jac_targets
        * :func:`~pyarts3.workspace.Workspace.jac_targetsToggleRelativeSubsurfaceTarget`
        * :func:`~pyarts3.workspace.Workspace.jac_targetsToggleRelativeSurfaceTarget`
        * :func:`~pyarts3.workspace.Workspace.oemAddAtmosphere`
+       * :func:`~pyarts3.workspace.Workspace.oemAddAtmosphereSpectral`
        * :func:`~pyarts3.workspace.Workspace.oemAddErrorPolyFit`
        * :func:`~pyarts3.workspace.Workspace.oemAddMagneticField`
        * :func:`~pyarts3.workspace.Workspace.oemAddOverlappingMagneticField`
@@ -166,7 +188,9 @@ jac_targets
        * :func:`~pyarts3.workspace.Workspace.oemAddSpeciesIsotopologueRatio`
        * :func:`~pyarts3.workspace.Workspace.oemAddSpeciesVMR`
        * :func:`~pyarts3.workspace.Workspace.oemAddSubsurface`
+       * :func:`~pyarts3.workspace.Workspace.oemAddSubsurfaceSpectral`
        * :func:`~pyarts3.workspace.Workspace.oemAddSurface`
+       * :func:`~pyarts3.workspace.Workspace.oemAddSurfaceSpectral`
        * :func:`~pyarts3.workspace.Workspace.oemAddTemperature`
        * :func:`~pyarts3.workspace.Workspace.oemAddWindField`
        * :func:`~pyarts3.workspace.Workspace.oemFinalizeDiagonal`
@@ -196,6 +220,7 @@ jac_targets
        * :attr:`~pyarts3.workspace.Workspace.spectral_propmat_and_atm_path_agenda`
        * :attr:`~pyarts3.workspace.Workspace.spectral_rad_closed_surface_agenda`
        * :attr:`~pyarts3.workspace.Workspace.spectral_rad_observer_agenda`
+       * :attr:`~pyarts3.workspace.Workspace.spectral_rad_path_agenda`
        * :attr:`~pyarts3.workspace.Workspace.spectral_rad_space_agenda`
        * :attr:`~pyarts3.workspace.Workspace.spectral_rad_surface_agenda`
        * :attr:`~pyarts3.workspace.Workspace.spectral_surf_refl_agenda`
@@ -214,16 +239,11 @@ jac_targets
        * :attr:`~pyarts3.workspace.Workspace.single_nlte_srcvec_jac`
        * :attr:`~pyarts3.workspace.Workspace.single_propmat_jac`
        * :attr:`~pyarts3.workspace.Workspace.single_rad_jac`
-       * :attr:`~pyarts3.workspace.Workspace.spectral_nlte_srcvec_jac`
-       * :attr:`~pyarts3.workspace.Workspace.spectral_nlte_srcvec_jac_path`
-       * :attr:`~pyarts3.workspace.Workspace.spectral_nlte_srcvec_jac_profile`
-       * :attr:`~pyarts3.workspace.Workspace.spectral_propmat_jac`
-       * :attr:`~pyarts3.workspace.Workspace.spectral_propmat_jac_path`
-       * :attr:`~pyarts3.workspace.Workspace.spectral_propmat_jac_profile`
        * :attr:`~pyarts3.workspace.Workspace.spectral_rad_bkg_jac`
        * :attr:`~pyarts3.workspace.Workspace.spectral_rad_jac`
        * :attr:`~pyarts3.workspace.Workspace.spectral_rad_jac_path`
        * :attr:`~pyarts3.workspace.Workspace.spectral_surf_refl_jac`
+       * :attr:`~pyarts3.workspace.Workspace.subsurf_spectral_rad_field_jac`
 
    .. :class:`~pyarts3.arts.JacobianTargets`
 

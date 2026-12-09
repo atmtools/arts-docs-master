@@ -1,8 +1,7 @@
 import pyarts3 as pyarts
+import numpy as np
 
-mag_angles = pyarts.arts.zeeman.MagneticAngles([0, 1, 2], [3, 4])
-fig, ax = pyarts.plots.MagneticAngles.plot(mag_angles)
-ax.set_xlabel('X')
-ax.set_ylabel('Y')
-ax.set_zlabel('Z')
-ax.legend()
+# Create a longitude grid
+lons = pyarts.arts.LonGrid(np.linspace(-180, 175, 36))
+
+pyarts.plots.LonGrid.plot(lons, polar=True)

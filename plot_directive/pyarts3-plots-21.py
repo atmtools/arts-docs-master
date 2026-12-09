@@ -1,14 +1,12 @@
 import pyarts3 as pyarts
 import numpy as np
 
-# Create a gridded field
-freqs = pyarts.arts.AscendingGrid(np.linspace(1e9, 1e12, 100))
-data = pyarts.arts.Vector(np.exp(-((freqs - 5e11)/1e11)**2))
+ant = pyarts.arts.sensors.GaussianAiryAntenna(np.linspace(0, 1, 11), 0.3, azi_grid_size=12)
+ch = pyarts.arts.sensors.DiracChannel(100e9)
+sensor = ant(ch, [1, 0, 0], [90, 0], pyarts.arts.planets.Earth.ellipsoid)
 
-field = pyarts.arts.SortedGriddedField1()
-field.grids = (freqs,)
-field.data = data
-field.gridnames = ("Frequency [Hz]",)
-field.dataname = "Response"
-
-pyarts.plots.SortedGriddedField1.plot(field)
+pyarts.plots.Sensor.plot(sensor, polar=True, point_spread=True)
+pyarts.plots.Sensor.plot(sensor, point_spread=True, wrap_azimuth=True)
+pyarts.plots.Sensor.plot(sensor, point_spread=True, frame="local")
+pyarts.plots.Sensor.plot(sensor, point_spread=True, frame="local", type="cloud")
+pyarts.plots.Sensor.plot(sensor, point_spread=True, frame="local", type="contour")

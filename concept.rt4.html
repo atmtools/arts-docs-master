@@ -1,0 +1,352 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link href="_static/favicon-16x16.png" sizes="16x16" rel="icon" type="image/png">
+    <link href="_static/favicon-32x32.png" sizes="32x32" rel="icon" type="image/png">
+    <link rel="apple-touch-icon" sizes="180x180" href="_static/apple-touch-icon.png" type="image/png">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RT4 polarized doubling-adding solver &mdash; ARTS 3.0.0dev11 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="_static/plot_directive.css" />
+      <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=73457b95" />
+
+  
+    <link rel="canonical" href="https://atmtools.github.io/arts-docs-master/concept.rt4.html" />
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=0f9bcd94"></script>
+      <script src="_static/doctools.js?v=9bcbadda"></script>
+      <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="_static/copybutton.js?v=f281be69"></script>
+      <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+      <script>window.MathJax = {"loader": {"load": ["[tex]/boldsymbol"]}, "tex": {"inlineMath": [["$", "$"], ["\\(", "\\)"]], "processEscapes": true, "packages": {"[+]": ["boldsymbol"]}}, "options": {"ignoreHtmlClass": "tex2jax_ignore|mathjax_ignore|document", "processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="author" title="About these documents" href="about.html" />
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Radiative heating rates" href="concept.heating.html" />
+    <link rel="prev" title="RT3 polarized doubling-adding solver" href="concept.rt3.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html">
+            
+              <img src="_static/arts-logo-light-bg.svg" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="about.html">About</a></li>
+<li class="toctree-l1"><a class="reference internal" href="installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples.html">Examples</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="users.html">Guide</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="user.atm_field.html">The atmosphere</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user.surf_field.html">The surface and planet</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user.subsurf_field.html">The subsurface</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user.scattering_species.html">Scattering species</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user.sensors.html">Sensor description</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user.sensor_builder.html">Building a sensor</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user.oem.html">Configuring an optimal-estimation retrieval</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user.lbl.html">Line-by-line interfaces</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user.tmatrix.html">T-matrix interface</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user.heating.html">Radiative heating rates</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user.physical_grids.html">Physical grids</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user.surface_emissivity.html">Empirical microwave surface emissivity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user.disort.html">DISORT input and output conventions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user.radiative_transfer.html">Radiative-transfer layer options</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="concepts.html">Mathematics and physical concepts</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="concept.absorption.html">Absorption</a></li>
+<li class="toctree-l3"><a class="reference internal" href="concept.radiative_transfer.html">Radiative Transfer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="concept.polarization.html">Polarization geometry</a></li>
+<li class="toctree-l3"><a class="reference internal" href="concept.tmatrix.html">T-matrix particle scattering</a></li>
+<li class="toctree-l3"><a class="reference internal" href="concept.disort.html">DISORT and VDISORT core solvers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="concept.rt3.html">RT3 polarized doubling-adding solver</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">RT4 polarized doubling-adding solver</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#geometry-and-sign-conventions">Geometry and sign conventions</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#polarized-radiative-transfer">Polarized radiative transfer</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#doubling-and-adding">Doubling and adding</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#sources-and-boundary-conditions">Sources and boundary conditions</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#surface-reflection">Surface reflection</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#radiances-at-the-levels">Radiances at the levels</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#mathematical-limitations">Mathematical limitations</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="concept.heating.html">Radiative heating rates</a></li>
+<li class="toctree-l3"><a class="reference internal" href="concept.oem.html">Optimal estimation</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="workspace.html">The Workspace</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pyarts3.html">API Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="devs.html">For Developers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="indices.html">Indices</a></li>
+<li class="toctree-l1"><a class="reference internal" href="bibliography.html">Bibliography</a></li>
+<li class="toctree-l1"><a class="reference internal" href="contact.html">Contact</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">ARTS</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="users.html">Guide</a></li>
+          <li class="breadcrumb-item"><a href="concepts.html">Mathematics and physical concepts</a></li>
+      <li class="breadcrumb-item active">RT4 polarized doubling-adding solver</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/concept.rt4.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="rt4-polarized-doubling-adding-solver">
+<span id="sec-rt4"></span><h1>RT4 polarized doubling-adding solver<a class="headerlink" href="#rt4-polarized-doubling-adding-solver" title="Link to this heading"></a></h1>
+<p>RT4 solves the polarized plane-parallel radiative-transfer equation with
+thermal sources in an azimuthally symmetric medium, for the Stokes components
+<span class="math notranslate nohighlight">\([I]\)</span> or <span class="math notranslate nohighlight">\([I,Q]\)</span>.  Unlike RT3 (<a class="reference internal" href="concept.rt3.html"><span class="doc">RT3 polarized doubling-adding solver</span></a>), it takes the
+optics of each layer as matrices on the streams, so they may describe
+oriented particles with a polarized extinction.  It is RT3’s doubling-adding
+method in the azimuthal mode 0 <span id="id1">[<a class="reference internal" href="bibliography.html#id225" title="K. Franklin Evans and Graeme L. Stephens. Microwave radiative transfer through clouds composed of realistically shaped ice crystals. part ii. remote sensing of ice clouds. Journal of Atmospheric Sciences, 52(11):2058 - 2072, 1995. URL: https://journals.ametsoc.org/view/journals/atsc/52/11/1520-0469_1995_052_2058_mrttcc_2_0_co_2.xml, doi:10.1175/1520-0469(1995)052&lt;2058:MRTTCC&gt;2.0.CO;2.">10</a>]</span>.  ARTS keeps RT4 as an
+independent reference for VDISORT (<a class="reference internal" href="concept.disort.html"><span class="doc">DISORT and VDISORT core solvers</span></a>).</p>
+<p>This page states the equations in the conventions of <a class="reference internal" href="concept.disort.html"><span class="doc">DISORT and VDISORT core solvers</span></a>
+and <a class="reference internal" href="concept.rt3.html"><span class="doc">RT3 polarized doubling-adding solver</span></a>, and the parts RT4 shares with RT3 are given there.
+The implementation, interface and validation are documented in
+<a class="reference internal" href="dev.rt4.html"><span class="doc">RT4 reference solver</span></a>.</p>
+<section id="geometry-and-sign-conventions">
+<h2>Geometry and sign conventions<a class="headerlink" href="#geometry-and-sign-conventions" title="Link to this heading"></a></h2>
+<p>The geometry, the streams and their weights, and the hemisphere notation are
+those of RT3 (<a class="reference internal" href="concept.rt3.html#sec-rt3-geometry"><span class="std std-ref">Geometry and sign conventions</span></a>): <span class="math notranslate nohighlight">\(\mu&gt;0\)</span> upwards, <span class="math notranslate nohighlight">\(N\)</span>
+quadrature nodes <span class="math notranslate nohighlight">\(\mu_j\)</span> with weights <span class="math notranslate nohighlight">\(w_j\)</span> integrating over
+<span class="math notranslate nohighlight">\([0,1]\)</span>, the same in both hemispheres, and zero-weight extra directions
+after them.  Superscripts <span class="math notranslate nohighlight">\(+\)</span> and <span class="math notranslate nohighlight">\(-\)</span> mark the upward and
+downward hemispheres.  The layers are ordered top-down, and the vertical
+coordinate is the height <span class="math notranslate nohighlight">\(h\)</span>.</p>
+<p>RT4 transports the leading <span class="math notranslate nohighlight">\(n_s\le2\)</span> components of the ARTS Stokes
+vector, <span class="math notranslate nohighlight">\([I]\)</span> or <span class="math notranslate nohighlight">\([I,Q]\)</span>, with <span class="math notranslate nohighlight">\(Q=I_v-I_h\)</span> in the
+meridional basis (<a class="reference internal" href="concept.polarization.html#sec-polarization-basis"><span class="std std-ref">The polarization basis of a ray</span></a>).</p>
+</section>
+<section id="polarized-radiative-transfer">
+<h2>Polarized radiative transfer<a class="headerlink" href="#polarized-radiative-transfer" title="Link to this heading"></a></h2>
+<p>Along a ray of direction cosine <span class="math notranslate nohighlight">\(\mu\)</span>, <span class="math notranslate nohighlight">\(\mathrm dh=\mu\,\mathrm ds\)</span>,
+and the equation solved in a layer is</p>
+<div class="math notranslate nohighlight">
+\[\mu\frac{\partial\boldsymbol I(h,\mu)}{\partial h}
+= -\boldsymbol K(\mu)\boldsymbol I
++ \boldsymbol a(\mu)B(T)
++ 2\pi\int_{-1}^{1}\overline{\boldsymbol Z}(\mu,\mu')\,
+    \boldsymbol I(h,\mu')\,\mathrm d\mu',\]</div>
+<p>with, per unit length,</p>
+<ul>
+<li><p>the extinction matrix <span class="math notranslate nohighlight">\(\boldsymbol K(\mu)\)</span> of the particles plus the
+scalar gas extinction <span class="math notranslate nohighlight">\(k_g\boldsymbol 1\)</span>,</p></li>
+<li><p>the absorption vector <span class="math notranslate nohighlight">\(\boldsymbol a(\mu)\)</span> of the particles plus the
+gas absorption <span class="math notranslate nohighlight">\(k_g\boldsymbol e_I\)</span>, and</p></li>
+<li><p>the azimuthal mean of the phase matrix, per unit length and steradian,</p>
+<div class="math notranslate nohighlight">
+\[\overline{\boldsymbol Z}(\mu,\mu')
+= \frac{1}{2\pi}\int_0^{2\pi}\boldsymbol Z(\mu,\mu',u)\,\mathrm du,\]</div>
+<p>which includes the number density of the particles.</p>
+</li>
+</ul>
+<p><span class="math notranslate nohighlight">\(B\)</span> is the Planck function of the temperature, linear in height within
+a layer.  The field is azimuthally symmetric: there is no beam, and RT4
+transports the azimuthal mean only, RT3’s mode 0.</p>
+<p>For a medium that is symmetric under reflection in a vertical plane (as for
+randomly oriented particles, or particles oriented with random azimuths and a
+plane of symmetry), <span class="math notranslate nohighlight">\(\boldsymbol K=\boldsymbol D\boldsymbol K\boldsymbol D\)</span>
+with RT3’s <span class="math notranslate nohighlight">\(\boldsymbol D=\operatorname{diag}(1,1,-1,-1)\)</span>, so the
+blocks of <span class="math notranslate nohighlight">\(\boldsymbol K\)</span> that couple <span class="math notranslate nohighlight">\((I,Q)\)</span> to <span class="math notranslate nohighlight">\((U,V)\)</span>
+vanish, and those blocks of <span class="math notranslate nohighlight">\(\boldsymbol Z\)</span> are odd in the azimuth, so
+their means in <span class="math notranslate nohighlight">\(\overline{\boldsymbol Z}\)</span> vanish.  <span class="math notranslate nohighlight">\(U\)</span> and
+<span class="math notranslate nohighlight">\(V\)</span> then decouple from <span class="math notranslate nohighlight">\(I\)</span> and <span class="math notranslate nohighlight">\(Q\)</span> and have no source, so
+they are zero, and <span class="math notranslate nohighlight">\(n_s=2\)</span> is exact.</p>
+<section id="stream-equations">
+<h3>Stream equations<a class="headerlink" href="#stream-equations" title="Link to this heading"></a></h3>
+<p>On the quadrature, with the signed streams <span class="math notranslate nohighlight">\(\mu_i\)</span> of both hemispheres
+and the repeated weights <span class="math notranslate nohighlight">\(\overline w_j\)</span>,</p>
+<div class="math notranslate nohighlight">
+\[\mu_i\frac{\mathrm d\boldsymbol I_i}{\mathrm dh}
+= -\boldsymbol K(\mu_i)\boldsymbol I_i
++ \boldsymbol a(\mu_i)B
++ 2\pi\sum_j\overline w_j\,\overline{\boldsymbol Z}(\mu_i,\mu_j)\boldsymbol I_j.\]</div>
+<p>Energy is conserved on the streams only if every incident quadrature stream
+scatters the difference of extinction and absorption into the quadrature
+streams of both hemispheres:</p>
+<div class="math notranslate nohighlight">
+\[K_{11}(\pm\mu_j) = a_1(\pm\mu_j)
++ 2\pi\sum_{i=1}^{N}w_i
+  \left[\overline{\boldsymbol Z}(\mu_i,\pm\mu_j)
+       +\overline{\boldsymbol Z}(-\mu_i,\pm\mu_j)\right]_{II}.\]</div>
+<p>ARTS rejects optics that miss it by more than a given tolerance relative to
+<span class="math notranslate nohighlight">\(K_{11}\)</span>.</p>
+</section>
+</section>
+<section id="doubling-and-adding">
+<h2>Doubling and adding<a class="headerlink" href="#doubling-and-adding" title="Link to this heading"></a></h2>
+<p>A slab is represented by its reflection, transmission and source operators,
+and layers are built by doubling and combined by adding exactly as in RT3
+(<a class="reference internal" href="concept.rt3.html#sec-rt3-doubling-adding"><span class="std std-ref">Doubling and adding</span></a>), with the
+thermal source only.  Only the initial sublayer differs.</p>
+<section id="initial-layer">
+<h3>Initial layer<a class="headerlink" href="#initial-layer" title="Link to this heading"></a></h3>
+<p>A scattering layer of thickness <span class="math notranslate nohighlight">\(\Delta h\)</span> is halved <span class="math notranslate nohighlight">\(n_d\)</span> times
+as in RT3, with the vertical optical thickness
+<span class="math notranslate nohighlight">\(\Delta\tau=(K_{11}(-\mu_1)+k_g)\Delta h\)</span> taken from the first
+downward stream.  To first order in the sublayer thickness <span class="math notranslate nohighlight">\(\delta h\)</span>,</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\boldsymbol T^{\pm\pm}_{ij}
+&amp;= \delta_{ij}\boldsymbol 1
+ - \frac{\delta h}{\mu_i}\left(\delta_{ij}\boldsymbol K(\pm\mu_i)
+ - 2\pi w_j\,\overline{\boldsymbol Z}(\pm\mu_i,\pm\mu_j)\right),\\
+\boldsymbol R^{\pm\mp}_{ij}
+&amp;= \frac{\delta h}{\mu_i}\,2\pi w_j\,\overline{\boldsymbol Z}(\pm\mu_i,\mp\mu_j),\\
+\boldsymbol S^{\pm}_i
+&amp;= \frac{\delta h}{\mu_i}\,\boldsymbol a(\pm\mu_i)\,B_{\mathrm t},\end{split}\]</div>
+<p>with <span class="math notranslate nohighlight">\(\mu_i&gt;0\)</span> the cosine of the outgoing stream, <span class="math notranslate nohighlight">\(\boldsymbol K\)</span>
+and <span class="math notranslate nohighlight">\(\boldsymbol a\)</span> including the gas, and <span class="math notranslate nohighlight">\(B_{\mathrm t}\)</span> the
+Planck function at the top of the layer.  The doubling raises the Planck
+function across the sublayers as RT3 does, a staircase on the linear profile.</p>
+</section>
+<section id="mirror-symmetry-between-the-hemispheres">
+<h3>Mirror symmetry between the hemispheres<a class="headerlink" href="#mirror-symmetry-between-the-hemispheres" title="Link to this heading"></a></h3>
+<p>RT4’s doubling computes only one direction of each slab: it assumes
+<span class="math notranslate nohighlight">\(\boldsymbol T^{++}=\boldsymbol T^{--}\)</span> and
+<span class="math notranslate nohighlight">\(\boldsymbol R^{+-}=\boldsymbol R^{-+}\)</span>.  That holds when the medium is
+mirror symmetric between the hemispheres,</p>
+<div class="math notranslate nohighlight">
+\[\boldsymbol K(-\mu) = \boldsymbol K(\mu),\qquad
+\boldsymbol a(-\mu) = \boldsymbol a(\mu),\qquad
+\overline{\boldsymbol Z}(-\mu_o,-\mu_i) = \overline{\boldsymbol Z}(\mu_o,\mu_i),\]</div>
+<p>the last for both the transmitted (<span class="math notranslate nohighlight">\(\mu_o\mu_i&gt;0\)</span>) and the reflected
+(<span class="math notranslate nohighlight">\(\mu_o\mu_i&lt;0\)</span>) parts.  For <span class="math notranslate nohighlight">\(n_s\le2\)</span> this is RT3’s
+<span class="math notranslate nohighlight">\(\boldsymbol D\)</span>-symmetry with <span class="math notranslate nohighlight">\(\boldsymbol D\)</span> the identity.
+ARTS rejects optics that break it.</p>
+</section>
+<section id="absorbing-layers">
+<h3>Absorbing layers<a class="headerlink" href="#absorbing-layers" title="Link to this heading"></a></h3>
+<p>A layer without particles is integrated exactly, with the formulas of RT3
+(<a class="reference internal" href="concept.rt3.html#sec-rt3-absorbing-layers"><span class="std std-ref">Absorbing layers</span></a>) for the optical
+thickness <span class="math notranslate nohighlight">\(k_g\Delta h\)</span>.</p>
+</section>
+</section>
+<section id="sources-and-boundary-conditions">
+<h2>Sources and boundary conditions<a class="headerlink" href="#sources-and-boundary-conditions" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>The only internal source is the thermal emission
+<span class="math notranslate nohighlight">\(\boldsymbol a B\)</span>: unpolarized for the gas, polarized as
+<span class="math notranslate nohighlight">\(\boldsymbol a\)</span> for the particles.</p></li>
+<li><p>The radiance incident at the top is
+<span class="math notranslate nohighlight">\(\boldsymbol I^-_{\mathrm{top}}=B(T_{\mathrm{sky}})\boldsymbol e_I\)</span>.</p></li>
+</ul>
+</section>
+<section id="surface-reflection">
+<h2>Surface reflection<a class="headerlink" href="#surface-reflection" title="Link to this heading"></a></h2>
+<p>The surface is a slab of its own as in RT3: at the surface
+<span class="math notranslate nohighlight">\(\boldsymbol I^+=\boldsymbol R_{\mathrm s}\boldsymbol I^-+\boldsymbol I_{\mathrm g}\)</span>,
+with</p>
+<ul class="simple">
+<li><p><strong>Lambertian</strong> (albedo <span class="math notranslate nohighlight">\(A\)</span>):
+<span class="math notranslate nohighlight">\((\boldsymbol R_{\mathrm s})_{ij}=2A\,\mu_jw_j\,\boldsymbol e_I\boldsymbol e_I^{\mathsf T}\)</span>,
+<span class="math notranslate nohighlight">\(\boldsymbol I_{\mathrm g}=(1-A)B(T_{\mathrm s})\boldsymbol e_I\)</span>;</p></li>
+<li><p><strong>Fresnel</strong>: RT3’s <span class="math notranslate nohighlight">\(\boldsymbol R_F(\mu_i)\)</span> restricted to
+<span class="math notranslate nohighlight">\([I,Q]\)</span>, specular, with
+<span class="math notranslate nohighlight">\(\boldsymbol I_{\mathrm g}=[(1-R_1)B,\,-R_2B]^{\mathsf T}\)</span>;</p></li>
+<li><p><strong>Specular</strong> with a fixed reflection matrix <span class="math notranslate nohighlight">\(\boldsymbol R\)</span>:
+<span class="math notranslate nohighlight">\((\boldsymbol R_{\mathrm s})_{ij}=\delta_{ij}\boldsymbol R\)</span>,
+<span class="math notranslate nohighlight">\(\boldsymbol I_{\mathrm g}=(\boldsymbol 1-\boldsymbol R)B(T_{\mathrm s})\boldsymbol e_I\)</span>;</p></li>
+<li><p><strong>Discrete</strong>: <span class="math notranslate nohighlight">\(\boldsymbol R_{\mathrm s}\)</span> and
+<span class="math notranslate nohighlight">\(\boldsymbol I_{\mathrm g}\)</span> given directly on the streams, quadrature
+factors included.</p></li>
+</ul>
+</section>
+<section id="radiances-at-the-levels">
+<h2>Radiances at the levels<a class="headerlink" href="#radiances-at-the-levels" title="Link to this heading"></a></h2>
+<p>The radiances at every level follow from the slabs above and below it as in
+RT3 (<a class="reference internal" href="concept.rt3.html#sec-rt3-levels"><span class="std std-ref">Radiances at the levels</span></a>).
+They are those of the azimuthal mean; RT4 returns no fluxes.</p>
+</section>
+<section id="mathematical-limitations">
+<h2>Mathematical limitations<a class="headerlink" href="#mathematical-limitations" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><strong>First-order initial layer.</strong>  As in RT3, the error of a scattering layer
+is first order in the sublayer thickness, and the doublings are chosen
+from the vertical optical thickness at the first stream, so the slant
+thickness at small <span class="math notranslate nohighlight">\(\mu_i\)</span> is larger.</p></li>
+<li><p><strong>Azimuthal symmetry.</strong>  There is no beam, and only <span class="math notranslate nohighlight">\([I]\)</span> or
+<span class="math notranslate nohighlight">\([I,Q]\)</span> are transported, exact for media symmetric under reflection
+in a vertical plane.</p></li>
+<li><p><strong>Mirror symmetry between the hemispheres</strong> is required by the doubling.</p></li>
+<li><p><strong>Normalization on the streams</strong> must hold for the given optics; phase
+matrices with forward peaks between the streams need more streams or
+renormalization before RT4.</p></li>
+<li><p><strong>Plane-parallel</strong>, as RT3.</p></li>
+</ul>
+<p>See <a class="reference internal" href="dev.rt4.html"><span class="doc">RT4 reference solver</span></a> for the implementation and its validation.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="concept.rt3.html" class="btn btn-neutral float-left" title="RT3 polarized doubling-adding solver" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="concept.heating.html" class="btn btn-neutral float-right" title="Radiative heating rates" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright The ARTS Developers.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

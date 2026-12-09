@@ -103,8 +103,7 @@
     <span class="n">Expression</span><span class="p">,</span>
     <span class="n">unparse</span><span class="p">,</span>
 <span class="p">)</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">inspect</span><span class="w"> </span><span class="kn">import</span> <span class="n">getsource</span><span class="p">,</span> <span class="n">getsourcelines</span><span class="p">,</span> <span class="n">getfile</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">pyarts3.workspace.utility</span><span class="w"> </span><span class="kn">import</span> <span class="n">unindent</span> <span class="k">as</span> <span class="n">unindent</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pyarts3.workspace.utility</span><span class="w"> </span><span class="kn">import</span> <span class="n">source_and_location</span><span class="p">,</span> <span class="n">unindent</span> <span class="k">as</span> <span class="n">unindent</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pyarts3.arts.globals</span><span class="w"> </span><span class="kn">import</span> <span class="n">workspace_methods</span><span class="p">,</span> <span class="n">workspace_variables</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pyarts3.arts</span><span class="w"> </span><span class="kn">import</span> <span class="n">Agenda</span><span class="p">,</span> <span class="n">Method</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">pyarts3.arts</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">cxx</span>
@@ -136,11 +135,14 @@
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__setattr__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">attr</span><span class="p">,</span> <span class="n">value</span><span class="p">):</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">has</span><span class="p">(</span><span class="n">attr</span><span class="p">):</span>
-            <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">_group_types</span><span class="p">):</span>
-                <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">attr</span><span class="p">,</span> <span class="n">value</span><span class="p">)</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">_group_types</span><span class="p">):</span>
+                <span class="n">value</span> <span class="o">=</span> <span class="nb">type</span><span class="p">(</span><span class="nb">getattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">attr</span><span class="p">))(</span><span class="n">value</span><span class="p">)</span>
+
+            <span class="k">if</span> <span class="n">attr</span> <span class="ow">in</span> <span class="n">_wsvs</span><span class="p">:</span>
+                <span class="c1"># The setter of the workspace variable stores a copy of the value</span>
+                <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__setattr__</span><span class="p">(</span><span class="n">attr</span><span class="p">,</span> <span class="n">value</span><span class="p">)</span>
             <span class="k">else</span><span class="p">:</span>
-                <span class="n">typ</span> <span class="o">=</span> <span class="nb">type</span><span class="p">(</span><span class="nb">getattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">attr</span><span class="p">))</span>
-                <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">attr</span><span class="p">,</span> <span class="n">typ</span><span class="p">(</span><span class="n">value</span><span class="p">))</span>
+                <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">attr</span><span class="p">,</span> <span class="n">value</span><span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="k">if</span> <span class="n">attr</span> <span class="ow">in</span> <span class="n">_wsvs</span><span class="p">:</span>
                 <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">init</span><span class="p">(</span><span class="n">attr</span><span class="p">)</span>
@@ -478,9 +480,17 @@
     <span class="k">return</span> <span class="n">agenda</span>
 
 
-<span class="k">def</span><span class="w"> </span><span class="nf">_arts_agenda</span><span class="p">(</span><span class="n">f</span><span class="p">,</span> <span class="n">ws</span><span class="p">,</span> <span class="n">fix</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Internal source code parser&quot;&quot;&quot;</span>
-    <span class="n">srccod</span> <span class="o">=</span> <span class="n">getsource</span><span class="p">(</span><span class="n">f</span><span class="p">)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_arts_agenda</span><span class="p">(</span><span class="n">f</span><span class="p">,</span> <span class="n">ws</span><span class="p">,</span> <span class="n">fix</span><span class="p">,</span> <span class="n">source</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Internal source code parser</span>
+
+<span class="sd">    ``source`` is the (source, filename, first line) triple returned by</span>
+<span class="sd">    :func:`source_and_location`.  It is looked up when not already known to</span>
+<span class="sd">    the caller.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="n">source</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">source</span> <span class="o">=</span> <span class="n">source_and_location</span><span class="p">(</span><span class="n">f</span><span class="p">)</span>
+
+    <span class="n">srccod</span><span class="p">,</span> <span class="n">fn</span><span class="p">,</span> <span class="n">ln</span> <span class="o">=</span> <span class="n">source</span>
     <span class="n">srccod</span> <span class="o">=</span> <span class="n">unindent</span><span class="p">(</span><span class="n">srccod</span><span class="p">)</span>
     <span class="n">srcast</span> <span class="o">=</span> <span class="n">parse</span><span class="p">(</span><span class="n">srccod</span><span class="p">)</span>
 
@@ -495,8 +505,6 @@
     <span class="n">state</span> <span class="o">=</span> <span class="n">f</span><span class="o">.</span><span class="vm">__globals__</span>
     <span class="n">methods</span> <span class="o">=</span> <span class="n">_return_workspace_methods</span><span class="p">(</span><span class="n">func</span><span class="o">.</span><span class="n">body</span><span class="p">,</span> <span class="n">workspace</span><span class="p">,</span> <span class="n">state</span><span class="p">)</span>
 
-    <span class="n">fn</span> <span class="o">=</span> <span class="n">getfile</span><span class="p">(</span><span class="n">f</span><span class="p">)</span>
-    <span class="n">ln</span> <span class="o">=</span> <span class="n">getsourcelines</span><span class="p">(</span><span class="n">f</span><span class="p">)[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
     <span class="n">agenda</span> <span class="o">=</span> <span class="n">_agenda_or</span><span class="p">(</span><span class="n">methods</span><span class="p">,</span> <span class="n">func</span><span class="p">,</span> <span class="n">srccod</span><span class="p">,</span> <span class="n">fn</span><span class="p">,</span> <span class="n">ln</span><span class="p">)</span>
 
     <span class="k">if</span> <span class="n">ws</span><span class="p">:</span>
@@ -622,24 +630,6 @@
     <span class="k">else</span><span class="p">:</span>
         <span class="k">return</span> <span class="n">_arts_agenda</span><span class="p">(</span><span class="n">func</span><span class="p">,</span> <span class="n">ws</span><span class="p">,</span> <span class="n">fix</span><span class="p">)</span></div>
 
-
-
-<span class="k">def</span><span class="w"> </span><span class="nf">in_parallel</span><span class="p">(</span><span class="n">func</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">ws</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
-<span class="sd">    Parses the decorated function into an Agenda and executes it immediately</span>
-<span class="sd">    using the provided workspace.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">execute</span><span class="p">(</span><span class="n">fn</span><span class="p">):</span>
-        <span class="k">if</span> <span class="n">ws</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Workspace &#39;ws&#39; must be provided to in_parallel&quot;</span><span class="p">)</span>
-        <span class="n">agenda</span> <span class="o">=</span> <span class="n">_arts_agenda</span><span class="p">(</span><span class="n">fn</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">False</span><span class="p">)</span>
-        <span class="n">agenda</span><span class="o">.</span><span class="n">_set_name</span><span class="p">(</span><span class="n">getsource</span><span class="p">(</span><span class="n">fn</span><span class="p">))</span>
-        <span class="n">agenda</span><span class="o">.</span><span class="n">par_execute</span><span class="p">(</span><span class="n">ws</span><span class="p">)</span>
-        <span class="k">return</span> <span class="n">agenda</span>
-
-    <span class="k">if</span> <span class="n">func</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="k">return</span> <span class="n">execute</span>
-    <span class="k">return</span> <span class="n">execute</span><span class="p">(</span><span class="n">func</span><span class="p">)</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">arts_method</span><span class="p">(</span><span class="n">code_string</span><span class="p">,</span> <span class="n">workspace_name</span> <span class="o">=</span> <span class="s1">&#39;ws&#39;</span><span class="p">,</span> <span class="n">state</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>

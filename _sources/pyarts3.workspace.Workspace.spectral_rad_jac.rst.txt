@@ -35,8 +35,8 @@ spectral_rad_jac
        * :func:`~pyarts3.workspace.Workspace.spectral_radApplyUnit`
        * :func:`~pyarts3.workspace.Workspace.spectral_radApplyUnitFromSpectralRadiance`
        * :func:`~pyarts3.workspace.Workspace.spectral_radSinglePathEmissionFrequencyLoop`
+       * :func:`~pyarts3.workspace.Workspace.spectral_radSurfaceDepolarization`
        * :func:`~pyarts3.workspace.Workspace.spectral_rad_jacAddPathPropagation`
-       * :func:`~pyarts3.workspace.Workspace.spectral_rad_jacAddSensorJacobianPerturbations`
 
 
    .. rubric:: Output from workspace methods
@@ -54,7 +54,9 @@ spectral_rad_jac
        * :func:`~pyarts3.workspace.Workspace.spectral_radDefaultTransmission`
        * :func:`~pyarts3.workspace.Workspace.spectral_radMonteCarlo`
        * :func:`~pyarts3.workspace.Workspace.spectral_radSetToBackground`
-       * :func:`~pyarts3.workspace.Workspace.spectral_radSubsurfaceDisortEmissionWithJacobian`
+       * :func:`~pyarts3.workspace.Workspace.spectral_radStepByStepEmissionFromPropmat`
+       * :func:`~pyarts3.workspace.Workspace.spectral_radSubsurfaceFromField`
+       * :func:`~pyarts3.workspace.Workspace.spectral_radSubsurfaceVDisort`
        * :func:`~pyarts3.workspace.Workspace.spectral_radSurfaceBlackbody`
        * :func:`~pyarts3.workspace.Workspace.spectral_radSurfaceReflectance`
        * :func:`~pyarts3.workspace.Workspace.spectral_rad_closed_surface_agendaExecute`
@@ -63,6 +65,8 @@ spectral_rad_jac
        * :func:`~pyarts3.workspace.Workspace.spectral_rad_jacFromBackground`
        * :func:`~pyarts3.workspace.Workspace.spectral_rad_observer_agendaExecute`
        * :func:`~pyarts3.workspace.Workspace.spectral_rad_observer_agendaExecuteOperator`
+       * :func:`~pyarts3.workspace.Workspace.spectral_rad_path_agendaExecute`
+       * :func:`~pyarts3.workspace.Workspace.spectral_rad_path_agendaExecuteOperator`
        * :func:`~pyarts3.workspace.Workspace.spectral_rad_space_agendaExecute`
        * :func:`~pyarts3.workspace.Workspace.spectral_rad_space_agendaExecuteOperator`
        * :func:`~pyarts3.workspace.Workspace.spectral_rad_surface_agendaExecute`
@@ -72,10 +76,11 @@ spectral_rad_jac
    .. rubric:: Output from workspace agendas
 
    .. hlist::
-       :columns: 1
+       :columns: 2
 
        * :attr:`~pyarts3.workspace.Workspace.spectral_rad_closed_surface_agenda`
        * :attr:`~pyarts3.workspace.Workspace.spectral_rad_observer_agenda`
+       * :attr:`~pyarts3.workspace.Workspace.spectral_rad_path_agenda`
        * :attr:`~pyarts3.workspace.Workspace.spectral_rad_space_agenda`
        * :attr:`~pyarts3.workspace.Workspace.spectral_rad_surface_agenda`
 
@@ -85,7 +90,7 @@ spectral_rad_jac
    .. hlist::
        :columns: 2
 
-       * :attr:`~pyarts3.workspace.Workspace.disort_spectral_flux_field`
+       * :attr:`~pyarts3.workspace.Workspace.atm_spectral_field`
        * :attr:`~pyarts3.workspace.Workspace.disort_spectral_rad_field`
        * :attr:`~pyarts3.workspace.Workspace.freq_wind_shift_jac`
        * :attr:`~pyarts3.workspace.Workspace.freq_wind_shift_jac_path`
@@ -97,6 +102,7 @@ spectral_rad_jac
        * :attr:`~pyarts3.workspace.Workspace.radar_error`
        * :attr:`~pyarts3.workspace.Workspace.radar_range_limits`
        * :attr:`~pyarts3.workspace.Workspace.radar_signal`
+       * :attr:`~pyarts3.workspace.Workspace.radar_time`
        * :attr:`~pyarts3.workspace.Workspace.single_dispersion_jac`
        * :attr:`~pyarts3.workspace.Workspace.single_nlte_srcvec_jac`
        * :attr:`~pyarts3.workspace.Workspace.single_propmat_jac`
@@ -106,21 +112,13 @@ spectral_rad_jac
        * :attr:`~pyarts3.workspace.Workspace.single_rad_surface_agenda`
        * :attr:`~pyarts3.workspace.Workspace.spectral_absvec_scat`
        * :attr:`~pyarts3.workspace.Workspace.spectral_absvec_scat_path`
+       * :attr:`~pyarts3.workspace.Workspace.spectral_flux_components_profile`
        * :attr:`~pyarts3.workspace.Workspace.spectral_flux_profile`
-       * :attr:`~pyarts3.workspace.Workspace.spectral_nlte_srcvec`
-       * :attr:`~pyarts3.workspace.Workspace.spectral_nlte_srcvec_jac`
-       * :attr:`~pyarts3.workspace.Workspace.spectral_nlte_srcvec_jac_path`
-       * :attr:`~pyarts3.workspace.Workspace.spectral_nlte_srcvec_jac_profile`
-       * :attr:`~pyarts3.workspace.Workspace.spectral_nlte_srcvec_path`
-       * :attr:`~pyarts3.workspace.Workspace.spectral_nlte_srcvec_profile`
        * :attr:`~pyarts3.workspace.Workspace.spectral_phamat_spectral`
        * :attr:`~pyarts3.workspace.Workspace.spectral_phamat_spectral_path`
        * :attr:`~pyarts3.workspace.Workspace.spectral_propmat`
        * :attr:`~pyarts3.workspace.Workspace.spectral_propmat_agenda`
        * :attr:`~pyarts3.workspace.Workspace.spectral_propmat_and_atm_path_agenda`
-       * :attr:`~pyarts3.workspace.Workspace.spectral_propmat_jac`
-       * :attr:`~pyarts3.workspace.Workspace.spectral_propmat_jac_path`
-       * :attr:`~pyarts3.workspace.Workspace.spectral_propmat_jac_profile`
        * :attr:`~pyarts3.workspace.Workspace.spectral_propmat_path`
        * :attr:`~pyarts3.workspace.Workspace.spectral_propmat_profile`
        * :attr:`~pyarts3.workspace.Workspace.spectral_propmat_scat`
@@ -135,6 +133,7 @@ spectral_rad_jac
        * :attr:`~pyarts3.workspace.Workspace.spectral_rad_jac_path`
        * :attr:`~pyarts3.workspace.Workspace.spectral_rad_observer_agenda`
        * :attr:`~pyarts3.workspace.Workspace.spectral_rad_operator`
+       * :attr:`~pyarts3.workspace.Workspace.spectral_rad_path_agenda`
        * :attr:`~pyarts3.workspace.Workspace.spectral_rad_scat_path`
        * :attr:`~pyarts3.workspace.Workspace.spectral_rad_space_agenda`
        * :attr:`~pyarts3.workspace.Workspace.spectral_rad_srcvec_path`
@@ -144,6 +143,11 @@ spectral_rad_jac
        * :attr:`~pyarts3.workspace.Workspace.spectral_surf_refl_agenda`
        * :attr:`~pyarts3.workspace.Workspace.spectral_surf_refl_jac`
        * :attr:`~pyarts3.workspace.Workspace.spectral_tramat_path`
+       * :attr:`~pyarts3.workspace.Workspace.subsurf_spectral_field`
+       * :attr:`~pyarts3.workspace.Workspace.subsurf_spectral_rad_field`
+       * :attr:`~pyarts3.workspace.Workspace.subsurf_spectral_rad_field_jac`
+       * :attr:`~pyarts3.workspace.Workspace.surf_spectral_field`
+       * :attr:`~pyarts3.workspace.Workspace.vdisort_spectral_rad_field`
 
    .. :class:`~pyarts3.arts.StokvecMatrix`
 

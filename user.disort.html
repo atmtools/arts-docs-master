@@ -64,13 +64,23 @@
 <li class="toctree-l2"><a class="reference internal" href="user.atm_field.html">The atmosphere</a></li>
 <li class="toctree-l2"><a class="reference internal" href="user.surf_field.html">The surface and planet</a></li>
 <li class="toctree-l2"><a class="reference internal" href="user.subsurf_field.html">The subsurface</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user.scattering_species.html">Scattering species</a></li>
 <li class="toctree-l2"><a class="reference internal" href="user.sensors.html">Sensor description</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user.sensor_builder.html">Building a sensor</a></li>
 <li class="toctree-l2"><a class="reference internal" href="user.oem.html">Configuring an optimal-estimation retrieval</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user.lbl.html">Line-by-line interfaces</a></li>
 <li class="toctree-l2"><a class="reference internal" href="user.tmatrix.html">T-matrix interface</a></li>
 <li class="toctree-l2"><a class="reference internal" href="user.heating.html">Radiative heating rates</a></li>
 <li class="toctree-l2"><a class="reference internal" href="user.physical_grids.html">Physical grids</a></li>
 <li class="toctree-l2"><a class="reference internal" href="user.surface_emissivity.html">Empirical microwave surface emissivity</a></li>
-<li class="toctree-l2 current"><a class="current reference internal" href="#">DISORT input and output conventions</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">DISORT input and output conventions</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#workspace-methods">Workspace methods</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#subsurface-emission-with-vdisort">Subsurface emission with VDISORT</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#keeping-the-subsurface-radiance-on-a-grid">Keeping the subsurface radiance on a grid</a></li>
+</ul>
+</li>
+</ul>
+</li>
 <li class="toctree-l2"><a class="reference internal" href="user.radiative_transfer.html">Radiative-transfer layer options</a></li>
 <li class="toctree-l2"><a class="reference internal" href="concepts.html">Mathematics and physical concepts</a></li>
 </ul>
@@ -130,7 +140,179 @@ matrices already include the cosine/sine transformation.  Applying that
 transformation twice, adding an extra factor of two, or mixing
 <span class="math notranslate nohighlight">\([I,Q,U,V]\)</span> with <span class="math notranslate nohighlight">\([I_v,I_h,U,V]\)</span> changes the physics.</p></li>
 </ul>
+<section id="workspace-methods">
+<h2>Workspace methods<a class="headerlink" href="#workspace-methods" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><strong>The same methods for both solvers.</strong>  DISORT’s workspace methods and
+agendas have VDISORT counterparts named with <code class="docutils literal notranslate"><span class="pre">vdisort</span></code> in place of
+<code class="docutils literal notranslate"><span class="pre">disort</span></code>.  Those of VDISORT take and give Stokes vectors where DISORT’s
+take and give numbers.  Delta-M-plus scaling and the coupled calculations
+are DISORT’s only, and Fresnel surfaces are VDISORT’s only.  Both solvers
+have subsurface calculations, each with its own methods; that of VDISORT is
+described in <a class="reference internal" href="#subsurface-emission-with-vdisort">Subsurface emission with VDISORT</a>.</p></li>
+<li><p><strong>Shared variables and options.</strong>  Both solvers use the same quadrature,
+Legendre and Fourier dimensions, write the same quadrature and profiles of
+the flux components, and take the same named setup options.  VDISORT
+refuses the delta-M-plus scattering option.</p></li>
+<li><p><strong>Directions are propagation directions.</strong>  The radiance fields are
+indexed by the direction in which the radiation propagates, as is the line
+of sight of a ray path point: a zenith angle below 90 degrees is upwelling
+radiation.  VDISORT’s azimuth grid is the propagation azimuth too.</p></li>
+<li><p><strong>The sun.</strong>  The settings’ solar zenith and azimuth angles are those of
+the line of sight toward the sun.</p></li>
+<li><p><strong>Surface reflection.</strong>  The surface methods (Lambertian, Hapke, Cox-Munk,
+RPV, Ross-Li, and Fresnel for VDISORT, each also spectral) store the
+surface’s reflection between the streams, and its reflection of the sun’s
+beam at the sun’s zenith angle.  Set the sun before the surface: a solver
+with a beam refuses a surface computed for another sun.  A Fresnel surface
+cannot reflect a beam, so VDISORT refuses it with a sun.  For radiances at
+user directions, the low-level solvers also need the surface’s reflection
+into those directions, for the same sun.</p></li>
+<li><p><strong>Surface emission.</strong>  The upward boundary is the radiance beneath the
+surface: surface emission by temperature sets it to the Planck radiance
+of the surface temperature.  The solvers transmit it through the surface
+with one minus its reflection, which is Kirchhoff’s emission: unpolarized
+<span class="math notranslate nohighlight">\((1-A)B\)</span> over a Lambertian surface and the polarized Fresnel
+emission over a flat one.  Set the surface reflection and the emission in
+either order.  Without a surface the boundary is the upward radiance
+itself.  See <a class="reference internal" href="concept.disort.html"><span class="doc">DISORT and VDISORT core solvers</span></a>.</p></li>
+<li><p><strong>Phase matrices from Legendre moments.</strong>  VDISORT’s settings hold the
+scattering of each layer as the Legendre moments of the six elements of the
+scattering matrix.  The phase matrices between the streams, and from the
+sun, are those of the scattering matrix’s expansion in generalized
+spherical functions to the same degree.  This expansion agrees with the
+Legendre series in the phase function, <span class="math notranslate nohighlight">\(F_{11}\)</span>, and differs from the
+truncated series of the other elements only by their truncation: it is
+regular at forward and backward scattering, where those truncated series
+are not.  See <a class="reference internal" href="dev.disort.html"><span class="doc">DISORT implementation and validation</span></a>.</p></li>
+</ul>
+</section>
+<section id="subsurface-emission-with-vdisort">
+<h2>Subsurface emission with VDISORT<a class="headerlink" href="#subsurface-emission-with-vdisort" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">spectral_radSubsurfaceVDisort</span></code> gives the radiance that leaves the surface
+at a point of a ray path from the emission and scattering of the subsurface
+below it.  It is meant for <a class="reference internal" href="pyarts3.workspace.Workspace.spectral_rad_surface_agenda.html#pyarts3.workspace.Workspace.spectral_rad_surface_agenda" title="pyarts3.workspace.Workspace.spectral_rad_surface_agenda"><code class="xref py py-attr docutils literal notranslate"><span class="pre">spectral_rad_surface_agenda</span></code></a>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">ws</span><span class="o">.</span><span class="n">subsurf_vdisort_settings_agendaSetup</span><span class="p">(</span><span class="n">scattering_setting</span><span class="o">=</span><span class="s2">&quot;ScatteringSpecies&quot;</span><span class="p">)</span>
+
+<span class="nd">@pyarts</span><span class="o">.</span><span class="n">arts_agenda</span><span class="p">(</span><span class="n">ws</span><span class="o">=</span><span class="n">ws</span><span class="p">,</span> <span class="n">fix</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">spectral_rad_surface_agenda</span><span class="p">(</span><span class="n">ws</span><span class="p">):</span>
+    <span class="n">ws</span><span class="o">.</span><span class="n">spectral_radSubsurfaceVDisort</span><span class="p">(</span><span class="n">depth_profile</span><span class="o">=</span><span class="p">[</span><span class="mf">0.0</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.01</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.1</span><span class="p">,</span> <span class="o">-</span><span class="mf">1.0</span><span class="p">])</span>
+    <span class="n">ws</span><span class="o">.</span><span class="n">spectral_radSurfaceDepolarization</span><span class="p">()</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><strong>The subsurface.</strong>  The temperature comes from
+<a class="reference internal" href="pyarts3.workspace.Workspace.subsurf_field.html#pyarts3.workspace.Workspace.subsurf_field" title="pyarts3.workspace.Workspace.subsurf_field"><code class="xref py py-attr docutils literal notranslate"><span class="pre">subsurf_field</span></code></a>, whose vertical
+coordinate is the altitude relative to the local surface (see
+<a class="reference internal" href="user.subsurf_field.html#sec-subsurface-field"><span class="std std-ref">The subsurface</span></a>).  The absorption comes from the properties
+“refractive index”, <span class="math notranslate nohighlight">\(n'\)</span>, and “loss tangent”, <span class="math notranslate nohighlight">\(\tan\delta\)</span>, of
+<a class="reference internal" href="pyarts3.workspace.Workspace.subsurf_spectral_field.html#pyarts3.workspace.Workspace.subsurf_spectral_field" title="pyarts3.workspace.Workspace.subsurf_spectral_field"><code class="xref py py-attr docutils literal notranslate"><span class="pre">subsurf_spectral_field</span></code></a>, which give the
+complex refractive index <span class="math notranslate nohighlight">\(n=\sqrt{n'^2(1+i\tan\delta)}\)</span>.  Volume
+scattering comes from
+<a class="reference internal" href="pyarts3.workspace.Workspace.subsurf_scat_species.html#pyarts3.workspace.Workspace.subsurf_scat_species" title="pyarts3.workspace.Workspace.subsurf_scat_species"><code class="xref py py-attr docutils literal notranslate"><span class="pre">subsurf_scat_species</span></code></a>, evaluated at the
+points of the subsurface and its spectral field (see
+<a class="reference internal" href="user.scattering_species.html"><span class="doc">Scattering species</span></a>).</p></li>
+<li><p><strong>The column.</strong>  <code class="docutils literal notranslate"><span class="pre">depth_profile</span></code> gives the depths of the column below the
+ray path point, starting at 0 and descending, in metres.  The subsurface
+field must reach the deepest of them.  VDISORT’s quadrature, Legendre and
+Fourier dimensions are those of the workspace.</p></li>
+<li><p><strong>The steps.</strong>  <a class="reference internal" href="pyarts3.workspace.Workspace.subsurf_vdisort_settings_agenda.html#pyarts3.workspace.Workspace.subsurf_vdisort_settings_agenda" title="pyarts3.workspace.Workspace.subsurf_vdisort_settings_agenda"><code class="xref py py-attr docutils literal notranslate"><span class="pre">subsurf_vdisort_settings_agenda</span></code></a>
+sets up VDISORT for the column.  <code class="docutils literal notranslate"><span class="pre">subsurf_vdisort_settings_agendaSetup</span></code>
+creates it from named options: scattering by the scattering species or
+none, the layers’ thermal emission or none, blackbody radiation from below
+the deepest level or none, Fresnel reflection back into the subsurface at
+the interface or none, and an isotropic sky that enters through the
+interface, by default the cosmic background, or none.  The absorption is
+always included.</p></li>
+<li><p><strong>The interface.</strong>  The surface at the ray path point is tilted by the
+slopes of the elevation of <a class="reference internal" href="pyarts3.workspace.Workspace.surf_field.html#pyarts3.workspace.Workspace.surf_field" title="pyarts3.workspace.Workspace.surf_field"><code class="xref py py-attr docutils literal notranslate"><span class="pre">surf_field</span></code></a>.
+The radiance within the subsurface that reaches the interface along the
+refracted direction is transmitted with one minus the Fresnel reflectance
+of each polarization.  To it is added the radiance of
+<a class="reference internal" href="pyarts3.workspace.Workspace.spectral_rad_observer_agenda.html#pyarts3.workspace.Workspace.spectral_rad_observer_agenda" title="pyarts3.workspace.Workspace.spectral_rad_observer_agenda"><code class="xref py py-attr docutils literal notranslate"><span class="pre">spectral_rad_observer_agenda</span></code></a> along the
+direction of specular reflection, reflected by the Fresnel reflectance: the
+sky, with the sun where it is in that direction.</p></li>
+<li><p><strong>Depolarization.</strong>  <code class="docutils literal notranslate"><span class="pre">spectral_radSurfaceDepolarization</span></code> scales the
+linear polarization of the outgoing radiance by <span class="math notranslate nohighlight">\(1-D\)</span>, with
+<span class="math notranslate nohighlight">\(D\)</span> the “depolarization factor” of
+<a class="reference internal" href="pyarts3.workspace.Workspace.surf_spectral_field.html#pyarts3.workspace.Workspace.surf_spectral_field" title="pyarts3.workspace.Workspace.surf_spectral_field"><code class="xref py py-attr docutils literal notranslate"><span class="pre">surf_spectral_field</span></code></a>.</p></li>
+<li><p><strong>Derivatives.</strong>  The derivatives are those of the reflected sky by the
+targets of the observer agenda, and that of the depolarization factor.
+Derivatives by surface, subsurface and spectral subsurface targets are not
+computed by <code class="docutils literal notranslate"><span class="pre">spectral_radSubsurfaceVDisort</span></code>.  Mark those targets manual
+to get them by perturbation, or keep the radiance within on a grid, below.</p></li>
+</ul>
+<section id="keeping-the-subsurface-radiance-on-a-grid">
+<h3>Keeping the subsurface radiance on a grid<a class="headerlink" href="#keeping-the-subsurface-radiance-on-a-grid" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">spectral_radSubsurfaceVDisort</span></code> solves a column for every ray that meets
+the surface.  Rays near each other, from the samples of one antenna pattern
+or from overlapping footprints, solve nearly the same column.  Instead,
+<code class="docutils literal notranslate"><span class="pre">subsurf_spectral_rad_fieldVDisort</span></code> solves one column below each node of
+<a class="reference internal" href="pyarts3.workspace.Workspace.lat_grid.html#pyarts3.workspace.Workspace.lat_grid" title="pyarts3.workspace.Workspace.lat_grid"><code class="xref py py-attr docutils literal notranslate"><span class="pre">lat_grid</span></code></a> and
+<a class="reference internal" href="pyarts3.workspace.Workspace.lon_grid.html#pyarts3.workspace.Workspace.lon_grid" title="pyarts3.workspace.Workspace.lon_grid"><code class="xref py py-attr docutils literal notranslate"><span class="pre">lon_grid</span></code></a> before the measurement is
+simulated.  It keeps the radiance within that propagates towards the
+interface along each direction of
+<a class="reference internal" href="pyarts3.workspace.Workspace.zen_grid.html#pyarts3.workspace.Workspace.zen_grid" title="pyarts3.workspace.Workspace.zen_grid"><code class="xref py py-attr docutils literal notranslate"><span class="pre">zen_grid</span></code></a> and <code class="docutils literal notranslate"><span class="pre">azi_grid</span></code>, as the line of
+sight of a ray point within, in degrees, in
+<a class="reference internal" href="pyarts3.workspace.Workspace.subsurf_spectral_rad_field.html#pyarts3.workspace.Workspace.subsurf_spectral_rad_field" title="pyarts3.workspace.Workspace.subsurf_spectral_rad_field"><code class="xref py py-attr docutils literal notranslate"><span class="pre">subsurf_spectral_rad_field</span></code></a>, a
+<a class="reference internal" href="pyarts3.arts.GriddedSpectralField6.html#pyarts3.arts.GriddedSpectralField6" title="pyarts3.arts.GriddedSpectralField6"><code class="xref py py-class docutils literal notranslate"><span class="pre">GriddedSpectralField6</span></code></a> whose altitude grid is the depth
+0 of the interface.  <code class="docutils literal notranslate"><span class="pre">spectral_radSubsurfaceFromField</span></code> takes the place of
+<code class="docutils literal notranslate"><span class="pre">spectral_radSubsurfaceVDisort</span></code> in the surface agenda:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">ws</span><span class="o">.</span><span class="n">lat_grid</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="o">-</span><span class="mf">0.6</span><span class="p">,</span> <span class="mf">0.6</span><span class="p">,</span> <span class="mi">13</span><span class="p">)</span>
+<span class="n">ws</span><span class="o">.</span><span class="n">lon_grid</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mf">2.2</span><span class="p">,</span> <span class="mf">2.5</span><span class="p">,</span> <span class="mi">6</span><span class="p">)</span>
+<span class="n">ws</span><span class="o">.</span><span class="n">zen_grid</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">60.0</span><span class="p">,</span> <span class="mi">61</span><span class="p">)</span>
+<span class="n">ws</span><span class="o">.</span><span class="n">subsurf_spectral_rad_fieldVDisort</span><span class="p">(</span><span class="n">depth_profile</span><span class="o">=</span><span class="p">[</span><span class="mf">0.0</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.01</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.1</span><span class="p">,</span> <span class="o">-</span><span class="mf">1.0</span><span class="p">])</span>
+
+<span class="nd">@pyarts</span><span class="o">.</span><span class="n">arts_agenda</span><span class="p">(</span><span class="n">ws</span><span class="o">=</span><span class="n">ws</span><span class="p">,</span> <span class="n">fix</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">spectral_rad_surface_agenda</span><span class="p">(</span><span class="n">ws</span><span class="p">):</span>
+    <span class="n">ws</span><span class="o">.</span><span class="n">spectral_radSubsurfaceFromField</span><span class="p">()</span>
+    <span class="n">ws</span><span class="o">.</span><span class="n">spectral_radSurfaceDepolarization</span><span class="p">()</span>
+</pre></div>
+</div>
+<ul>
+<li><p><strong>Directions.</strong>  The column is layered horizontally, so its radiance is a
+function of the direction in the local east-north-up frame.  The ray that
+leaves a facet is refracted into the subsurface about the facet’s normal,
+and the radiance within is that of the column along the refracted
+direction, rotated from its polarization basis into the facet’s.
+<code class="docutils literal notranslate"><span class="pre">spectral_radSubsurfaceVDisort</span></code> does the same for the column it solves.
+On flat ground the facet’s frame is the local one.  Without a beam within
+the subsurface, the column has no azimuthal structure, so one azimuth is
+enough, as is the default.</p></li>
+<li><p><strong>Interpolation.</strong>  The radiance within is interpolated linearly in
+latitude, longitude and zenith angle, and cyclically in azimuth; outside
+the grids, it throws.  The refraction, the Fresnel coefficients and the
+reflected sky are those of each ray.  The radiance within is linear in the
+Planck radiance of the temperature, so interpolating it between the
+columns is interpolating that source, not the temperature.</p></li>
+<li><p><strong>Derivatives.</strong>
+<a class="reference internal" href="pyarts3.workspace.Workspace.subsurf_spectral_rad_field_jac.html#pyarts3.workspace.Workspace.subsurf_spectral_rad_field_jac" title="pyarts3.workspace.Workspace.subsurf_spectral_rad_field_jac"><code class="xref py py-attr docutils literal notranslate"><span class="pre">subsurf_spectral_rad_field_jac</span></code></a> holds one
+field of derivatives per element of the model state.  Those by the elements
+of the subsurface and spectral subsurface targets of
+<a class="reference internal" href="pyarts3.workspace.Workspace.jac_targets.html#pyarts3.workspace.Workspace.jac_targets" title="pyarts3.workspace.Workspace.jac_targets"><code class="xref py py-attr docutils literal notranslate"><span class="pre">jac_targets</span></code></a> are computed by perturbing
+each element by the <code class="docutils literal notranslate"><span class="pre">d</span></code> of its target and solving the columns that use it
+again; the others are zero.  The rays then have analytical derivatives by
+these targets, with those of the refraction and the Fresnel coefficients by
+the refractive index and the loss tangent.  The targets must therefore not
+be manual.  A ray may be simulated with fewer targets than the field holds
+derivatives for, as in the value-only runs of manual perturbations, but not
+with more.</p></li>
+<li><p><strong>Updating.</strong>  The field is that of the subsurface fields when it was
+computed.  In a retrieval, compute it again from each new state, after
+<code class="docutils literal notranslate"><span class="pre">UpdateModelStates</span></code> in
+<a class="reference internal" href="pyarts3.workspace.Workspace.inversion_iterate_agenda.html#pyarts3.workspace.Workspace.inversion_iterate_agenda" title="pyarts3.workspace.Workspace.inversion_iterate_agenda"><code class="xref py py-attr docutils literal notranslate"><span class="pre">inversion_iterate_agenda</span></code></a>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nd">@pyarts</span><span class="o">.</span><span class="n">arts_agenda</span><span class="p">(</span><span class="n">ws</span><span class="o">=</span><span class="n">ws</span><span class="p">,</span> <span class="n">fix</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">inversion_iterate_agenda</span><span class="p">(</span><span class="n">ws</span><span class="p">):</span>
+    <span class="n">ws</span><span class="o">.</span><span class="n">UpdateModelStates</span><span class="p">()</span>
+    <span class="n">ws</span><span class="o">.</span><span class="n">subsurf_spectral_rad_fieldVDisort</span><span class="p">(</span><span class="n">depth_profile</span><span class="o">=</span><span class="n">depths</span><span class="p">)</span>
+    <span class="n">ws</span><span class="o">.</span><span class="n">measurement_inversion_agendaExecute</span><span class="p">()</span>
+</pre></div>
+</div>
+</li>
+</ul>
 <p>Implementation and validation details are in <a class="reference internal" href="dev.disort.html"><span class="doc">DISORT implementation and validation</span></a>.</p>
+</section>
+</section>
 </section>
 
 

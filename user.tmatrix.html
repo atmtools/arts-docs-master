@@ -33,7 +33,7 @@
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
     <link rel="next" title="Radiative heating rates" href="user.heating.html" />
-    <link rel="prev" title="Configuring an optimal-estimation retrieval" href="user.oem.html" /> 
+    <link rel="prev" title="Line-by-line interfaces" href="user.lbl.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -64,8 +64,11 @@
 <li class="toctree-l2"><a class="reference internal" href="user.atm_field.html">The atmosphere</a></li>
 <li class="toctree-l2"><a class="reference internal" href="user.surf_field.html">The surface and planet</a></li>
 <li class="toctree-l2"><a class="reference internal" href="user.subsurf_field.html">The subsurface</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user.scattering_species.html">Scattering species</a></li>
 <li class="toctree-l2"><a class="reference internal" href="user.sensors.html">Sensor description</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user.sensor_builder.html">Building a sensor</a></li>
 <li class="toctree-l2"><a class="reference internal" href="user.oem.html">Configuring an optimal-estimation retrieval</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user.lbl.html">Line-by-line interfaces</a></li>
 <li class="toctree-l2 current"><a class="current reference internal" href="#">T-matrix interface</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="#units-and-polarization">Units and polarization</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#using-particles-as-scattering-species">Using particles as scattering species</a></li>
@@ -115,37 +118,86 @@
   <section id="t-matrix-interface">
 <h1>T-matrix interface<a class="headerlink" href="#t-matrix-interface" title="Link to this heading"></a></h1>
 <p>The Python interface is <code class="docutils literal notranslate"><span class="pre">pyarts3.arts.tmatrix</span></code>.  <code class="docutils literal notranslate"><span class="pre">available()</span></code> reports
-whether the backend was built; <code class="docutils literal notranslate"><span class="pre">extended_precision()</span></code> identifies the selected
-variant.  <code class="docutils literal notranslate"><span class="pre">fixed</span></code> computes a particle and evaluates its amplitude and phase
+whether the solver was built (<code class="docutils literal notranslate"><span class="pre">ENABLE_TMATRIX</span></code>); the solver is double
+precision.  <code class="docutils literal notranslate"><span class="pre">fixed</span></code> computes a particle and evaluates its amplitude and phase
 matrices at one illumination/scattering geometry.  <code class="docutils literal notranslate"><span class="pre">fixed_batch</span></code> computes
-one particle and evaluates a matrix of geometries, returning a list of fixed
-results in row order.  Each row contains incident zenith, scattered zenith,
-incident azimuth, scattered azimuth, alpha and beta, all in degrees.
+one particle and evaluates a list of geometries, returning a list of fixed
+results in the same order.  A geometry is a <code class="docutils literal notranslate"><span class="pre">tmatrix.Geometry</span></code>, with the
+fields <code class="docutils literal notranslate"><span class="pre">theta_incident</span></code>, <code class="docutils literal notranslate"><span class="pre">theta_scattered</span></code>, <code class="docutils literal notranslate"><span class="pre">phi_incident</span></code>,
+<code class="docutils literal notranslate"><span class="pre">phi_scattered</span></code>, <code class="docutils literal notranslate"><span class="pre">alpha</span></code> and <code class="docutils literal notranslate"><span class="pre">beta</span></code>, all in degrees and 0 by default.
 <code class="docutils literal notranslate"><span class="pre">random</span></code> computes a
 randomly oriented size distribution, defaulting to an effectively monodisperse
-particle.  These functions calculate individual optical results.  Use
-<code class="docutils literal notranslate"><span class="pre">ParticleHabit.tmatrix</span></code> below to prepare a habit for scattering species.</p>
+particle.  <code class="docutils literal notranslate"><span class="pre">azimuthally_random</span></code> computes a particle whose axis has a
+distribution of tilts from the vertical and every azimuth alike, on ARTS’s
+grids of scattering data.  These functions calculate individual optical
+results.  Use <code class="docutils literal notranslate"><span class="pre">ParticleHabit.tmatrix</span></code> and <code class="docutils literal notranslate"><span class="pre">ParticleHabit.tmatrix_aro</span></code>
+below to prepare a habit for scattering species.</p>
 <section id="units-and-polarization">
 <h2>Units and polarization<a class="headerlink" href="#units-and-polarization" title="Link to this heading"></a></h2>
-<p>Angles are in degrees.  For fixed particles and the default and power-law
+<p>Angles are in degrees and are used as given, also along the particle axis
+and at the laboratory poles, where the meridional basis is the limit along the
+given azimuth.  For fixed particles and the default and power-law
 size distributions, use a common length unit for radius and wavelength.
-Metres give SI outputs.  <code class="docutils literal notranslate"><span class="pre">radius_ratio=1</span></code> selects volume-equivalent radius;
-other positive values select surface-area-equivalent radius for these shapes.
-<code class="docutils literal notranslate"><span class="pre">shape=-1</span></code> means spheroid, with horizontal/rotational axis ratio;
-<code class="docutils literal notranslate"><span class="pre">shape=-2</span></code> means cylinder, with diameter/length ratio.</p>
-<p>The fixed result contains a complex 2 by 2 Jones amplitude matrix (length),
-a <code class="docutils literal notranslate"><span class="pre">Muelmat</span></code> phase matrix (length squared), and orientation-averaged
-extinction and scattering cross sections (length squared).  The Jones matrix
-is not a <code class="docutils literal notranslate"><span class="pre">Specmat</span></code>, which represents a complex 4 by 4 Mueller matrix.
-The amplitude-to-Mueller conversion preserves the ARTS2 Stokes convention.</p>
-<p>Random results contain <code class="docutils literal notranslate"><span class="pre">MuelmatVector</span></code> phase matrices in the scattering-plane
-basis at equally spaced scattering angles from 0 to 180 degrees.  They are
-dimensionless, with the first element integrating to <span class="math notranslate nohighlight">\(4\pi\)</span> over solid
-angle.  Multiply by <code class="docutils literal notranslate"><span class="pre">scattering</span> <span class="pre">/</span> <span class="pre">(4*pi)</span></code> to obtain differential scattering
-cross sections.  The nonzero elements are F11, F22, F33, F44, symmetric F12,
-and antisymmetric F34, following the original solver convention.</p>
-<p>Results remain valid after subsequent calls.</p>
-<p>See <a class="reference internal" href="concept.tmatrix.html"><span class="doc">T-matrix particle scattering</span></a> for the physical definitions and normalization.
+Metres give SI outputs.  <code class="docutils literal notranslate"><span class="pre">equivalent_radius</span></code> is an
+<a class="reference internal" href="pyarts3.arts.EquivalentRadius.html#pyarts3.arts.EquivalentRadius" title="pyarts3.arts.EquivalentRadius"><code class="xref py py-class docutils literal notranslate"><span class="pre">EquivalentRadius</span></code></a>: the radius is that of the sphere of
+the same volume (<code class="docutils literal notranslate"><span class="pre">&quot;volume&quot;</span></code>, the default) or of the same surface area
+(<code class="docutils literal notranslate"><span class="pre">&quot;surface_area&quot;</span></code>).
+<code class="docutils literal notranslate"><span class="pre">shape</span></code> is a <code class="docutils literal notranslate"><span class="pre">tmatrix.Shape</span></code>, made by the constructor of its kind, which
+takes exactly that shape’s parameters and checks them; <code class="docutils literal notranslate"><span class="pre">Shape()</span></code> is a sphere.
+<code class="docutils literal notranslate"><span class="pre">Shape.spheroid(aspect_ratio)</span></code> is a spheroid of the horizontal-to-rotational
+axis ratio, <code class="docutils literal notranslate"><span class="pre">Shape.cylinder(diameter_to_length)</span></code> a finite circular cylinder,
+and <code class="docutils literal notranslate"><span class="pre">Shape.chebyshev(degree,</span> <span class="pre">deformation)</span></code> the Chebyshev particle
+<span class="math notranslate nohighlight">\(r_0(1+\varepsilon\cos n\theta)\)</span> of degree <span class="math notranslate nohighlight">\(n\ge1\)</span> and
+deformation <span class="math notranslate nohighlight">\(|\varepsilon|&lt;1\)</span>; odd degrees are not mirror symmetric
+about the equatorial plane, even degrees are.
+<code class="docutils literal notranslate"><span class="pre">Shape.generalized_chebyshev(coefficients)</span></code> is the particle
+<span class="math notranslate nohighlight">\(r_0(1+c_0+\sum_{n\ge1}c_n\cos n\theta)\)</span> of the coefficients
+<span class="math notranslate nohighlight">\(c_0,\ldots,c_N\)</span>, such as of a raindrop’s shape, with
+<span class="math notranslate nohighlight">\(1+c_0&gt;\sum_{n\ge1}|c_n|\)</span>; it is mirror symmetric without odd
+coefficients.</p>
+<p>The fixed result contains the amplitude matrix as a <a class="reference internal" href="pyarts3.arts.Jones.html#pyarts3.arts.Jones" title="pyarts3.arts.Jones"><code class="xref py py-class docutils literal notranslate"><span class="pre">Jones</span></code></a>
+matrix between ARTS’s meridional bases of the two rays (length), its Mueller
+matrix as a <code class="docutils literal notranslate"><span class="pre">Muelmat</span></code> phase matrix (length squared), and orientation-averaged
+extinction and scattering cross sections (length squared).  Both are in ARTS’s
+Stokes convention (<a class="reference internal" href="concept.polarization.html"><span class="doc">Polarization geometry</span></a>).</p>
+<p>Random results contain the scattering matrix as a
+<a class="reference internal" href="pyarts3.arts.CompactPlanarMuelmatVector.html#pyarts3.arts.CompactPlanarMuelmatVector" title="pyarts3.arts.CompactPlanarMuelmatVector"><code class="xref py py-class docutils literal notranslate"><span class="pre">CompactPlanarMuelmatVector</span></code></a>, its six independent elements
+F11, F12, F22, F33, F34 and F44 in the scattering-plane basis: <code class="docutils literal notranslate"><span class="pre">legendre</span></code>
+holds its exact Legendre series, and <code class="docutils literal notranslate"><span class="pre">phase</span></code> its values at <code class="docutils literal notranslate"><span class="pre">angles</span></code> equally
+spaced scattering angles from 0 to 180 degrees, none unless asked for.  They are dimensionless, with F11
+integrating to <span class="math notranslate nohighlight">\(4\pi\)</span> over solid angle.  Multiply by
+<code class="docutils literal notranslate"><span class="pre">scattering</span> <span class="pre">/</span> <span class="pre">(4*pi)</span></code> to obtain differential scattering cross sections.  They
+are in ARTS’s Stokes convention: F34 is the negative of the original solver’s,
+whose <span class="math notranslate nohighlight">\(U\)</span> has the other sign.  <code class="docutils literal notranslate"><span class="pre">distribution</span></code> is a
+<a class="reference internal" href="pyarts3.arts.TMatrixSizeDistribution.html#pyarts3.arts.TMatrixSizeDistribution" title="pyarts3.arts.TMatrixSizeDistribution"><code class="xref py py-class docutils literal notranslate"><span class="pre">TMatrixSizeDistribution</span></code></a>.</p>
+<p><code class="docutils literal notranslate"><span class="pre">azimuthally_random</span></code> takes the grids of ARTS’s azimuthally random scattering
+data: <code class="docutils literal notranslate"><span class="pre">za_inc</span></code> and <code class="docutils literal notranslate"><span class="pre">za_scat</span></code>, the zenith angles of the incident and
+scattered propagation directions, and <code class="docutils literal notranslate"><span class="pre">delta_aa</span></code>, the scattered minus the
+incident azimuth, all in degrees.  <code class="docutils literal notranslate"><span class="pre">tilt_angles</span></code> are the tilts of the
+particle’s axis from the vertical, in degrees, with <code class="docutils literal notranslate"><span class="pre">tilt_weights</span></code>, which
+need not be normalized; a single tilt with weight 1 is that tilt alone.  The
+result holds the phase matrix on the three grids as a <code class="docutils literal notranslate"><span class="pre">MuelmatTensor3</span></code>
+between ARTS’s meridional bases, and the extinction matrix (K11, K12, K34) and
+absorption vector (I, Q) on <code class="docutils literal notranslate"><span class="pre">za_inc</span></code> as compact planar types, in length
+squared.  The average over the azimuth and the absorption vector’s integral
+over the incident directions are exact for the truncated T-matrix.</p>
+<p>Results remain valid after subsequent calls, and calls may run concurrently.
+Random orientation uses OpenMP threads, unless called inside a parallel region,
+with results independent of the number of threads.</p>
+<p>Random orientation computes Clebsch-Gordan coefficients from the Wigner tables,
+which must be initialized first, for example with <em>WignerInit</em>.  The tables
+bound the particle size: random orientation fails, naming the tables it needs,
+once its truncation would exceed them.  Neither orientation has other limits
+on size, accuracy or quadrature.  It is an error when the requested
+<code class="docutils literal notranslate"><span class="pre">accuracy</span></code> cannot be resolved in double precision, when the T-matrix does not
+converge before it is no longer finite or before an added quadrature node stops
+reducing its change, when the area of a (generalized) Chebyshev particle does
+not converge to the accuracy, and when the power-law radii have no root that
+double precision resolves.  Random orientation of a generalized Chebyshev
+particle has no reference in the original program; it is checked against the
+uniform tilt distribution of <code class="docutils literal notranslate"><span class="pre">azimuthally_random</span></code>.  A particle too large to allocate fails at once.</p>
+<p>See <a class="reference internal" href="concept.tmatrix.html"><span class="doc">T-matrix particle scattering</span></a> for the physical definitions, normalization and the
+equations solved.
 Build configuration and implementation notes are in <a class="reference internal" href="dev.tmatrix.html"><span class="doc">T-matrix implementation and validation</span></a>.</p>
 </section>
 <section id="using-particles-as-scattering-species">
@@ -154,12 +206,23 @@ Build configuration and implementation notes are in <a class="reference internal
 Supply temperature and frequency grids, volume-equivalent diameters in metres,
 a complex refractive-index matrix with axes (temperature, frequency), and
 material density in kg/m³.  The refractive index uses a nonnegative imaginary
-part.  Shape and aspect-ratio conventions match the direct T-matrix interface.</p>
+part.  <code class="docutils literal notranslate"><span class="pre">shape</span></code> is a <a class="reference internal" href="pyarts3.arts.ParticleShape.html#pyarts3.arts.ParticleShape" title="pyarts3.arts.ParticleShape"><code class="xref py py-class docutils literal notranslate"><span class="pre">ParticleShape</span></code></a>.  <code class="docutils literal notranslate"><span class="pre">aspect_ratio</span></code>
+is the spheroid’s aspect ratio, the cylinder’s diameter-to-length ratio or the
+Chebyshev deformation, of the <code class="docutils literal notranslate"><span class="pre">degree</span></code> of a Chebyshev particle, and is unused
+for a generalized Chebyshev particle; it is 1 by default and has one element for
+all diameters or one per diameter.  So do the <code class="docutils literal notranslate"><span class="pre">coefficients</span></code> of a generalized
+Chebyshev particle, an <a class="reference internal" href="pyarts3.arts.ArrayOfVector.html#pyarts3.arts.ArrayOfVector" title="pyarts3.arts.ArrayOfVector"><code class="xref py py-class docutils literal notranslate"><span class="pre">ArrayOfVector</span></code></a> that the other
+shapes leave empty.
+Each particle’s maximum dimension is the largest distance between two points of
+its surface: closed forms for spheroids and cylinders, and a numerical maximum
+for (generalized) Chebyshev particles.</p>
 <p>For example, a single-size ice population can be set up as follows:</p>
 <div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">pyarts3</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pa</span>
 
 <span class="n">A</span> <span class="o">=</span> <span class="n">pa</span><span class="o">.</span><span class="n">arts</span>
+<span class="n">ws</span> <span class="o">=</span> <span class="n">pa</span><span class="o">.</span><span class="n">Workspace</span><span class="p">()</span>
+<span class="n">ws</span><span class="o">.</span><span class="n">WignerInit</span><span class="p">()</span>
 <span class="n">density</span> <span class="o">=</span> <span class="mf">917.0</span>
 <span class="n">habit</span> <span class="o">=</span> <span class="n">A</span><span class="o">.</span><span class="n">ParticleHabit</span><span class="o">.</span><span class="n">tmatrix</span><span class="p">(</span>
     <span class="n">t_grid</span><span class="o">=</span><span class="p">[</span><span class="mf">250.0</span><span class="p">,</span> <span class="mf">280.0</span><span class="p">],</span>
@@ -167,14 +230,12 @@ part.  Shape and aspect-ratio conventions match the direct T-matrix interface.</
     <span class="n">diameters</span><span class="o">=</span><span class="p">[</span><span class="mf">200e-6</span><span class="p">],</span>
     <span class="n">refractive_index</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">((</span><span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="mf">1.78</span> <span class="o">+</span> <span class="mf">0.01</span><span class="n">j</span><span class="p">),</span>
     <span class="n">density</span><span class="o">=</span><span class="n">density</span><span class="p">,</span>
-    <span class="n">aspect_ratio</span><span class="o">=</span><span class="mf">1.5</span><span class="p">,</span>
-    <span class="n">angles</span><span class="o">=</span><span class="mi">181</span><span class="p">,</span>
+    <span class="n">aspect_ratio</span><span class="o">=</span><span class="p">[</span><span class="mf">1.5</span><span class="p">],</span>
 <span class="p">)</span>
 <span class="n">number</span> <span class="o">=</span> <span class="n">A</span><span class="o">.</span><span class="n">ScatteringSpeciesProperty</span><span class="p">(</span>
     <span class="s2">&quot;ice&quot;</span><span class="p">,</span> <span class="n">A</span><span class="o">.</span><span class="n">ParticulateProperty</span><span class="o">.</span><span class="n">NumberDensity</span><span class="p">)</span>
 <span class="n">psd</span> <span class="o">=</span> <span class="n">A</span><span class="o">.</span><span class="n">MonodispersePSD</span><span class="p">(</span><span class="n">number</span><span class="p">,</span> <span class="mf">250.0</span><span class="p">,</span> <span class="mf">280.0</span><span class="p">)</span>
-<span class="n">ws</span> <span class="o">=</span> <span class="n">pa</span><span class="o">.</span><span class="n">Workspace</span><span class="p">()</span>
-<span class="n">ws</span><span class="o">.</span><span class="n">scat_species</span> <span class="o">=</span> <span class="p">[</span><span class="n">A</span><span class="o">.</span><span class="n">ScatteringHabit</span><span class="p">(</span>
+<span class="n">ws</span><span class="o">.</span><span class="n">atm_scat_species</span> <span class="o">=</span> <span class="p">[</span><span class="n">A</span><span class="o">.</span><span class="n">ScatteringHabit</span><span class="p">(</span>
     <span class="n">habit</span><span class="p">,</span> <span class="n">psd</span><span class="p">,</span> <span class="n">density</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">/</span> <span class="mi">6</span><span class="p">,</span> <span class="mf">3.0</span><span class="p">)]</span>
 </pre></div>
 </div>
@@ -187,13 +248,25 @@ sizes can be combined with the other ARTS PSDs.</p>
 <p>The factory computes each particle size separately.  <code class="docutils literal notranslate"><span class="pre">ScatteringHabit</span></code> then
 applies the atmospheric PSD and interpolates the stored optical properties;
 it does not rerun T-matrix during bulk-property evaluation.  Choose the
-sampling grids to resolve changes in the optical properties.  <code class="docutils literal notranslate"><span class="pre">angles</span></code> sets
-an equally spaced scattering-angle grid from 0 to 180 degrees.</p>
+temperature, frequency and diameter grids to resolve changes in the optical
+properties.  The particles hold spectral TRO data, the exact Legendre series of
+their scattering matrices, so there is no scattering-angle grid to choose:
+<code class="docutils literal notranslate"><span class="pre">to_tro_gridded</span></code> and gridded bulk properties evaluate the series at the
+angles asked for.</p>
 <p>The generated data already have physical cross-section units, including
 forward and backscatter matrices.  No additional phase normalization is needed
-before passing the habit to <code class="docutils literal notranslate"><span class="pre">ScatteringHabit</span></code>.  The factory describes totally
-random orientations; it does not generate aligned or azimuthally random
-particle populations.</p>
+before passing the habit to <code class="docutils literal notranslate"><span class="pre">ScatteringHabit</span></code>.</p>
+<p><code class="docutils literal notranslate"><span class="pre">ParticleHabit.tmatrix_aro</span></code> generates an azimuthally random habit, with the
+arguments of <code class="docutils literal notranslate"><span class="pre">ParticleHabit.tmatrix</span></code> and those of <code class="docutils literal notranslate"><span class="pre">azimuthally_random</span></code>:
+<code class="docutils literal notranslate"><span class="pre">za_inc_grid</span></code>, <code class="docutils literal notranslate"><span class="pre">delta_aa_grid</span></code>, a <code class="docutils literal notranslate"><span class="pre">ZenithAngleGrid</span></code> <code class="docutils literal notranslate"><span class="pre">za_scat_grid</span></code>,
+<code class="docutils literal notranslate"><span class="pre">tilt_angles</span></code> and <code class="docutils literal notranslate"><span class="pre">tilt_weights</span></code>, one tilt distribution for all diameters.
+The angle grids must be strictly increasing.  Its particles hold gridded ARO
+data, exact at the grid nodes.  Bulk properties
+interpolate between them, so the grids must resolve the phase matrix.  The
+forward and backscatter matrices are taken from the grids, exactly when
+<code class="docutils literal notranslate"><span class="pre">delta_aa_grid</span></code> holds 0 and 180 and <code class="docutils literal notranslate"><span class="pre">za_scat_grid</span></code> holds every incident
+zenith angle and 180 degrees minus it, and interpolated otherwise.  The
+factories do not generate particles of a fixed orientation.</p>
 </section>
 </section>
 
@@ -201,7 +274,7 @@ particle populations.</p>
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="user.oem.html" class="btn btn-neutral float-left" title="Configuring an optimal-estimation retrieval" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="user.lbl.html" class="btn btn-neutral float-left" title="Line-by-line interfaces" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
         <a href="user.heating.html" class="btn btn-neutral float-right" title="Radiative heating rates" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 

@@ -1,0 +1,385 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link href="_static/favicon-16x16.png" sizes="16x16" rel="icon" type="image/png">
+    <link href="_static/favicon-32x32.png" sizes="32x32" rel="icon" type="image/png">
+    <link rel="apple-touch-icon" sizes="180x180" href="_static/apple-touch-icon.png" type="image/png">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Polarization geometry &mdash; ARTS 3.0.0dev11 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="_static/plot_directive.css" />
+      <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=73457b95" />
+
+  
+    <link rel="canonical" href="https://atmtools.github.io/arts-docs-master/concept.polarization.html" />
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=0f9bcd94"></script>
+      <script src="_static/doctools.js?v=9bcbadda"></script>
+      <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="_static/copybutton.js?v=f281be69"></script>
+      <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+      <script>window.MathJax = {"loader": {"load": ["[tex]/boldsymbol"]}, "tex": {"inlineMath": [["$", "$"], ["\\(", "\\)"]], "processEscapes": true, "packages": {"[+]": ["boldsymbol"]}}, "options": {"ignoreHtmlClass": "tex2jax_ignore|mathjax_ignore|document", "processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="author" title="About these documents" href="about.html" />
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="T-matrix particle scattering" href="concept.tmatrix.html" />
+    <link rel="prev" title="Radiative Transfer" href="concept.radiative_transfer.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html">
+            
+              <img src="_static/arts-logo-light-bg.svg" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="about.html">About</a></li>
+<li class="toctree-l1"><a class="reference internal" href="installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples.html">Examples</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="users.html">Guide</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="user.atm_field.html">The atmosphere</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user.surf_field.html">The surface and planet</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user.subsurf_field.html">The subsurface</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user.scattering_species.html">Scattering species</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user.sensors.html">Sensor description</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user.sensor_builder.html">Building a sensor</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user.oem.html">Configuring an optimal-estimation retrieval</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user.lbl.html">Line-by-line interfaces</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user.tmatrix.html">T-matrix interface</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user.heating.html">Radiative heating rates</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user.physical_grids.html">Physical grids</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user.surface_emissivity.html">Empirical microwave surface emissivity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user.disort.html">DISORT input and output conventions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user.radiative_transfer.html">Radiative-transfer layer options</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="concepts.html">Mathematics and physical concepts</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="concept.absorption.html">Absorption</a></li>
+<li class="toctree-l3"><a class="reference internal" href="concept.radiative_transfer.html">Radiative Transfer</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Polarization geometry</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#the-polarization-basis-of-a-ray">The polarization basis of a ray</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#changing-the-basis">Changing the basis</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#jones-and-mueller-matrices">Jones and Mueller matrices</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#scattering">Scattering</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#surface-reflection">Surface reflection</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#reflectances-without-phase">Reflectances without phase</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="concept.tmatrix.html">T-matrix particle scattering</a></li>
+<li class="toctree-l3"><a class="reference internal" href="concept.disort.html">DISORT and VDISORT core solvers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="concept.rt3.html">RT3 polarized doubling-adding solver</a></li>
+<li class="toctree-l3"><a class="reference internal" href="concept.rt4.html">RT4 polarized doubling-adding solver</a></li>
+<li class="toctree-l3"><a class="reference internal" href="concept.heating.html">Radiative heating rates</a></li>
+<li class="toctree-l3"><a class="reference internal" href="concept.oem.html">Optimal estimation</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="workspace.html">The Workspace</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pyarts3.html">API Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="devs.html">For Developers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="indices.html">Indices</a></li>
+<li class="toctree-l1"><a class="reference internal" href="bibliography.html">Bibliography</a></li>
+<li class="toctree-l1"><a class="reference internal" href="contact.html">Contact</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">ARTS</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="users.html">Guide</a></li>
+          <li class="breadcrumb-item"><a href="concepts.html">Mathematics and physical concepts</a></li>
+      <li class="breadcrumb-item active">Polarization geometry</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/concept.polarization.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="polarization-geometry">
+<span id="sec-polarization-geometry"></span><h1>Polarization geometry<a class="headerlink" href="#polarization-geometry" title="Link to this heading"></a></h1>
+<p>A Stokes vector describes a field only relative to a pair of reference
+directions across its ray.  This page defines the pair that ARTS uses, how a
+Stokes vector changes when the pair changes, and how scattering and surface
+reflection are built from it.  The Stokes components themselves are
+introduced in <a class="reference internal" href="concept.absorption.html#stok-vec"><span class="std std-ref">the Stokes vector section</span></a>.</p>
+<section id="the-polarization-basis-of-a-ray">
+<span id="sec-polarization-basis"></span><h2>The polarization basis of a ray<a class="headerlink" href="#the-polarization-basis-of-a-ray" title="Link to this heading"></a></h2>
+<p>A ray is described by its propagation direction <span class="math notranslate nohighlight">\(\hat k\)</span>, the direction
+in which the radiation travels.  A ray that goes down has a downward
+<span class="math notranslate nohighlight">\(\hat k\)</span>, also when the calculation follows it backwards from a
+sensor.  With <span class="math notranslate nohighlight">\(\hat z\)</span> the local up direction, the meridional basis of
+the ray is</p>
+<div class="math notranslate nohighlight">
+\[\hat h = \frac{\hat k\times\hat z}{|\hat k\times\hat z|},\qquad
+\hat v = \hat h\times\hat k .\]</div>
+<p><span class="math notranslate nohighlight">\(\hat h\)</span> is horizontal, <span class="math notranslate nohighlight">\(\hat v\)</span> lies in the vertical plane of
+<span class="math notranslate nohighlight">\(\hat k\)</span> on its upward side (<span class="math notranslate nohighlight">\(\hat v\cdot\hat z\geq0\)</span>), and
+<span class="math notranslate nohighlight">\((\hat v,\hat h,\hat k)\)</span> is right-handed.  The same rule holds in both
+hemispheres.  In the local east-north-up frame, a propagation direction with
+zenith angle <span class="math notranslate nohighlight">\(\theta\)</span> and azimuth <span class="math notranslate nohighlight">\(\alpha\)</span>, clockwise from north
+seen from above, is</p>
+<div class="math notranslate nohighlight">
+\[\hat k = (\sin\theta\sin\alpha,\ \sin\theta\cos\alpha,\ \cos\theta),
+\qquad
+\hat h = (\cos\alpha,\ -\sin\alpha,\ 0).\]</div>
+<p>For a ray along <span class="math notranslate nohighlight">\(\pm\hat z\)</span> the cross product vanishes.  Its basis is
+then the limit along its meridian, the same <span class="math notranslate nohighlight">\(\hat h\)</span> as above, so it is
+fixed by the ray’s azimuth.  A unit vector accurate to rounding is along
+<span class="math notranslate nohighlight">\(\pm\hat z\)</span> in double precision when the cross product is within that
+rounding, <span class="math notranslate nohighlight">\(16\epsilon\)</span>; any other ray has the <span class="math notranslate nohighlight">\(\hat h\)</span> of its own
+meridian, to rounding.</p>
+<p>With the field <span class="math notranslate nohighlight">\(\vec E = E_v\hat v + E_h\hat h\)</span>, the Stokes vector in
+this basis is</p>
+<div class="math notranslate nohighlight">
+\[I = |E_v|^2+|E_h|^2,\qquad
+Q = |E_v|^2-|E_h|^2,\qquad
+U = 2\,\Re\left(E_vE_h^*\right),\qquad
+V = 2\,\Im\left(E_vE_h^*\right).\]</div>
+<p>Positive <span class="math notranslate nohighlight">\(Q\)</span> is vertical polarization.  With the time dependence
+<span class="math notranslate nohighlight">\(\vec E(t) = \Re\left[(E_v\hat v + E_h\hat h)e^{-i\omega t}\right]\)</span>,
+positive <span class="math notranslate nohighlight">\(V\)</span> is a field that rotates counterclockwise seen looking in
+the direction of propagation: left circular polarization, as defined in
+<a class="reference internal" href="concept.absorption.html#stok-vec"><span class="std std-ref">the Stokes vector section</span></a>.  These definitions are those of
+the polarized discrete-ordinate solvers (<a class="reference internal" href="concept.disort.html"><span class="doc">DISORT and VDISORT core solvers</span></a>,
+<a class="reference internal" href="concept.rt3.html"><span class="doc">RT3 polarized doubling-adding solver</span></a>, <a class="reference internal" href="concept.rt4.html"><span class="doc">RT4 polarized doubling-adding solver</span></a>) and of the scattering and reflection
+geometry below.</p>
+</section>
+<section id="changing-the-basis">
+<h2>Changing the basis<a class="headerlink" href="#changing-the-basis" title="Link to this heading"></a></h2>
+<p>Two bases of the same ray that are both right-handed with <span class="math notranslate nohighlight">\(\hat k\)</span>
+differ by a rotation about <span class="math notranslate nohighlight">\(\hat k\)</span> through the angle <span class="math notranslate nohighlight">\(\psi\)</span>, with</p>
+<div class="math notranslate nohighlight">
+\[\cos\psi = \hat v'\cdot\hat v,\qquad \sin\psi = \hat v'\cdot\hat h .\]</div>
+<p>The Stokes vector in the new basis is <span class="math notranslate nohighlight">\(\vec I' = \mathbf L(\psi)\vec I\)</span>,</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\mathbf L(\psi) =
+\begin{bmatrix}
+   1 &amp; 0 &amp; 0 &amp; 0\\
+   0 &amp; \cos2\psi &amp; \sin2\psi &amp; 0\\
+   0 &amp; -\sin2\psi &amp; \cos2\psi &amp; 0\\
+   0 &amp; 0 &amp; 0 &amp; 1
+\end{bmatrix}.\end{split}\]</div>
+<p><span class="math notranslate nohighlight">\(I\)</span> and <span class="math notranslate nohighlight">\(V\)</span> do not change.  A basis of the other handedness, such
+as <span class="math notranslate nohighlight">\((\hat v,-\hat h)\)</span>, is not reached by a rotation: it changes the
+signs of <span class="math notranslate nohighlight">\(U\)</span> and <span class="math notranslate nohighlight">\(V\)</span> together.  The two handednesses are never
+mixed.</p>
+<p>Near the zenith and the nadir, a small change of direction can turn the
+meridional basis by a large angle.  Two rays there that differ by a small
+angle but have different azimuths have bases rotated by the difference of
+their azimuths.</p>
+</section>
+<section id="jones-and-mueller-matrices">
+<h2>Jones and Mueller matrices<a class="headerlink" href="#jones-and-mueller-matrices" title="Link to this heading"></a></h2>
+<p>A linear interaction that does not depolarize maps the field components of
+the incident ray to those of the outgoing ray, each in its own basis, by a
+complex <span class="math notranslate nohighlight">\(2\times2\)</span> Jones matrix,</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{bmatrix}E_v'\\E_h'\end{bmatrix}
+= \mathbf J\begin{bmatrix}E_v\\E_h\end{bmatrix}.\end{split}\]</div>
+<p>Its Mueller matrix follows from the Stokes definitions above,</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\mathbf M = \mathbf A\left(\mathbf J\otimes\mathbf J^*\right)\mathbf A^{-1},
+\qquad
+\mathbf A =
+\begin{bmatrix}
+   1 &amp; 0 &amp; 0 &amp; 1\\
+   1 &amp; 0 &amp; 0 &amp; -1\\
+   0 &amp; 1 &amp; 1 &amp; 0\\
+   0 &amp; -i &amp; i &amp; 0
+\end{bmatrix},\end{split}\]</div>
+<p>where <span class="math notranslate nohighlight">\(\mathbf A\)</span> takes the products
+<span class="math notranslate nohighlight">\((E_vE_v^*, E_vE_h^*, E_hE_v^*, E_hE_h^*)\)</span> to the Stokes vector.  Its
+determinant, <span class="math notranslate nohighlight">\(|\det\mathbf J|^4\)</span>, is not negative, and changes of basis
+keep it so.  A Mueller matrix with a negative determinant therefore describes
+no non-depolarizing interaction in any choice of bases.</p>
+</section>
+<section id="scattering">
+<span id="sec-polarization-scattering"></span><h2>Scattering<a class="headerlink" href="#scattering" title="Link to this heading"></a></h2>
+<p>For randomly oriented particles with a plane of symmetry, the scattering
+matrix <span class="math notranslate nohighlight">\(\mathbf F(\Theta)\)</span> is defined in the scattering-plane bases of
+the two rays <span id="id1">[<a class="reference internal" href="bibliography.html#id121" title="Michael I. Mishchenko, Larry D. Travis, and Andrew A. Lacis. Scattering, Absorption and Emission of Light by Small Particles. Cambridge University Press, 2002. ISBN 0-521-78252.">29</a>]</span>.  With</p>
+<div class="math notranslate nohighlight">
+\[\hat N = \frac{\hat k_\mathrm{in}\times\hat k_\mathrm{out}}
+              {|\hat k_\mathrm{in}\times\hat k_\mathrm{out}|},\]</div>
+<p>the scattering-plane basis of a ray along <span class="math notranslate nohighlight">\(\hat k\)</span> is
+<span class="math notranslate nohighlight">\((\hat N\times\hat k, \hat N)\)</span>: its first vector lies in the scattering
+plane and its second is perpendicular to it.  <span class="math notranslate nohighlight">\(\mathbf F\)</span> has the block
+form</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\mathbf F =
+\begin{bmatrix}
+   F_{11} &amp; F_{12} &amp; 0 &amp; 0\\
+   F_{12} &amp; F_{22} &amp; 0 &amp; 0\\
+   0 &amp; 0 &amp; F_{33} &amp; F_{34}\\
+   0 &amp; 0 &amp; -F_{34} &amp; F_{44}
+\end{bmatrix}.\end{split}\]</div>
+<p>The phase matrix between the meridional bases of the two rays is</p>
+<div class="math notranslate nohighlight">
+\[\mathbf Z = \mathbf L(\psi_\mathrm{out})\,\mathbf F(\Theta)\,
+            \mathbf L(\psi_\mathrm{in}),\]</div>
+<p>where <span class="math notranslate nohighlight">\(\psi_\mathrm{in}\)</span> turns the incident meridional basis into the
+incident scattering-plane basis and <span class="math notranslate nohighlight">\(\psi_\mathrm{out}\)</span> the outgoing
+scattering-plane basis into the outgoing meridional basis, each as a change
+of basis above.</p>
+<p>Exactly forward or backward, <span class="math notranslate nohighlight">\(\hat k_\mathrm{in}\times\hat
+k_\mathrm{out}=0\)</span> and the scattering plane is undefined.  The plane through
+<span class="math notranslate nohighlight">\(\hat k_\mathrm{in}\)</span> and its <span class="math notranslate nohighlight">\(\hat h\)</span> is then used.  For a regular
+scattering matrix, with <span class="math notranslate nohighlight">\(F_{12}=F_{34}=0\)</span> and <span class="math notranslate nohighlight">\(F_{22}=\pm F_{33}\)</span>
+at <span class="math notranslate nohighlight">\(\Theta=0\)</span> and <span class="math notranslate nohighlight">\(\pi\)</span>, <span class="math notranslate nohighlight">\(\mathbf Z\)</span> does not depend on that
+choice.  The rotations are taken from the bases themselves also for nearly
+forward and backward pairs, since near the zenith and the nadir the bases of
+nearly parallel rays can differ by a large rotation.  There the rounding of
+the cross product turns <span class="math notranslate nohighlight">\(\hat N\)</span> by about
+<span class="math notranslate nohighlight">\(\epsilon/|\hat k_\mathrm{in}\times\hat k_\mathrm{out}|\)</span>.  Projected
+back across <span class="math notranslate nohighlight">\(\hat k_\mathrm{in}\)</span>, it only turns the plane, which
+reaches <span class="math notranslate nohighlight">\(\mathbf Z\)</span> through <span class="math notranslate nohighlight">\(F_{12}\)</span>, <span class="math notranslate nohighlight">\(F_{34}\)</span> and
+<span class="math notranslate nohighlight">\(F_{22}\mp F_{33}\)</span> alone, and these vanish towards <span class="math notranslate nohighlight">\(\Theta=0\)</span>
+and <span class="math notranslate nohighlight">\(\pi\)</span>.  The plane of the two rays is therefore used until they are
+parallel in double precision, with the cross product within its own rounding,
+<span class="math notranslate nohighlight">\(16\epsilon\)</span> for bases accurate to rounding.  A forward or backward
+pair built from angles is parallel only to that rounding.</p>
+<p>The phase matrices on the streams of the polarized solvers, and the
+laboratory-frame phase matrices of ARTS’s randomly oriented scattering data,
+are built this way.</p>
+<p>Bohren and Huffman, and Mishchenko, define <span class="math notranslate nohighlight">\(U\)</span> with the other sign and
+<span class="math notranslate nohighlight">\(I\)</span>, <span class="math notranslate nohighlight">\(Q\)</span> and <span class="math notranslate nohighlight">\(V\)</span> as above.  Their matrices are ARTS’s after
+<span class="math notranslate nohighlight">\(\mathbf D\mathbf M\mathbf D\)</span> with <span class="math notranslate nohighlight">\(\mathbf D=\mathrm{diag}(1,1,-1,1)\)</span>,
+which changes the sign of <span class="math notranslate nohighlight">\(F_{34}\)</span>, and of the <span class="math notranslate nohighlight">\(U\)</span> rows and columns
+of a phase matrix.  The scattering matrix of a sphere with the amplitudes
+<span class="math notranslate nohighlight">\(S_1\)</span> (perpendicular) and <span class="math notranslate nohighlight">\(S_2\)</span> (parallel) of Bohren and Huffman is
+the Mueller matrix of <span class="math notranslate nohighlight">\(\mathrm{diag}(S_2,S_1)\)</span>, with
+<span class="math notranslate nohighlight">\(F_{34}=-\Im(S_2S_1^*)\)</span>, the series of <span id="id2">Evans and Stephens [<a class="reference internal" href="bibliography.html#id224" title="K.F. Evans and G.L. Stephens. A new polarized atmospheric radiative transfer model. Journal of Quantitative Spectroscopy and Radiative Transfer, 46(5):413-423, 1991. URL: https://www.sciencedirect.com/science/article/pii/002240739190043P, doi:https://doi.org/10.1016/0022-4073(91)90043-P.">11</a>]</span> as well.</p>
+</section>
+<section id="surface-reflection">
+<span id="sec-polarization-reflection"></span><h2>Surface reflection<a class="headerlink" href="#surface-reflection" title="Link to this heading"></a></h2>
+<p>A surface element whose normal <span class="math notranslate nohighlight">\(\hat n\)</span> bisects
+<span class="math notranslate nohighlight">\(-\hat k_\mathrm{in}\)</span> and <span class="math notranslate nohighlight">\(\hat k_\mathrm{out}\)</span> reflects the one
+ray into the other: a flat surface for the specular direction, or a facet of
+a rough surface.  The reflection is described in the plane of incidence.</p>
+<div class="math notranslate nohighlight">
+\[\hat s = \frac{\hat k_\mathrm{in}\times\hat n}
+              {|\hat k_\mathrm{in}\times\hat n|}\]</div>
+<p>is perpendicular to that plane, and each wave has <span class="math notranslate nohighlight">\(\hat p = \hat
+s\times\hat k\)</span>, so <span class="math notranslate nohighlight">\((\hat p,\hat s,\hat k)\)</span> is right-handed for both.
+The surface reflects the two components independently,</p>
+<div class="math notranslate nohighlight">
+\[E_p' = r_v E_p,\qquad E_s' = r_h E_s,\]</div>
+<p>with the Fresnel amplitudes</p>
+<div class="math notranslate nohighlight">
+\[r_v = \frac{n_2\cos\theta_1-n_1\cos\theta_2}{n_2\cos\theta_1+n_1\cos\theta_2},
+\qquad
+r_h = \frac{n_1\cos\theta_1-n_2\cos\theta_2}{n_1\cos\theta_1+n_2\cos\theta_2},\]</div>
+<p>where <span class="math notranslate nohighlight">\(\theta_1\)</span> is the local angle of incidence, between
+<span class="math notranslate nohighlight">\(-\hat k_\mathrm{in}\)</span> and <span class="math notranslate nohighlight">\(\hat n\)</span>, and <span class="math notranslate nohighlight">\(\theta_2\)</span> the angle
+of refraction.  A perfect conductor has <span class="math notranslate nohighlight">\(r_v=1\)</span> and <span class="math notranslate nohighlight">\(r_h=-1\)</span>.</p>
+<p>The Mueller matrix of the reflection is the rotation from the incident
+meridional basis to <span class="math notranslate nohighlight">\((\hat p,\hat s)\)</span>, the Fresnel matrix</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\mathbf R_F = \frac12
+\begin{bmatrix}
+   |r_v|^2+|r_h|^2 &amp; |r_v|^2-|r_h|^2 &amp; 0 &amp; 0\\
+   |r_v|^2-|r_h|^2 &amp; |r_v|^2+|r_h|^2 &amp; 0 &amp; 0\\
+   0 &amp; 0 &amp; 2\,\Re(r_vr_h^*) &amp; -2\,\Im(r_vr_h^*)\\
+   0 &amp; 0 &amp; 2\,\Im(r_vr_h^*) &amp; 2\,\Re(r_vr_h^*)
+\end{bmatrix},\end{split}\]</div>
+<p>and the rotation from <span class="math notranslate nohighlight">\((\hat p,\hat s)\)</span> to the outgoing meridional
+basis.  For a horizontal surface both rotations vanish, and the reflection is
+<span class="math notranslate nohighlight">\(\mathbf R_F\)</span> itself.</p>
+<p>At normal incidence, <span class="math notranslate nohighlight">\(\mathbf R_F\)</span> of a perfect conductor is
+<span class="math notranslate nohighlight">\(\operatorname{diag}(1,1,-1,-1)\)</span>.  The reversal of circular
+polarization by a mirror is part of the reflection matrix, and the reflected
+Stokes vector receives no further change of sign.  The surface emits what
+makes up the difference to a blackbody, <span class="math notranslate nohighlight">\((\mathbf 1-\mathbf R)\vec B\)</span>
+for the Planck vector <span class="math notranslate nohighlight">\(\vec B\)</span>.</p>
+</section>
+<section id="reflectances-without-phase">
+<span id="sec-polarization-reflectance-without-phase"></span><h2>Reflectances without phase<a class="headerlink" href="#reflectances-without-phase" title="Link to this heading"></a></h2>
+<p>Some surface descriptions give only the power reflectances
+<span class="math notranslate nohighlight">\(|r_v|^2\)</span> and <span class="math notranslate nohighlight">\(|r_h|^2\)</span>: a single scalar reflectance, or the
+emissivities <span class="math notranslate nohighlight">\(1-|r_v|^2\)</span> and <span class="math notranslate nohighlight">\(1-|r_h|^2\)</span> of empirical models
+such as TESSEM and TELSEM.  They lack the phase <span class="math notranslate nohighlight">\(\delta\)</span> of</p>
+<div class="math notranslate nohighlight">
+\[r_vr_h^* = |r_v||r_h|\,e^{i\delta},\]</div>
+<p>which sets the <span class="math notranslate nohighlight">\(U\)</span> and <span class="math notranslate nohighlight">\(V\)</span> block of <span class="math notranslate nohighlight">\(\mathbf R_F\)</span>: its
+diagonal is <span class="math notranslate nohighlight">\(|r_v||r_h|\cos\delta\)</span> and its coupling of <span class="math notranslate nohighlight">\(U\)</span> and
+<span class="math notranslate nohighlight">\(V\)</span> is <span class="math notranslate nohighlight">\(\mp|r_v||r_h|\sin\delta\)</span>.</p>
+<p>At normal incidence a surface cannot tell <span class="math notranslate nohighlight">\(\hat v\)</span> from <span class="math notranslate nohighlight">\(\hat h\)</span>,
+so <span class="math notranslate nohighlight">\(r_v=-r_h\)</span> in the convention above and <span class="math notranslate nohighlight">\(\delta=\pi\)</span>.  A
+loss-free dielectric keeps <span class="math notranslate nohighlight">\(\delta=\pi\)</span> up to the Brewster angle.  ARTS
+therefore takes <span class="math notranslate nohighlight">\(\delta=\pi\)</span> for these descriptions: the <span class="math notranslate nohighlight">\(U\)</span> and
+<span class="math notranslate nohighlight">\(V\)</span> diagonal elements are <span class="math notranslate nohighlight">\(-|r_v||r_h|\)</span> and the two are not
+coupled.  A scalar reflectance <span class="math notranslate nohighlight">\(R\)</span> is then the isotropic mirror
+<span class="math notranslate nohighlight">\(R\operatorname{diag}(1,1,-1,-1)\)</span>.  The intermediate phases of absorbing
+surfaces, and the coupling of <span class="math notranslate nohighlight">\(U\)</span> and <span class="math notranslate nohighlight">\(V\)</span> that they cause, cannot
+be represented by such descriptions.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="concept.radiative_transfer.html" class="btn btn-neutral float-left" title="Radiative Transfer" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="concept.tmatrix.html" class="btn btn-neutral float-right" title="T-matrix particle scattering" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright The ARTS Developers.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

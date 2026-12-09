@@ -30,7 +30,7 @@
     <link rel="author" title="About these documents" href="about.html" />
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="ARTS 2 Feature-Port Status" href="dev.arts2missing.html" />
+    <link rel="next" title="ARTS 2 Capabilities Missing from ARTS 3" href="dev.arts2missing.html" />
     <link rel="prev" title="XML IO" href="dev.xml.html" /> 
 </head>
 
@@ -70,6 +70,7 @@
 <li class="toctree-l2"><a class="reference internal" href="dev.edit.html">Editor modules for GUI integration</a></li>
 <li class="toctree-l2"><a class="reference internal" href="dev.gui.html">Plot GUI architecture</a></li>
 <li class="toctree-l2"><a class="reference internal" href="dev.doc.html">Documentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dev.licenses.html">Licences of bundled code</a></li>
 <li class="toctree-l2"><a class="reference internal" href="dev.xml.html">XML IO</a></li>
 <li class="toctree-l2 current"><a class="current reference internal" href="#">Adding new species to ARTS</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="#to-add-a-species">To add a species</a></li>
@@ -82,9 +83,12 @@
 <li class="toctree-l3"><a class="reference internal" href="#to-add-a-predefined-model">To add a predefined model</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="dev.arts2missing.html">ARTS 2 Feature-Port Status</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dev.arts2missing.html">ARTS 2 Capabilities Missing from ARTS 3</a></li>
 <li class="toctree-l2"><a class="reference internal" href="dev.arts2notintended.html">ARTS 2 Features Not Intended for ARTS 3</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dev.lbl.html">Line-by-line implementation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="dev.tmatrix.html">T-matrix implementation and validation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dev.rt4.html">RT4 reference solver</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dev.rt3.html">RT3 reference solver</a></li>
 <li class="toctree-l2"><a class="reference internal" href="dev.heating.html">Heating-rate reference tests</a></li>
 <li class="toctree-l2"><a class="reference internal" href="dev.disort.html">DISORT implementation and validation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="dev.disort.html#implementation-array-layouts">Implementation array layouts</a></li>
@@ -231,14 +235,29 @@ format.</p>
 <p>This is required if you want to read a JPL line list containing the
 isotopologue you want to add.</p>
 <p>Supported JPL isotopologues are defined in <code class="docutils literal notranslate"><span class="pre">arts-cat-data/jpl/</span></code>.
-They must be named by the isotopologue the add support
-for, e.g., <code class="docutils literal notranslate"><span class="pre">H2O-161.xml</span></code>, <code class="docutils literal notranslate"><span class="pre">H2O-181.xml</span></code>, etc.</p>
+They must be named by the six-digit JPL species tag they add support
+for, e.g., <code class="docutils literal notranslate"><span class="pre">017002.xml</span></code>, <code class="docutils literal notranslate"><span class="pre">018003.xml</span></code>, etc.
+Several tags may point to the same isotopologue, e.g., for
+entries of different vibrational states.</p>
 <p>The file format is a <a class="reference internal" href="pyarts3.arts.JplSpeciesInfo.html#pyarts3.arts.JplSpeciesInfo" title="pyarts3.arts.JplSpeciesInfo"><code class="xref py py-class docutils literal notranslate"><span class="pre">JplSpeciesInfo</span></code></a> XML file.
-The content of these files is the index identifier of the
-isotopologue in the JPL database,
-the full name of the isotopologue, the reference temperature of
-the line strengths in the JPL database, the JPL-defined isotopologue ratio,
-and a currently unused tag for whether the quantum number format is supported.</p>
+The content of these files is the JPL species tag,
+the full name of the isotopologue, whether the quantum number
+format is supported (currently unused), the JPL partition function
+at the reference temperature, and the reference temperature of
+the line strengths in the JPL database.
+Both of the latter are given in the documentation of the JPL entry.</p>
+<p>The JPL partition function is used to compute the Einstein coefficient
+from the JPL intensity.  JPL degeneracies and partition functions often
+leave out factors that are common to all levels,
+such as nuclear spin statistics.
+The upper state degeneracy is therefore scaled by the ratio of the partition
+function of ARTS to that of JPL at the reference temperature, so that ARTS
+reproduces the JPL intensity at the reference temperature.
+At other temperatures, the line strengths follow
+the partition function of ARTS.
+An isotopologue that only exists in the JPL catalog should use the
+JPL partition function table as its partition function, with the
+<code class="docutils literal notranslate"><span class="pre">LogInterp</span></code> type, so that its line strengths follow JPL at all temperatures.</p>
 <div class="danger admonition">
 <p class="admonition-title">FIXME</p>
 <p>The quantum numbers are currently completely ignored.  We would
@@ -266,7 +285,7 @@ but only the short name of the species and the isotopologue names are used.</p>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
         <a href="dev.xml.html" class="btn btn-neutral float-left" title="XML IO" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="dev.arts2missing.html" class="btn btn-neutral float-right" title="ARTS 2 Feature-Port Status" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="dev.arts2missing.html" class="btn btn-neutral float-right" title="ARTS 2 Capabilities Missing from ARTS 3" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

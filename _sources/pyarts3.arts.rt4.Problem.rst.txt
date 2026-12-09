@@ -1,0 +1,232 @@
+Problem
+#######
+
+.. currentmodule:: pyarts3.arts.rt4
+
+.. autoclass:: Problem
+
+  .. rubric:: Overview
+
+  .. list-table::
+
+    * - :class:`~pyarts3.arts.Vector`
+      - :attr:`~pyarts3.arts.rt4.Problem.extra_mu`
+      - Zero-weight output angles appended after the quadrature streams, each in (0, 1]
+    * - :class:`float`
+      - :attr:`~pyarts3.arts.rt4.Problem.frequency`
+      - Frequency [Hz]
+    * - :class:`~pyarts3.arts.Vector`
+      - :attr:`~pyarts3.arts.rt4.Problem.gas_extinction`
+      - [nlay] scalar, unpolarized gas extinction per unit length, >= 0
+    * - :class:`~pyarts3.arts.polradtran.LambertianSurface`
+      - :attr:`~pyarts3.arts.rt4.Problem.ground`
+      - The surface (a copy is returned; assign to change it)
+    * - :class:`~pyarts3.arts.Vector`
+      - :attr:`~pyarts3.arts.rt4.Problem.height`
+      - [nlay + 1] layer interfaces, top-down; only ``|differences|`` are used, in the reciprocal of the extinction unit
+    * - :class:`~pyarts3.arts.ArrayOfIndex`
+      - :attr:`~pyarts3.arts.rt4.Problem.layer_optics_index`
+      - [nlay] index into optics per layer, or < 0 for a gas-only layer
+    * - :class:`float`
+      - :attr:`~pyarts3.arts.rt4.Problem.max_delta_tau`
+      - Maximum vertical optical thickness of the initial doubling sublayer, > 0
+    * - :class:`int`
+      - :attr:`~pyarts3.arts.rt4.Problem.nmu`
+      - Quadrature nodes per hemisphere
+    * - :class:`float`
+      - :attr:`~pyarts3.arts.rt4.Problem.normalisation_tolerance`
+      - Energy conservation every optics set must meet on the streams, relative to K11: every incident quadrature stream must scatter K11 - a1 into the quadrature streams; infinity checks nothing
+    * - :class:`int`
+      - :attr:`~pyarts3.arts.rt4.Problem.nstokes`
+      - 1 for [I], 2 for [I, Q]
+    * - :class:`~pyarts3.arts.rt4.ArrayOfLayerOptics`
+      - :attr:`~pyarts3.arts.rt4.Problem.optics`
+      - Particle optics sets
+    * - :class:`~pyarts3.arts.polradtran.QuadratureType`
+      - :attr:`~pyarts3.arts.rt4.Problem.quad`
+      - Quadrature rule
+    * - :class:`float`
+      - :attr:`~pyarts3.arts.rt4.Problem.sky_temperature`
+      - Temperature [K] of the isotropic, unpolarized blackbody incident at the top
+    * - :class:`float`
+      - :attr:`~pyarts3.arts.rt4.Problem.surface_temperature`
+      - Surface temperature [K] for the Lambertian, Fresnel and specular surfaces
+    * - :class:`~pyarts3.arts.Vector`
+      - :attr:`~pyarts3.arts.rt4.Problem.temperature`
+      - [nlay + 1] interface temperatures [K], top-down, > 0; the Planck function is linear within each layer
+    * - Operator
+      - :func:`~pyarts3.arts.rt4.Problem.__eq__`
+      - Return self==value.
+    * - Operator
+      - :func:`~pyarts3.arts.rt4.Problem.__format__`
+      - Default object formatter.
+    * - Operator
+      - :func:`~pyarts3.arts.rt4.Problem.__ge__`
+      - Return self>=value.
+    * - Operator
+      - :func:`~pyarts3.arts.rt4.Problem.__gt__`
+      - Return self>value.
+    * - Operator
+      - :func:`~pyarts3.arts.rt4.Problem.__hash__`
+      - Return hash(self).
+    * - Operator
+      - :func:`~pyarts3.arts.rt4.Problem.__init__`
+      - ``__init__(self, nstokes: int = 2, nmu: int = 8, quad: pyarts3.arts.polradtran.QuadratureType = QuadratureType.double_gauss, extra_mu: pyarts3.arts.Vector = , max_delta_tau: float = 1e-06, normalisation_tolerance: float = 1e-06, frequency: float = 0.0, height: pyarts3.arts.Vector = , temperature: pyarts3.arts.Vector = , gas_extinction: pyarts3.arts.Vector = , optics: pyarts3.arts.rt4.ArrayOfLayerOptics = pyarts3.arts.rt4.ArrayOfLayerOptics([]), layer_optics_index: pyarts3.arts.ArrayOfIndex = [], sky_temperature: float = 0.0, surface_temperature: float = 0.0, ground: pyarts3.arts.polradtran.LambertianSurface | pyarts3.arts.polradtran.FresnelSurface | pyarts3.arts.rt4.SpecularSurface | pyarts3.arts.rt4.DiscreteSurface = <pyarts3.arts.polradtran.LambertianSurface object at 0x7f42f00d3c70>) -> None``
+    * - Operator
+      - :func:`~pyarts3.arts.rt4.Problem.__le__`
+      - Return self<=value.
+    * - Operator
+      - :func:`~pyarts3.arts.rt4.Problem.__lt__`
+      - Return self<value.
+    * - Operator
+      - :func:`~pyarts3.arts.rt4.Problem.__ne__`
+      - Return self!=value.
+    * - Operator
+      - :func:`~pyarts3.arts.rt4.Problem.__repr__`
+      - Return repr(self).
+    * - Operator
+      - :func:`~pyarts3.arts.rt4.Problem.__str__`
+      - Return str(self).
+
+  .. rubric:: Constructors
+
+  .. automethod:: __init__
+     :noindex:
+
+  .. rubric:: Attributes
+
+  .. attribute:: Problem.extra_mu
+     :type: ~pyarts3.arts.Vector
+
+     Zero-weight output angles appended after the quadrature streams, each in (0, 1]
+
+     .. :class:`~pyarts3.arts.Vector`
+
+
+  .. attribute:: Problem.frequency
+     :type: float
+
+     Frequency [Hz]
+
+     .. :class:`float`
+
+
+  .. attribute:: Problem.gas_extinction
+     :type: ~pyarts3.arts.Vector
+
+     [nlay] scalar, unpolarized gas extinction per unit length, >= 0
+
+     .. :class:`~pyarts3.arts.Vector`
+
+
+  .. attribute:: Problem.ground
+     :type: ~pyarts3.arts.polradtran.LambertianSurface
+
+     The surface (a copy is returned; assign to change it)
+
+     .. :class:`~pyarts3.arts.polradtran.LambertianSurface` | :class:`~pyarts3.arts.polradtran.FresnelSurface` | :class:`~pyarts3.arts.rt4.SpecularSurface` | :class:`~pyarts3.arts.rt4.DiscreteSurface`
+
+
+  .. attribute:: Problem.height
+     :type: ~pyarts3.arts.Vector
+
+     [nlay + 1] layer interfaces, top-down; only ``|differences|`` are used, in the reciprocal of the extinction unit
+
+     .. :class:`~pyarts3.arts.Vector`
+
+
+  .. attribute:: Problem.layer_optics_index
+     :type: ~pyarts3.arts.ArrayOfIndex
+
+     [nlay] index into optics per layer, or < 0 for a gas-only layer
+
+     .. :class:`~pyarts3.arts.ArrayOfIndex`
+
+
+  .. attribute:: Problem.max_delta_tau
+     :type: float
+
+     Maximum vertical optical thickness of the initial doubling sublayer, > 0
+
+     .. :class:`float`
+
+
+  .. attribute:: Problem.nmu
+     :type: int
+
+     Quadrature nodes per hemisphere
+
+     .. :class:`int`
+
+
+  .. attribute:: Problem.normalisation_tolerance
+     :type: float
+
+     Energy conservation every optics set must meet on the streams, relative to K11: every incident quadrature stream must scatter K11 - a1 into the quadrature streams; infinity checks nothing
+
+     .. :class:`float`
+
+
+  .. attribute:: Problem.nstokes
+     :type: int
+
+     1 for [I], 2 for [I, Q]
+
+     .. :class:`int`
+
+
+  .. attribute:: Problem.optics
+     :type: ~pyarts3.arts.rt4.ArrayOfLayerOptics
+
+     Particle optics sets
+
+     .. :class:`~pyarts3.arts.rt4.ArrayOfLayerOptics`
+
+
+  .. attribute:: Problem.quad
+     :type: ~pyarts3.arts.polradtran.QuadratureType
+
+     Quadrature rule
+
+     .. :class:`~pyarts3.arts.polradtran.QuadratureType`
+
+
+  .. attribute:: Problem.sky_temperature
+     :type: float
+
+     Temperature [K] of the isotropic, unpolarized blackbody incident at the top
+
+     .. :class:`float`
+
+
+  .. attribute:: Problem.surface_temperature
+     :type: float
+
+     Surface temperature [K] for the Lambertian, Fresnel and specular surfaces
+
+     .. :class:`float`
+
+
+  .. attribute:: Problem.temperature
+     :type: ~pyarts3.arts.Vector
+
+     [nlay + 1] interface temperatures [K], top-down, > 0; the Planck function is linear within each layer
+
+     .. :class:`~pyarts3.arts.Vector`
+
+
+
+  .. rubric:: Operators
+
+  .. automethod:: Problem.__eq__
+  .. automethod:: Problem.__format__
+  .. automethod:: Problem.__ge__
+  .. automethod:: Problem.__gt__
+  .. automethod:: Problem.__hash__
+  .. automethod:: Problem.__init__
+  .. automethod:: Problem.__le__
+  .. automethod:: Problem.__lt__
+  .. automethod:: Problem.__ne__
+  .. automethod:: Problem.__repr__
+  .. automethod:: Problem.__str__
+

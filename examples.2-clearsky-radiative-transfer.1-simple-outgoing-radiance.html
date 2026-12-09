@@ -163,9 +163,7 @@
 <span class="c1"># a cutoff of 25 Kayser is necessary. We set it here for all species, because it</span>
 <span class="c1"># also speeds up the calculation.</span>
 <span class="n">cutoff</span> <span class="o">=</span> <span class="n">pa</span><span class="o">.</span><span class="n">arts</span><span class="o">.</span><span class="n">convert</span><span class="o">.</span><span class="n">kaycm2freq</span><span class="p">(</span><span class="mi">25</span><span class="p">)</span>
-<span class="k">for</span> <span class="n">band</span> <span class="ow">in</span> <span class="n">ws</span><span class="o">.</span><span class="n">abs_bands</span><span class="p">:</span>
-    <span class="n">ws</span><span class="o">.</span><span class="n">abs_bands</span><span class="p">[</span><span class="n">band</span><span class="p">]</span><span class="o">.</span><span class="n">cutoff</span> <span class="o">=</span> <span class="s2">&quot;ByLine&quot;</span>
-    <span class="n">ws</span><span class="o">.</span><span class="n">abs_bands</span><span class="p">[</span><span class="n">band</span><span class="p">]</span><span class="o">.</span><span class="n">cutoff_value</span> <span class="o">=</span> <span class="n">cutoff</span>
+<span class="n">ws</span><span class="o">.</span><span class="n">abs_bandsSetCutoff</span><span class="p">(</span><span class="n">option</span><span class="o">=</span><span class="s2">&quot;ByLine&quot;</span><span class="p">,</span> <span class="n">value</span><span class="o">=</span><span class="n">cutoff</span><span class="p">)</span>
 
 <span class="c1"># Remove 90% of the lines to speed up the calculation</span>
 <span class="n">ws</span><span class="o">.</span><span class="n">abs_bands</span><span class="o">.</span><span class="n">keep_hitran_s</span><span class="p">(</span><span class="n">approximate_percentile</span><span class="o">=</span><span class="mi">90</span><span class="p">)</span>
@@ -201,7 +199,7 @@
 <span class="c1"># Absorption coefficient [1/m] at every path point and frequency.</span>
 <span class="n">K</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span>
     <span class="p">[</span>
-        <span class="p">[</span><span class="n">ws</span><span class="o">.</span><span class="n">spectral_propmat_path</span><span class="p">[</span><span class="n">ip</span><span class="p">][</span><span class="n">f</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">nf</span><span class="p">)]</span>
+        <span class="p">[</span><span class="n">ws</span><span class="o">.</span><span class="n">spectral_propmat_path</span><span class="p">[</span><span class="n">ip</span><span class="p">]</span><span class="o">.</span><span class="n">K</span><span class="p">[</span><span class="n">f</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">nf</span><span class="p">)]</span>
         <span class="k">for</span> <span class="n">ip</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">ws</span><span class="o">.</span><span class="n">ray_path</span><span class="p">))</span>
     <span class="p">]</span>
 <span class="p">)</span>  <span class="c1"># shape [np, nf]</span>

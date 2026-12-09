@@ -1,0 +1,344 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link href="_static/favicon-16x16.png" sizes="16x16" rel="icon" type="image/png">
+    <link href="_static/favicon-32x32.png" sizes="32x32" rel="icon" type="image/png">
+    <link rel="apple-touch-icon" sizes="180x180" href="_static/apple-touch-icon.png" type="image/png">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Building a sensor &mdash; ARTS 3.0.0dev11 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="_static/plot_directive.css" />
+      <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=73457b95" />
+
+  
+    <link rel="canonical" href="https://atmtools.github.io/arts-docs-master/user.sensor_builder.html" />
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=0f9bcd94"></script>
+      <script src="_static/doctools.js?v=9bcbadda"></script>
+      <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="_static/copybutton.js?v=f281be69"></script>
+      <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+      <script>window.MathJax = {"loader": {"load": ["[tex]/boldsymbol"]}, "tex": {"inlineMath": [["$", "$"], ["\\(", "\\)"]], "processEscapes": true, "packages": {"[+]": ["boldsymbol"]}}, "options": {"ignoreHtmlClass": "tex2jax_ignore|mathjax_ignore|document", "processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="author" title="About these documents" href="about.html" />
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Configuring an optimal-estimation retrieval" href="user.oem.html" />
+    <link rel="prev" title="Sensor description" href="user.sensors.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html">
+            
+              <img src="_static/arts-logo-light-bg.svg" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="about.html">About</a></li>
+<li class="toctree-l1"><a class="reference internal" href="installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples.html">Examples</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="users.html">Guide</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="user.atm_field.html">The atmosphere</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user.surf_field.html">The surface and planet</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user.subsurf_field.html">The subsurface</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user.scattering_species.html">Scattering species</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user.sensors.html">Sensor description</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Building a sensor</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#what-a-builder-holds">What a builder holds</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#channels">Channels</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#polarization">Polarization</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#antenna-patterns">Antenna patterns</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#placing-the-instrument">Placing the instrument</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#saving-and-loading">Saving and loading</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="user.oem.html">Configuring an optimal-estimation retrieval</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user.lbl.html">Line-by-line interfaces</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user.tmatrix.html">T-matrix interface</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user.heating.html">Radiative heating rates</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user.physical_grids.html">Physical grids</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user.surface_emissivity.html">Empirical microwave surface emissivity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user.disort.html">DISORT input and output conventions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user.radiative_transfer.html">Radiative-transfer layer options</a></li>
+<li class="toctree-l2"><a class="reference internal" href="concepts.html">Mathematics and physical concepts</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="workspace.html">The Workspace</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pyarts3.html">API Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="devs.html">For Developers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="indices.html">Indices</a></li>
+<li class="toctree-l1"><a class="reference internal" href="bibliography.html">Bibliography</a></li>
+<li class="toctree-l1"><a class="reference internal" href="contact.html">Contact</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">ARTS</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="users.html">Guide</a></li>
+      <li class="breadcrumb-item active">Building a sensor</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/user.sensor_builder.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="building-a-sensor">
+<span id="sec-sensor-builder"></span><h1>Building a sensor<a class="headerlink" href="#building-a-sensor" title="Link to this heading"></a></h1>
+<p>A <a class="reference internal" href="pyarts3.arts.SensorBuilder.html#pyarts3.arts.SensorBuilder" title="pyarts3.arts.SensorBuilder"><code class="xref py py-class docutils literal notranslate"><span class="pre">SensorBuilder</span></code></a> describes an instrument: its channels and
+its antenna pattern.  Placing it at sensor positions and bore lines of sight
+gives a <a class="reference internal" href="pyarts3.arts.Sensor.html#pyarts3.arts.Sensor" title="pyarts3.arts.Sensor"><code class="xref py py-class docutils literal notranslate"><span class="pre">Sensor</span></code></a>, as described in
+<a class="reference internal" href="user.sensors.html#sec-sensor-description"><span class="std std-ref">Sensor description</span></a>, to put in
+<a class="reference internal" href="pyarts3.workspace.Workspace.measurement_sensors.html#pyarts3.workspace.Workspace.measurement_sensors" title="pyarts3.workspace.Workspace.measurement_sensors"><code class="xref py py-attr docutils literal notranslate"><span class="pre">measurement_sensors</span></code></a>.  The instrument is kept
+apart from where it looks, so the same builder serves any geometry, and it can
+be saved to and loaded from an ARTS XML file.</p>
+<p><code class="docutils literal notranslate"><span class="pre">examples/6-satellite-sensors/amsu-a.py</span></code> loads an AMSU-A-like instrument from
+a file and places it in a cross-track scan.</p>
+<section id="what-a-builder-holds">
+<h2>What a builder holds<a class="headerlink" href="#what-a-builder-holds" title="Link to this heading"></a></h2>
+<p>A builder holds:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">channels</span></code>: a list of <a class="reference internal" href="pyarts3.arts.sensors.Channel.html#pyarts3.arts.sensors.Channel" title="pyarts3.arts.sensors.Channel"><code class="xref py py-class docutils literal notranslate"><span class="pre">Channel</span></code></a>, one
+observation element per channel, pixel of the antenna and placement; and</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">antenna</span></code>: one antenna pattern, shared by all channels.</p></li>
+</ul>
+<p>Both can be set after construction.  A builder can be constructed from</p>
+<ul class="simple">
+<li><p>a list of channels and an antenna pattern;</p></li>
+<li><p>a <a class="reference internal" href="pyarts3.arts.sensors.Spectrometer.html#pyarts3.arts.sensors.Spectrometer" title="pyarts3.arts.sensors.Spectrometer"><code class="xref py py-class docutils literal notranslate"><span class="pre">Spectrometer</span></code></a> and an antenna pattern, which
+keeps the spectrometer’s channels on one common frequency grid; or</p></li>
+<li><p>an antenna pattern, a spectrometer and a heterodyne receiver
+(<a class="reference internal" href="pyarts3.arts.sensors.HeterodyneFrequencyRange.html#pyarts3.arts.sensors.HeterodyneFrequencyRange" title="pyarts3.arts.sensors.HeterodyneFrequencyRange"><code class="xref py py-class docutils literal notranslate"><span class="pre">HeterodyneFrequencyRange</span></code></a>), which takes the
+spectrometer’s channels through the receiver to the real frequencies.</p></li>
+</ul>
+</section>
+<section id="channels">
+<h2>Channels<a class="headerlink" href="#channels" title="Link to this heading"></a></h2>
+<p>A <a class="reference internal" href="pyarts3.arts.sensors.Channel.html#pyarts3.arts.sensors.Channel" title="pyarts3.arts.sensors.Channel"><code class="xref py py-class docutils literal notranslate"><span class="pre">Channel</span></code></a> is a frequency response and a
+polarization response.</p>
+<p>The frequency response is a sum of pieces.  Each piece is linear between its
+frequencies and zero outside them, and a piece with a single frequency is a
+delta function.  The frequencies of a piece are also where the radiance is
+sampled, so the sampling density is chosen when the channel is defined.  The
+channel measures the integral of the response times the radiance over the
+integral of the response; <a class="reference internal" href="pyarts3.arts.sensors.Channel.html#pyarts3.arts.sensors.Channel.quadrature" title="pyarts3.arts.sensors.Channel.quadrature"><code class="xref py py-meth docutils literal notranslate"><span class="pre">quadrature()</span></code></a>
+gives the weights.  Frequencies are in Hz.</p>
+<p>Channels can be made from response pieces directly or with these helpers:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="pyarts3.arts.sensors.BoxChannel.html#pyarts3.arts.sensors.BoxChannel" title="pyarts3.arts.sensors.BoxChannel"><code class="xref py py-class docutils literal notranslate"><span class="pre">BoxChannel</span></code></a>: a uniform response over an
+interval;</p></li>
+<li><p><a class="reference internal" href="pyarts3.arts.sensors.DiracChannel.html#pyarts3.arts.sensors.DiracChannel" title="pyarts3.arts.sensors.DiracChannel"><code class="xref py py-class docutils literal notranslate"><span class="pre">DiracChannel</span></code></a>: a single frequency; and</p></li>
+<li><p><a class="reference internal" href="pyarts3.arts.sensors.GaussianChannel.html#pyarts3.arts.sensors.GaussianChannel" title="pyarts3.arts.sensors.GaussianChannel"><code class="xref py py-class docutils literal notranslate"><span class="pre">GaussianChannel</span></code></a>: a Gaussian response.</p></li>
+</ul>
+<p>Their frequencies are used as they are, so they can be real frequencies, or
+frequencies on the intermediate-frequency axis of a receiver.</p>
+<p>A <a class="reference internal" href="pyarts3.arts.sensors.Spectrometer.html#pyarts3.arts.sensors.Spectrometer" title="pyarts3.arts.sensors.Spectrometer"><code class="xref py py-class docutils literal notranslate"><span class="pre">Spectrometer</span></code></a> is a set of channels on shared
+frequencies: one channel shifted to a list of offsets, Dirac channels at a list
+of offsets, or a given list of channels.</p>
+<p>A <a class="reference internal" href="pyarts3.arts.sensors.HeterodyneFrequencyRange.html#pyarts3.arts.sensors.HeterodyneFrequencyRange" title="pyarts3.arts.sensors.HeterodyneFrequencyRange"><code class="xref py py-class docutils literal notranslate"><span class="pre">HeterodyneFrequencyRange</span></code></a> describes a receiver
+chain as a sequence of filters and mixer stages.  Its
+<a class="reference internal" href="pyarts3.arts.sensors.HeterodyneFrequencyRange.html#pyarts3.arts.sensors.HeterodyneFrequencyRange.channel_response" title="pyarts3.arts.sensors.HeterodyneFrequencyRange.channel_response"><code class="xref py py-meth docutils literal notranslate"><span class="pre">channel_response()</span></code></a> turns a
+channel defined on the final intermediate-frequency axis into the channel seen
+at the real frequencies.  Each response piece becomes one piece per sideband
+that passes it, so the sidebands are summed.  The polarization is kept.</p>
+</section>
+<section id="polarization">
+<h2>Polarization<a class="headerlink" href="#polarization" title="Link to this heading"></a></h2>
+<p>A <a class="reference internal" href="pyarts3.arts.sensors.Polarization.html#pyarts3.arts.sensors.Polarization" title="pyarts3.arts.sensors.Polarization"><code class="xref py py-class docutils literal notranslate"><span class="pre">Polarization</span></code></a> has a state and a scan rotation.</p>
+<p>The state is the Stokes vector of weights at the boresight, in the polarization
+basis of the received radiation, that is of its propagation direction, which is
+opposite to the line of sight (see <a class="reference internal" href="concept.polarization.html#sec-polarization-basis"><span class="std std-ref">The polarization basis of a ray</span></a>).  It can be
+given as a Stokes vector or as the name of a
+<a class="reference internal" href="pyarts3.arts.PolarizationChoice.html#pyarts3.arts.PolarizationChoice" title="pyarts3.arts.PolarizationChoice"><code class="xref py py-class docutils literal notranslate"><span class="pre">PolarizationChoice</span></code></a>, so <code class="docutils literal notranslate"><span class="pre">&quot;Iv&quot;</span></code> receives vertical and
+<code class="docutils literal notranslate"><span class="pre">&quot;Ih&quot;</span></code> horizontal polarization.</p>
+<p>The scan rotation turns the linear part of the state about the ray as the
+instrument scans, by that many degrees per degree of scan angle.  It is 0 when
+the polarization does not depend on the pointing.  A cross-track scanner with a
+rotating reflector has a scan rotation of +1 or -1, and its state is then the
+polarization at nadir.  The sign belongs to the instrument and only matters when
+the observed U is not zero.  <a class="reference internal" href="pyarts3.arts.sensors.Polarization.html#pyarts3.arts.sensors.Polarization.at" title="pyarts3.arts.sensors.Polarization.at"><code class="xref py py-meth docutils literal notranslate"><span class="pre">at()</span></code></a> gives
+the state at a scan angle.  A channel with a nonzero scan rotation can only be
+placed with a scan geometry, see <a class="reference internal" href="#placing-the-instrument">Placing the instrument</a>.</p>
+<p>The antenna pattern carries the boresight polarization to each of its lines of
+sight along the great circle from the boresight, and expresses it in the
+polarization basis of that line of sight.  The patterns have no
+cross-polarization.</p>
+</section>
+<section id="antenna-patterns">
+<h2>Antenna patterns<a class="headerlink" href="#antenna-patterns" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">antenna</span></code> holds one antenna pattern.  An antenna pattern describes the layout
+of its pixels and the beam of each pixel, and gives one observation element per
+pixel for each channel.  The layout, its <code class="docutils literal notranslate"><span class="pre">pixels</span></code>, is a
+<a class="reference internal" href="pyarts3.arts.sensors.PixelGrid.html#pyarts3.arts.sensors.PixelGrid" title="pyarts3.arts.sensors.PixelGrid"><code class="xref py py-class docutils literal notranslate"><span class="pre">PixelGrid</span></code></a>: rows and columns of angular offsets
+from the boresight, with the observation elements ordered by row and then by
+column.  A camera has a grid of pixels, and the other kinds are a single beam,
+one pixel at the boresight.</p>
+<p>Each kind of pattern is its own class in <code class="docutils literal notranslate"><span class="pre">pyarts3.arts.sensors</span></code>, and
+<code class="docutils literal notranslate"><span class="pre">antenna</span></code> accepts any of them.  The
+documentation of <a class="reference internal" href="pyarts3.arts.SensorBuilder.html#pyarts3.arts.SensorBuilder.antenna" title="pyarts3.arts.SensorBuilder.antenna"><code class="xref py py-attr docutils literal notranslate"><span class="pre">antenna</span></code></a> lists the kinds
+that exist.  More kinds can be added, so code that depends on the kind should
+check the type of the pattern rather than assume one.  A saved builder records
+the kind of its pattern.</p>
+<p>The kinds are:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="pyarts3.arts.sensors.PencilBeamAntenna.html#pyarts3.arts.sensors.PencilBeamAntenna" title="pyarts3.arts.sensors.PencilBeamAntenna"><code class="xref py py-class docutils literal notranslate"><span class="pre">PencilBeamAntenna</span></code></a>: only the bore line of sight.</p></li>
+<li><p><a class="reference internal" href="pyarts3.arts.sensors.GaussianAntenna.html#pyarts3.arts.sensors.GaussianAntenna" title="pyarts3.arts.sensors.GaussianAntenna"><code class="xref py py-class docutils literal notranslate"><span class="pre">GaussianAntenna</span></code></a>: a gain
+<span class="math notranslate nohighlight">\(\exp\left(-\frac{1}{2}(\theta / \sigma)^2\right)\)</span> of the angular
+offset <span class="math notranslate nohighlight">\(\theta\)</span> from the boresight.  It holds the standard deviation
+<span class="math notranslate nohighlight">\(\sigma\)</span>, the zenith offsets and the azimuth offsets at which the gain
+is sampled, all in degrees.  The gain does not depend on frequency.</p></li>
+<li><p><a class="reference internal" href="pyarts3.arts.sensors.GaussianAiryAntenna.html#pyarts3.arts.sensors.GaussianAiryAntenna" title="pyarts3.arts.sensors.GaussianAiryAntenna"><code class="xref py py-class docutils literal notranslate"><span class="pre">GaussianAiryAntenna</span></code></a>: a Gaussian gain whose width
+is proportional to the wavelength over the aperture diameter, so it narrows
+with frequency.  It holds the aperture diameter in m and the zenith and
+azimuth offsets.  The channel frequencies must be positive.</p></li>
+<li><p><a class="reference internal" href="pyarts3.arts.sensors.GriddedAntennaPattern.html#pyarts3.arts.sensors.GriddedAntennaPattern" title="pyarts3.arts.sensors.GriddedAntennaPattern"><code class="xref py py-class docutils literal notranslate"><span class="pre">GriddedAntennaPattern</span></code></a>: any gain, given as an
+<a class="reference internal" href="pyarts3.arts.sensors.AntennaPatternField.html#pyarts3.arts.sensors.AntennaPatternField" title="pyarts3.arts.sensors.AntennaPatternField"><code class="xref py py-class docutils literal notranslate"><span class="pre">AntennaPatternField</span></code></a> on zenith and azimuth
+offsets from the boresight.</p></li>
+<li><p><a class="reference internal" href="pyarts3.arts.sensors.CameraAntenna.html#pyarts3.arts.sensors.CameraAntenna" title="pyarts3.arts.sensors.CameraAntenna"><code class="xref py py-class docutils literal notranslate"><span class="pre">CameraAntenna</span></code></a>: a grid of pixels around the
+optical axis, the boresight, each with the same beam, which is one of the
+single-beam kinds above.  Its pixel grid is in CCD coordinates: rows towards
+increasing zenith and, because the lens inverts the image, columns towards
+decreasing azimuth.  A thin-lens camera is made from its CCD, focal length
+and focus distance with
+<a class="reference internal" href="pyarts3.arts.sensors.CameraAntenna.html#pyarts3.arts.sensors.CameraAntenna.thin_lens" title="pyarts3.arts.sensors.CameraAntenna.thin_lens"><code class="xref py py-meth docutils literal notranslate"><span class="pre">thin_lens()</span></code></a>.  Each pixel receives
+the boresight polarization carried to it along the great circle.</p></li>
+</ul>
+<p>For all kinds that sample more than the boresight, each sample stands for a
+cell of the sphere around the boresight: the ring between the midpoints to its
+neighbouring zenith offsets, shared between its azimuths.  The outermost ring
+reaches as far beyond its offset as half the distance to its inner neighbour.
+A zenith offset of 0
+is a single sample, the cap inside the first midpoint, with the mean gain over
+its azimuths.  The weight of a line of sight is its gain times the solid angle
+of its cell, normalized to sum to one at each frequency.</p>
+<p>Each pattern can also be called with a channel and a geometry, which gives a
+sensor with one observation element per pixel, for inspection.</p>
+</section>
+<section id="placing-the-instrument">
+<h2>Placing the instrument<a class="headerlink" href="#placing-the-instrument" title="Link to this heading"></a></h2>
+<p>Calling the builder with positions, bore lines of sight and the reference
+ellipsoid pairs each position with its line of sight, one placement of the
+instrument each.  It returns one <a class="reference internal" href="pyarts3.arts.Sensor.html#pyarts3.arts.Sensor" title="pyarts3.arts.Sensor"><code class="xref py py-class docutils literal notranslate"><span class="pre">Sensor</span></code></a>: the frequencies
+of all channels, the lines of sight that the antenna samples at every
+placement, and the observation elements ordered by placement, then by pixel of
+the antenna, then by channel.  Its meta has these axes: placement by channel
+for an antenna with one pixel, and placement by rows by columns of pixels by
+channel for a camera.  The sensor is named by the optional <code class="docutils literal notranslate"><span class="pre">name</span></code>, or after
+its number of channels without one.
+Positions and lines of sight are as in <a class="reference internal" href="pyarts3.arts.SensorPosLos.html#pyarts3.arts.SensorPosLos" title="pyarts3.arts.SensorPosLos"><code class="xref py py-class docutils literal notranslate"><span class="pre">SensorPosLos</span></code></a>.</p>
+<p>Each placement can also be rolled about its boresight, by the optional
+<code class="docutils literal notranslate"><span class="pre">roll</span></code> in degrees, one per placement.  The roll turns the whole instrument:
+the polarization responses turn from v towards h, as
+<a class="reference internal" href="pyarts3.arts.sensors.Polarization.html#pyarts3.arts.sensors.Polarization.at" title="pyarts3.arts.sensors.Polarization.at"><code class="xref py py-meth docutils literal notranslate"><span class="pre">at()</span></code></a> turns them, and the offsets of the
+antenna pattern and the pixel grid of a camera turn with them.  The beam of each
+pixel of a camera is laid out in the frame of the pixel’s line of sight, with or
+without a roll.  Without a roll, the frame of the instrument is that of the
+local zenith and azimuth at the boresight.
+<a class="reference internal" href="pyarts3.workspace.Workspace.measurement_sensorsAddSensorBuilder.html#pyarts3.workspace.Workspace.measurement_sensorsAddSensorBuilder" title="pyarts3.workspace.Workspace.measurement_sensorsAddSensorBuilder"><code class="xref py py-func docutils literal notranslate"><span class="pre">measurement_sensorsAddSensorBuilder()</span></code></a> adds the
+sensor of a builder at positions, bore lines of sight and rolls to
+<a class="reference internal" href="pyarts3.workspace.Workspace.measurement_sensors.html#pyarts3.workspace.Workspace.measurement_sensors" title="pyarts3.workspace.Workspace.measurement_sensors"><code class="xref py py-attr docutils literal notranslate"><span class="pre">measurement_sensors</span></code></a>.</p>
+<p>An instrument that moves during its integration sees the antenna pattern
+smeared along its motion.  The optional <code class="docutils literal notranslate"><span class="pre">samples</span></code>, <code class="docutils literal notranslate"><span class="pre">end_pos</span></code>, <code class="docutils literal notranslate"><span class="pre">end_los</span></code>
+and <code class="docutils literal notranslate"><span class="pre">end_roll</span></code> sample this motion: each placement then starts at its
+position, line of sight and roll and ends at its end position, end line of
+sight and end roll, and is sampled at <code class="docutils literal notranslate"><span class="pre">samples</span></code> evenly spaced
+sub-placements, its start and end included.  The position moves along the
+straight line between the start and the end, and the attitude of the
+instrument, its boresight and its roll about it, turns at a constant rate
+about one axis from the start to the end, the shortest such rotation, both in
+Cartesian coordinates, so a motion across a pole is as any other.  An empty
+<code class="docutils literal notranslate"><span class="pre">end_pos</span></code>, <code class="docutils literal notranslate"><span class="pre">end_los</span></code> or <code class="docutils literal notranslate"><span class="pre">end_roll</span></code> keeps the start’s for the end.  The
+observation element of a placement is the mean of those of its sub-placements,
+so the meta keeps one placement each.  The interpolation is meant for short
+motions, such as during an integration time of a few seconds.</p>
+<p><a class="reference internal" href="pyarts3.arts.SensorBuilder.html#pyarts3.arts.SensorBuilder.cross_track" title="pyarts3.arts.SensorBuilder.cross_track"><code class="xref py py-meth docutils literal notranslate"><span class="pre">cross_track()</span></code></a> places a cross-track scanner.
+Each position has a heading, its flight direction in degrees clockwise from
+north, and scans the same signed scan angles across that direction.  A scan
+angle <span class="math notranslate nohighlight">\(s\)</span> is the nadir angle of the boresight, positive to the right of
+the flight direction, so the bore line of sight is
+<span class="math notranslate nohighlight">\([180 - |s|, \mathrm{heading} + 90]\)</span> for <span class="math notranslate nohighlight">\(s \geq 0\)</span> and
+<span class="math notranslate nohighlight">\([180 - |s|, \mathrm{heading} - 90]\)</span> for <span class="math notranslate nohighlight">\(s &lt; 0\)</span>.  Each channel’s
+polarization is taken at <span class="math notranslate nohighlight">\(s\)</span>.  Each position and scan angle is one
+placement, ordered by position and then scan angle.  The antenna must have one
+pixel.</p>
+<p>All the elements of the sensor share its frequency grid and its lines of
+sight, so each line of sight is simulated once over the frequencies of all
+channels, see <a class="reference internal" href="user.sensors.html#sec-sensor-description"><span class="std std-ref">Sensor description</span></a>.</p>
+</section>
+<section id="saving-and-loading">
+<h2>Saving and loading<a class="headerlink" href="#saving-and-loading" title="Link to this heading"></a></h2>
+<p>A builder is saved with <code class="docutils literal notranslate"><span class="pre">savexml</span></code> and loaded with
+<a class="reference internal" href="pyarts3.arts.SensorBuilder.html#pyarts3.arts.SensorBuilder.fromxml" title="pyarts3.arts.SensorBuilder.fromxml"><code class="xref py py-meth docutils literal notranslate"><span class="pre">fromxml()</span></code></a> or <a class="reference internal" href="pyarts3.xml.html#pyarts3.xml.load" title="pyarts3.xml.load"><code class="xref py py-func docutils literal notranslate"><span class="pre">pyarts3.xml.load()</span></code></a>.  The
+file holds the channels with their response pieces and polarization, and the
+antenna pattern with its kind and parameters.  It does not hold any geometry.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="user.sensors.html" class="btn btn-neutral float-left" title="Sensor description" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="user.oem.html" class="btn btn-neutral float-right" title="Configuring an optimal-estimation retrieval" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright The ARTS Developers.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

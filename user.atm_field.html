@@ -68,12 +68,16 @@
 <li class="toctree-l4"><a class="reference internal" href="#data-types">Data types</a></li>
 </ul>
 </li>
+<li class="toctree-l3"><a class="reference internal" href="#the-spectral-atmospheric-field">The spectral atmospheric field</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="user.surf_field.html">The surface and planet</a></li>
 <li class="toctree-l2"><a class="reference internal" href="user.subsurf_field.html">The subsurface</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user.scattering_species.html">Scattering species</a></li>
 <li class="toctree-l2"><a class="reference internal" href="user.sensors.html">Sensor description</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user.sensor_builder.html">Building a sensor</a></li>
 <li class="toctree-l2"><a class="reference internal" href="user.oem.html">Configuring an optimal-estimation retrieval</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user.lbl.html">Line-by-line interfaces</a></li>
 <li class="toctree-l2"><a class="reference internal" href="user.tmatrix.html">T-matrix interface</a></li>
 <li class="toctree-l2"><a class="reference internal" href="user.heating.html">Radiative heating rates</a></li>
 <li class="toctree-l2"><a class="reference internal" href="user.physical_grids.html">Physical grids</a></li>
@@ -193,9 +197,12 @@ An atmospheric point is represented by an instance of <a class="reference intern
 <li><p><code class="docutils literal notranslate"><span class="pre">atm_point.temperature</span></code>: The local <a class="reference internal" href="pyarts3.arts.AtmPoint.html#pyarts3.arts.AtmPoint.temperature" title="pyarts3.arts.AtmPoint.temperature"><code class="xref py py-attr docutils literal notranslate"><span class="pre">temperature</span></code></a> [K] as a <a class="reference external" href="https://docs.python.org/3.11/library/functions.html#float" title="(in Python v3.11)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">atm_point.mag</span></code>: The local magnetic field (<a class="reference internal" href="pyarts3.arts.AtmPoint.html#pyarts3.arts.AtmPoint.mag" title="pyarts3.arts.AtmPoint.mag"><code class="xref py py-attr docutils literal notranslate"><span class="pre">mag</span></code></a>) as a <a class="reference internal" href="pyarts3.arts.Vector3.html#pyarts3.arts.Vector3" title="pyarts3.arts.Vector3"><code class="xref py py-class docutils literal notranslate"><span class="pre">Vector3</span></code></a> [T].</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">atm_point.wind</span></code>: The local wind field (<a class="reference internal" href="pyarts3.arts.AtmPoint.html#pyarts3.arts.AtmPoint.wind" title="pyarts3.arts.AtmPoint.wind"><code class="xref py py-attr docutils literal notranslate"><span class="pre">wind</span></code></a>) as a <a class="reference internal" href="pyarts3.arts.Vector3.html#pyarts3.arts.Vector3" title="pyarts3.arts.Vector3"><code class="xref py py-class docutils literal notranslate"><span class="pre">Vector3</span></code></a> [m/s].</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">atm_point.rot_u</span></code>: The local eastward speed of the rotation of the planet (<a class="reference internal" href="pyarts3.arts.AtmPoint.html#pyarts3.arts.AtmPoint.rot_u" title="pyarts3.arts.AtmPoint.rot_u"><code class="xref py py-attr docutils literal notranslate"><span class="pre">rot_u</span></code></a>) as a <a class="reference external" href="https://docs.python.org/3.11/library/functions.html#float" title="(in Python v3.11)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a> [m/s].
+It is kept apart from the wind, which is relative to the rotating planet, and the two are added together for the Doppler shift.
+See <a class="reference internal" href="pyarts3.workspace.Workspace.atm_fieldRigidPlanetRotation.html#pyarts3.workspace.Workspace.atm_fieldRigidPlanetRotation" title="pyarts3.workspace.Workspace.atm_fieldRigidPlanetRotation"><code class="xref py py-func docutils literal notranslate"><span class="pre">atm_fieldRigidPlanetRotation()</span></code></a>.</p></li>
 </ul>
 <p>Shorthand graph for <code class="docutils literal notranslate"><span class="pre">atm_point</span></code>:</p>
-<div class="graphviz"><object data="_images/graphviz-2ff6de888cf8bac252f4e3724d9030ee47dfcf05.svg" type="image/svg+xml" class="graphviz">
+<div class="graphviz"><object data="_images/graphviz-05cb0c0b25b3f308168bd0e6a646d4bbb6567ca5.svg" type="image/svg+xml" class="graphviz">
 <p class="warning">digraph g {
   bgcolor=&quot;#00000000&quot;;
   rankdir = &quot;TD&quot;;
@@ -207,6 +214,7 @@ An atmospheric point is represented by an instance of <a class="reference intern
   &quot;temperature&quot; [ label = &quot;atm_point.temperature&quot; shape = &quot;ellipse&quot; ];
   &quot;mag&quot; [ label = &quot;atm_point.mag&quot; shape = &quot;ellipse&quot; ];
   &quot;wind&quot; [ label = &quot;atm_point.wind&quot; shape = &quot;ellipse&quot; ];
+  &quot;rot_u&quot; [ label = &quot;atm_point.rot_u&quot; shape = &quot;ellipse&quot; ];
   &quot;float&quot; [ label = &quot;float&quot; ];
   &quot;Vector3&quot; [ label = &quot;Vector3&quot; ];
   &quot;Named data&quot; -&gt; &quot;Access Operator&quot; [ arrowhead = &quot;none&quot; ];
@@ -214,9 +222,11 @@ An atmospheric point is represented by an instance of <a class="reference intern
   &quot;Named data&quot; -&gt; &quot;pressure&quot; [ arrowhead = &quot;none&quot; ];
   &quot;Named data&quot; -&gt; &quot;mag&quot; [ arrowhead = &quot;none&quot; ];
   &quot;Named data&quot; -&gt; &quot;wind&quot; [ arrowhead = &quot;none&quot; ];
+  &quot;Named data&quot; -&gt; &quot;rot_u&quot; [ arrowhead = &quot;none&quot; ];
   &quot;Access Operator&quot; -&gt; &quot;float&quot;;
   &quot;pressure&quot; -&gt; &quot;float&quot;;
   &quot;temperature&quot; -&gt; &quot;float&quot;;
+  &quot;rot_u&quot; -&gt; &quot;float&quot;;
   &quot;mag&quot; -&gt; &quot;Vector3&quot;;
   &quot;wind&quot; -&gt; &quot;Vector3&quot;;
 }</p></object></div>
@@ -236,7 +246,8 @@ Each type of key is meant to represent a different type of atmospheric data.
 The following types of keys are available:</p>
 <ul class="simple">
 <li><p><a class="reference internal" href="pyarts3.arts.AtmKey.html#pyarts3.arts.AtmKey" title="pyarts3.arts.AtmKey"><code class="xref py py-class docutils literal notranslate"><span class="pre">AtmKey</span></code></a>: Basic atmospheric data.
-Defines temperature [K], pressure [Pa], wind [m/s], and magnetic [T] components.</p></li>
+Defines temperature [K], pressure [Pa], wind [m/s], and magnetic [T] components,
+and the rotation of the planet [m/s].</p></li>
 <li><p><a class="reference internal" href="pyarts3.arts.SpeciesEnum.html#pyarts3.arts.SpeciesEnum" title="pyarts3.arts.SpeciesEnum"><code class="xref py py-class docutils literal notranslate"><span class="pre">SpeciesEnum</span></code></a>: Content of species.
 This most often means “volume mixing ratio” (VMR) but for historical reasons there are exceptions.
 VMRs need not sum up to 1 for practical reasons.</p></li>
@@ -251,7 +262,7 @@ These are the state distributions of energy levels of molecules required for non
 These are properties of the atmosphere that are relevant for scattering calculations.</p></li>
 </ul>
 <p>Shorthand graph for <code class="docutils literal notranslate"><span class="pre">key</span></code> of different types:</p>
-<div class="graphviz"><object data="_images/graphviz-af85187b9a07d84dd3139672a0f2c59d4d8ee639.svg" type="image/svg+xml" class="graphviz">
+<div class="graphviz"><object data="_images/graphviz-cb9359ba0cd376ca47deae2359494588e8904c92.svg" type="image/svg+xml" class="graphviz">
 <p class="warning">digraph g {
   bgcolor=&quot;#00000000&quot;;
   rankdir = &quot;TD&quot;;
@@ -263,7 +274,7 @@ These are properties of the atmosphere that are relevant for scattering calculat
   &quot;b2&quot; [ label = &quot;SpeciesIsotope&quot; shape = &quot;ellipse&quot; ];
   &quot;b3&quot; [ label = &quot;QuantumLevelIdentifier&quot; shape = &quot;ellipse&quot; ];
   &quot;b4&quot; [ label = &quot;ScatteringSpeciesProperty&quot; shape = &quot;ellipse&quot; ];
-  &quot;c0&quot; [ label = &quot;T, P, Mag, Wind&quot; ];
+  &quot;c0&quot; [ label = &quot;T, P, Mag, Wind, Rot&quot; ];
   &quot;c1&quot; [ label = &quot;VMR of O2, H2O, N2, CO2, ...&quot; ];
   &quot;c2&quot; [ label = &quot;Isotopologue ratios of O2-66, O2-67, H2O-161, H2O-162, ...&quot; ];
   &quot;c3&quot; [ label = &quot;Energy level distributions&quot; ];
@@ -505,6 +516,41 @@ and 3) we can know if these methods are safe for parallel execution, so we do no
 </div>
 </section>
 </section>
+</section>
+<section id="the-spectral-atmospheric-field">
+<h2>The spectral atmospheric field<a class="headerlink" href="#the-spectral-atmospheric-field" title="Link to this heading"></a></h2>
+<p>Some properties depend on frequency as well as position.  They are held in a field of their own,
+<a class="reference internal" href="pyarts3.arts.AtmSpectralField.html#pyarts3.arts.AtmSpectralField" title="pyarts3.arts.AtmSpectralField"><code class="xref py py-class docutils literal notranslate"><span class="pre">AtmSpectralField</span></code></a>, of which the workspace has <a class="reference internal" href="pyarts3.workspace.Workspace.atm_spectral_field.html#pyarts3.workspace.Workspace.atm_spectral_field" title="pyarts3.workspace.Workspace.atm_spectral_field"><code class="xref py py-attr docutils literal notranslate"><span class="pre">atm_spectral_field</span></code></a>.
+It maps names, <a class="reference internal" href="pyarts3.arts.AtmSpectralPropertyTag.html#pyarts3.arts.AtmSpectralPropertyTag" title="pyarts3.arts.AtmSpectralPropertyTag"><code class="xref py py-class docutils literal notranslate"><span class="pre">AtmSpectralPropertyTag</span></code></a>, to <a class="reference internal" href="pyarts3.arts.AtmSpectralData.html#pyarts3.arts.AtmSpectralData" title="pyarts3.arts.AtmSpectralData"><code class="xref py py-class docutils literal notranslate"><span class="pre">AtmSpectralData</span></code></a>.
+The names are free-form; the methods and models that use a property name it.
+The scattering species, for example, take their spectral properties from it, see <a class="reference internal" href="user.scattering_species.html"><span class="doc">Scattering species</span></a>.</p>
+<p>A property is one of these data types:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="pyarts3.arts.Numeric.html#pyarts3.arts.Numeric" title="pyarts3.arts.Numeric"><code class="xref py py-class docutils literal notranslate"><span class="pre">Numeric</span></code></a>: the same at all frequencies and positions.</p></li>
+<li><p><a class="reference internal" href="pyarts3.arts.SpectralGeodeticField4.html#pyarts3.arts.SpectralGeodeticField4" title="pyarts3.arts.SpectralGeodeticField4"><code class="xref py py-class docutils literal notranslate"><span class="pre">SpectralGeodeticField4</span></code></a>: data on grids of frequency [Hz], altitude, geodetic latitude, and longitude, in that order.
+It is interpolated linearly in all dimensions, or, with <code class="docutils literal notranslate"><span class="pre">log_interpolation</span></code>, its logarithm is.
+Outside a grid, the extrapolation of that side of that dimension applies
+(<code class="docutils literal notranslate"><span class="pre">frq_upp</span></code>, <code class="docutils literal notranslate"><span class="pre">frq_low</span></code>, <code class="docutils literal notranslate"><span class="pre">alt_upp</span></code>, <code class="docutils literal notranslate"><span class="pre">alt_low</span></code>, <code class="docutils literal notranslate"><span class="pre">lat_upp</span></code>, <code class="docutils literal notranslate"><span class="pre">lat_low</span></code>, <code class="docutils literal notranslate"><span class="pre">lon_upp</span></code> and <code class="docutils literal notranslate"><span class="pre">lon_low</span></code>); by default it is an error, except for grids of a single value, which are used as they are.</p></li>
+<li><p><a class="reference internal" href="pyarts3.arts.NumericQuaternaryOperator.html#pyarts3.arts.NumericQuaternaryOperator" title="pyarts3.arts.NumericQuaternaryOperator"><code class="xref py py-class docutils literal notranslate"><span class="pre">NumericQuaternaryOperator</span></code></a>: a function of frequency, altitude, geodetic latitude, and longitude.</p></li>
+</ul>
+<p>Called with a frequency grid and a position, <code class="docutils literal notranslate"><span class="pre">atm_spectral_field(freq_grid,</span> <span class="pre">alt,</span> <span class="pre">lat,</span> <span class="pre">lon)</span></code> gives a <a class="reference internal" href="pyarts3.arts.AtmSpectralPoint.html#pyarts3.arts.AtmSpectralPoint" title="pyarts3.arts.AtmSpectralPoint"><code class="xref py py-class docutils literal notranslate"><span class="pre">AtmSpectralPoint</span></code></a>:
+every property as a vector on the frequency grid.  Methods evaluate the field like this at each position they use,
+on the frequencies they compute.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pyarts3</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pyarts</span>
+
+<span class="n">atm_spectral_field</span> <span class="o">=</span> <span class="n">pyarts</span><span class="o">.</span><span class="n">arts</span><span class="o">.</span><span class="n">AtmSpectralField</span><span class="p">()</span>
+<span class="n">atm_spectral_field</span><span class="p">[</span><span class="s2">&quot;ice g&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="mf">0.5</span>
+<span class="n">atm_spectral_field</span><span class="p">[</span><span class="s2">&quot;ice extinction&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">pyarts</span><span class="o">.</span><span class="n">arts</span><span class="o">.</span><span class="n">SpectralGeodeticField4</span><span class="p">(</span>
+    <span class="n">data</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">((</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="mf">1e-4</span><span class="p">),</span>
+    <span class="n">grid_names</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;frequency&quot;</span><span class="p">,</span> <span class="s2">&quot;altitude&quot;</span><span class="p">,</span> <span class="s2">&quot;latitude&quot;</span><span class="p">,</span> <span class="s2">&quot;longitude&quot;</span><span class="p">],</span>
+    <span class="n">grids</span><span class="o">=</span><span class="p">[[</span><span class="mf">89e9</span><span class="p">,</span> <span class="mf">183e9</span><span class="p">],</span> <span class="p">[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">5e3</span><span class="p">,</span> <span class="mf">10e3</span><span class="p">],</span> <span class="p">[</span><span class="mf">0.0</span><span class="p">],</span> <span class="p">[</span><span class="mf">0.0</span><span class="p">]],</span>
+<span class="p">)</span>
+<span class="n">atm_spectral_point</span> <span class="o">=</span> <span class="n">atm_spectral_field</span><span class="p">([</span><span class="mf">89e9</span><span class="p">,</span> <span class="mf">183e9</span><span class="p">],</span> <span class="mf">2e3</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span>
+<span class="n">atm_spectral_point</span><span class="p">[</span><span class="s2">&quot;ice extinction&quot;</span><span class="p">]</span>  <span class="c1"># [1e-4, 1e-4]</span>
+</pre></div>
+</div>
+<p>Properties of the spectral field can be retrieved, see <a class="reference internal" href="user.oem.html"><span class="doc">Configuring an optimal-estimation retrieval</span></a>.</p>
 </section>
 </section>
 

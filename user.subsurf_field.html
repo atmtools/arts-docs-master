@@ -30,7 +30,7 @@
     <link rel="author" title="About these documents" href="about.html" />
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="Sensor description" href="user.sensors.html" />
+    <link rel="next" title="Scattering species" href="user.scattering_species.html" />
     <link rel="prev" title="The surface and planet" href="user.surf_field.html" /> 
 </head>
 
@@ -70,10 +70,14 @@
 <li class="toctree-l4"><a class="reference internal" href="#data-types">Data types</a></li>
 </ul>
 </li>
+<li class="toctree-l3"><a class="reference internal" href="#the-spectral-subsurface-field">The spectral subsurface field</a></li>
 </ul>
 </li>
+<li class="toctree-l2"><a class="reference internal" href="user.scattering_species.html">Scattering species</a></li>
 <li class="toctree-l2"><a class="reference internal" href="user.sensors.html">Sensor description</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user.sensor_builder.html">Building a sensor</a></li>
 <li class="toctree-l2"><a class="reference internal" href="user.oem.html">Configuring an optimal-estimation retrieval</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user.lbl.html">Line-by-line interfaces</a></li>
 <li class="toctree-l2"><a class="reference internal" href="user.tmatrix.html">T-matrix interface</a></li>
 <li class="toctree-l2"><a class="reference internal" href="user.heating.html">Radiative heating rates</a></li>
 <li class="toctree-l2"><a class="reference internal" href="user.physical_grids.html">Physical grids</a></li>
@@ -118,7 +122,8 @@
              
   <section id="the-subsurface">
 <span id="sec-subsurface-field"></span><h1>The subsurface<a class="headerlink" href="#the-subsurface" title="Link to this heading"></a></h1>
-<p>The subsurface of ARTS is always fully 3D with coordinates of altitude, geodetic latitude, and longitude.</p>
+<p>The subsurface of ARTS is always fully 3D with coordinates of altitude, geodetic latitude, and longitude.
+The altitude is relative to the local surface: it is 0 at the elevation of the surface field and negative below it.</p>
 <p>The subsurface in ARTS is represented by three key components:
 the subsurface field, the subsurface field data, and the subsurface point.</p>
 <p>The subsurface field contains all physical data of the entire subsurface.
@@ -150,7 +155,7 @@ Use at own risk.</p>
 <p>The subsurface field holds a collection of subsurface field data, <a class="reference internal" href="pyarts3.arts.SubsurfaceData.html#pyarts3.arts.SubsurfaceData" title="pyarts3.arts.SubsurfaceData"><code class="xref py py-class docutils literal notranslate"><span class="pre">SubsurfaceData</span></code></a>,
 that can be accessed and modified through a <a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#dict" title="(in Python v3.11)"><code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code></a>-like interface.
 A subsurface field has a minimum altitude, <a class="reference internal" href="pyarts3.arts.SubsurfaceField.html#pyarts3.arts.SubsurfaceField.bottom_depth" title="pyarts3.arts.SubsurfaceField.bottom_depth"><code class="xref py py-attr docutils literal notranslate"><span class="pre">bottom_depth</span></code></a>, below which it is considered undefined.
-It has no maximum altitude, instead relying on an external ellipsoid and elevation field to define the surface of the planet above it.
+It has no maximum altitude: its top is the surface of the planet, which an external ellipsoid and elevation field define.
 The ellipsoid and the elevation field are (often) part of the <a class="reference internal" href="pyarts3.arts.SurfaceField.html#pyarts3.arts.SurfaceField" title="pyarts3.arts.SurfaceField"><code class="xref py py-class docutils literal notranslate"><span class="pre">SurfaceField</span></code></a> class
 and are described in <a class="reference internal" href="user.surf_field.html#sec-surface-field"><span class="std std-ref">The surface and planet</span></a>.
 The subsurface field can be called as if it were a function taking altitude, geodetic latitude, and longitude
@@ -438,6 +443,36 @@ If you want to pass in a custom class all you need is to define <code class="doc
 </section>
 </section>
 </section>
+<section id="the-spectral-subsurface-field">
+<h2>The spectral subsurface field<a class="headerlink" href="#the-spectral-subsurface-field" title="Link to this heading"></a></h2>
+<p>Some properties depend on frequency as well as position.  They are held in a field of their own,
+<a class="reference internal" href="pyarts3.arts.SubsurfaceSpectralField.html#pyarts3.arts.SubsurfaceSpectralField" title="pyarts3.arts.SubsurfaceSpectralField"><code class="xref py py-class docutils literal notranslate"><span class="pre">SubsurfaceSpectralField</span></code></a>, of which the workspace has <a class="reference internal" href="pyarts3.workspace.Workspace.subsurf_spectral_field.html#pyarts3.workspace.Workspace.subsurf_spectral_field" title="pyarts3.workspace.Workspace.subsurf_spectral_field"><code class="xref py py-attr docutils literal notranslate"><span class="pre">subsurf_spectral_field</span></code></a>.
+It maps names, <a class="reference internal" href="pyarts3.arts.SubsurfaceSpectralPropertyTag.html#pyarts3.arts.SubsurfaceSpectralPropertyTag" title="pyarts3.arts.SubsurfaceSpectralPropertyTag"><code class="xref py py-class docutils literal notranslate"><span class="pre">SubsurfaceSpectralPropertyTag</span></code></a>, to <a class="reference internal" href="pyarts3.arts.SubsurfaceSpectralData.html#pyarts3.arts.SubsurfaceSpectralData" title="pyarts3.arts.SubsurfaceSpectralData"><code class="xref py py-class docutils literal notranslate"><span class="pre">SubsurfaceSpectralData</span></code></a>.
+The names are free-form; the methods and models that use a property name it.
+Its altitude is that of the subsurface field, relative to the local surface.</p>
+<p>A property is one of these data types:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="pyarts3.arts.Numeric.html#pyarts3.arts.Numeric" title="pyarts3.arts.Numeric"><code class="xref py py-class docutils literal notranslate"><span class="pre">Numeric</span></code></a>: the same at all frequencies and positions.</p></li>
+<li><p><a class="reference internal" href="pyarts3.arts.SpectralGeodeticField4.html#pyarts3.arts.SpectralGeodeticField4" title="pyarts3.arts.SpectralGeodeticField4"><code class="xref py py-class docutils literal notranslate"><span class="pre">SpectralGeodeticField4</span></code></a>: data on grids of frequency [Hz], altitude, geodetic latitude, and longitude, in that order.
+It is interpolated linearly in all dimensions, or, with <code class="docutils literal notranslate"><span class="pre">log_interpolation</span></code>, its logarithm is.
+Outside a grid, the extrapolation of that side of that dimension applies
+(<code class="docutils literal notranslate"><span class="pre">frq_upp</span></code>, <code class="docutils literal notranslate"><span class="pre">frq_low</span></code>, <code class="docutils literal notranslate"><span class="pre">alt_upp</span></code>, <code class="docutils literal notranslate"><span class="pre">alt_low</span></code>, <code class="docutils literal notranslate"><span class="pre">lat_upp</span></code>, <code class="docutils literal notranslate"><span class="pre">lat_low</span></code>, <code class="docutils literal notranslate"><span class="pre">lon_upp</span></code> and <code class="docutils literal notranslate"><span class="pre">lon_low</span></code>); by default it is an error, except for grids of a single value, which are used as they are.</p></li>
+<li><p><a class="reference internal" href="pyarts3.arts.NumericQuaternaryOperator.html#pyarts3.arts.NumericQuaternaryOperator" title="pyarts3.arts.NumericQuaternaryOperator"><code class="xref py py-class docutils literal notranslate"><span class="pre">NumericQuaternaryOperator</span></code></a>: a function of frequency, altitude, geodetic latitude, and longitude.</p></li>
+</ul>
+<p>Called with a frequency grid and a position, <code class="docutils literal notranslate"><span class="pre">subsurf_spectral_field(freq_grid,</span> <span class="pre">alt,</span> <span class="pre">lat,</span> <span class="pre">lon)</span></code> gives a <a class="reference internal" href="pyarts3.arts.SubsurfaceSpectralPoint.html#pyarts3.arts.SubsurfaceSpectralPoint" title="pyarts3.arts.SubsurfaceSpectralPoint"><code class="xref py py-class docutils literal notranslate"><span class="pre">SubsurfaceSpectralPoint</span></code></a>:
+every property as a vector on the frequency grid.  Methods evaluate the field like this at each position they use,
+on the frequencies they compute.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">pyarts3</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pyarts</span>
+
+<span class="n">subsurf_spectral_field</span> <span class="o">=</span> <span class="n">pyarts</span><span class="o">.</span><span class="n">arts</span><span class="o">.</span><span class="n">SubsurfaceSpectralField</span><span class="p">()</span>
+<span class="n">subsurf_spectral_field</span><span class="p">[</span><span class="s2">&quot;refractive index&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="mf">1.7</span>
+<span class="n">subsurf_spectral_field</span><span class="p">[</span><span class="s2">&quot;loss tangent&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">f</span><span class="p">,</span> <span class="n">alt</span><span class="p">,</span> <span class="n">lat</span><span class="p">,</span> <span class="n">lon</span><span class="p">:</span> <span class="mf">0.008</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">alt</span><span class="p">)</span>
+<span class="n">subsurf_spectral_point</span> <span class="o">=</span> <span class="n">subsurf_spectral_field</span><span class="p">([</span><span class="mf">280e9</span><span class="p">,</span> <span class="mf">490e9</span><span class="p">],</span> <span class="o">-</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span>
+<span class="n">subsurf_spectral_point</span><span class="p">[</span><span class="s2">&quot;loss tangent&quot;</span><span class="p">]</span>  <span class="c1"># [0.012, 0.012]</span>
+</pre></div>
+</div>
+<p>Properties of the spectral field can be retrieved, see <a class="reference internal" href="user.oem.html"><span class="doc">Configuring an optimal-estimation retrieval</span></a>.</p>
+</section>
 </section>
 
 
@@ -445,7 +480,7 @@ If you want to pass in a custom class all you need is to define <code class="doc
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
         <a href="user.surf_field.html" class="btn btn-neutral float-left" title="The surface and planet" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="user.sensors.html" class="btn btn-neutral float-right" title="Sensor description" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="user.scattering_species.html" class="btn btn-neutral float-right" title="Scattering species" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

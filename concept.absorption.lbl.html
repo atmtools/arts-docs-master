@@ -64,8 +64,11 @@
 <li class="toctree-l2"><a class="reference internal" href="user.atm_field.html">The atmosphere</a></li>
 <li class="toctree-l2"><a class="reference internal" href="user.surf_field.html">The surface and planet</a></li>
 <li class="toctree-l2"><a class="reference internal" href="user.subsurf_field.html">The subsurface</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user.scattering_species.html">Scattering species</a></li>
 <li class="toctree-l2"><a class="reference internal" href="user.sensors.html">Sensor description</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user.sensor_builder.html">Building a sensor</a></li>
 <li class="toctree-l2"><a class="reference internal" href="user.oem.html">Configuring an optimal-estimation retrieval</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user.lbl.html">Line-by-line interfaces</a></li>
 <li class="toctree-l2"><a class="reference internal" href="user.tmatrix.html">T-matrix interface</a></li>
 <li class="toctree-l2"><a class="reference internal" href="user.heating.html">Radiative heating rates</a></li>
 <li class="toctree-l2"><a class="reference internal" href="user.physical_grids.html">Physical grids</a></li>
@@ -80,8 +83,11 @@
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="concept.radiative_transfer.html">Radiative Transfer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="concept.polarization.html">Polarization geometry</a></li>
 <li class="toctree-l3"><a class="reference internal" href="concept.tmatrix.html">T-matrix particle scattering</a></li>
 <li class="toctree-l3"><a class="reference internal" href="concept.disort.html">DISORT and VDISORT core solvers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="concept.rt3.html">RT3 polarized doubling-adding solver</a></li>
+<li class="toctree-l3"><a class="reference internal" href="concept.rt4.html">RT4 polarized doubling-adding solver</a></li>
 <li class="toctree-l3"><a class="reference internal" href="concept.heating.html">Radiative heating rates</a></li>
 <li class="toctree-l3"><a class="reference internal" href="concept.oem.html">Optimal estimation</a></li>
 </ul>
@@ -136,7 +142,7 @@ in the atmosphere.</p>
 <li><p>With Zeeman effect</p></li>
 </ul>
 </li>
-<li><p><a class="reference internal" href="#lbl-ecs"><span class="std std-ref">Line-mixing using Error-corrected Sudden</span></a>,
+<li><p><a class="reference internal" href="#lbl-ecs"><span class="std std-ref">Line-mixing using Energy-Corrected Sudden</span></a>,
 where the absorption lines of similar energies of a molecule
 are mixed together.</p></li>
 </ul>
@@ -162,7 +168,7 @@ it introduces to the propagation matrix summation.</p>
 <p>and from this the full matrix is</p>
 <div class="math notranslate nohighlight">
 \[\begin{split}\mathbf{K}_{lbl} = \left[ \begin{array}{llll} K_{A, lbl}&amp;0&amp;0&amp;0\\ 0&amp;K_{A, lbl}&amp;0&amp;0\\0&amp;0&amp;K_{A, lbl}&amp;0\\0&amp;0&amp;0&amp;K_{A, lbl} \end{array} \right],\end{split}\]</div>
-<p>where <span class="math notranslate nohighlight">\(i\)</span> is the pseudo-index of the absorption line and <code class="docutils literal notranslate"><span class="pre">lbl</span></code> is the pseudo-index of the plain line-by-line absorption for the sake of <a class="reference internal" href="concept.absorption.html#eq-prop-mat-sumup"><span class="std std-ref">summing up absorption</span></a>.</p>
+<p>where <span class="math notranslate nohighlight">\(i\)</span> is the pseudo-index of the absorption line and <span class="math notranslate nohighlight">\(\mathrm{lbl}\)</span> is the pseudo-index of the plain line-by-line absorption for the sake of <a class="reference internal" href="concept.absorption.html#eq-prop-mat-sumup"><span class="std std-ref">summing up absorption</span></a>.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>Plain line-by-line absorption only contribute towards the diagonal of the <a class="reference internal" href="concept.absorption.html#prop-mat"><span class="std std-ref">propagation matrix</span></a>.</p>
@@ -221,7 +227,7 @@ By convention, the line shape is normalized to have an integral of 1.</p>
 \[F = \frac{1 + G_{lm} - iY_{lm}}{\sqrt{\pi}G_D} w(z),\]</div>
 <p>where</p>
 <div class="math notranslate nohighlight">
-\[z = \frac{\nu - \nu_0 - \Delta\nu_{lm} - \Delta_nu_Z - \Delta\nu_{P,0} + iG_{P,0}}{G_D},\]</div>
+\[z = \frac{\nu - \nu_0 - \Delta\nu_{lm} - \Delta\nu_{Z} - \Delta\nu_{P,0} + iG_{P,0}}{G_D},\]</div>
 <p>where</p>
 <table class="docutils align-default">
 <thead>
@@ -291,7 +297,7 @@ The scaled Doppler broadening half width half maximum is given by</p>
 <p>The factor 2000 is to convert to SI units.</p>
 <p>The Faddeeva function is in ARTS
 computed using the MIT-licensed <a class="reference external" href="http://ab-initio.mit.edu/faddeeva/">Faddeeva package</a>,
-which is based in large parts on the work by <span id="id1">Zaghloul and Ali [<a class="reference internal" href="bibliography.html#id181" title="Mofreh R. Zaghloul and Ahmed N. Ali. Algorithm 916: computing the Faddeyeva and Voigt functions. ACM Trans. Math. Softw., 38(2):15:1–15:22, January 2012. URL: http://doi.acm.org/10.1145/2049673.2049679, doi:10.1145/2049673.2049679.">42</a>]</span>.</p>
+which is based in large parts on the work by <span id="id1">Zaghloul and Ali [<a class="reference internal" href="bibliography.html#id184" title="Mofreh R. Zaghloul and Ahmed N. Ali. Algorithm 916: computing the Faddeyeva and Voigt functions. ACM Trans. Math. Softw., 38(2):15:1–15:22, January 2012. URL: http://doi.acm.org/10.1145/2049673.2049679, doi:10.1145/2049673.2049679.">48</a>]</span>.</p>
 <p>The Zeeman line-shift is derived from the magnetic field strength and the magnetic quantum number of the transition.
 A linear Zeeman effect is assumed such that</p>
 <div class="math notranslate nohighlight">
@@ -300,7 +306,7 @@ A linear Zeeman effect is assumed such that</p>
 <span class="math notranslate nohighlight">\(M_l\)</span> and <span class="math notranslate nohighlight">\(M_u\)</span> are the projection of the lower and upper states, respectively,
 of the angular momentum quantum number on the magnetic field, and <span class="math notranslate nohighlight">\(g_{l,z}\)</span>
 and <span class="math notranslate nohighlight">\(g_{u,z}\)</span> are the lower and upper state Landé g-factors, respectively.
-The latter are generally computed ahead of time, e.g., as by <span id="id2">Larsson and Lankhaar [<a class="reference internal" href="bibliography.html#id95" title="R. Larsson and B. Lankhaar. Zeeman effect splitting coefficients for ClO, OH and NO in some earth atmosphere applications. Journal of Quantitative Spectroscopy and Radiative Transfer, 224:107050, 2020. doi:10.1016/j.jqsrt.2020.107050.">14</a>], Larsson <em>et al.</em> [<a class="reference internal" href="bibliography.html#id94" title="R. Larsson, B. Lankhaar, and P. Eriksson. Updated Zeeman effect splitting coefficients for molecular oxygen in planetary applications. Journal of Quantitative Spectroscopy and Radiative Transfer, 224:432–438, 2019. doi:10.1016/j.jqsrt.2018.12.004.">15</a>]</span>.</p>
+The latter are generally computed ahead of time, e.g., as by <span id="id2">Larsson and Lankhaar [<a class="reference internal" href="bibliography.html#id95" title="R. Larsson and B. Lankhaar. Zeeman effect splitting coefficients for ClO, OH and NO in some earth atmosphere applications. Journal of Quantitative Spectroscopy and Radiative Transfer, 224:107050, 2020. doi:10.1016/j.jqsrt.2020.107050.">19</a>], Larsson <em>et al.</em> [<a class="reference internal" href="bibliography.html#id94" title="R. Larsson, B. Lankhaar, and P. Eriksson. Updated Zeeman effect splitting coefficients for molecular oxygen in planetary applications. Journal of Quantitative Spectroscopy and Radiative Transfer, 224:432–438, 2019. doi:10.1016/j.jqsrt.2018.12.004.">20</a>]</span>.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>It is important to not confuse the line-mixing parameters used here with full line mixing as described below.
@@ -533,80 +539,97 @@ for <span class="math notranslate nohighlight">\(\sigma_-\)</span>, <span class=
 <span class="math notranslate nohighlight">\(f(\Delta M)\)</span> is the 0.75 for <span class="math notranslate nohighlight">\(\sigma_\pm\)</span> and 1.5 for <span class="math notranslate nohighlight">\(\pi\)</span>,
 and <span class="math notranslate nohighlight">\(J_l\)</span> and <span class="math notranslate nohighlight">\(J_u\)</span> are the lower and upper total angular rotational momentum quantum number.
 The <span class="math notranslate nohighlight">\((:::)\)</span> construct is the Wigner 3-j symbol.
-It can be <a class="reference external" href="https://fy.chalmers.se/subatom/wigxjpf/">computed using software</a> such as that by <span id="id3">Johansson and Forssén [<a class="reference internal" href="bibliography.html#id190" title="H. Johansson and C. Forssén. Fast and accurate evaluation of Wigner 3j, 6j, and 9j symbols using prime factorization and multiword integer arithmetic. SIAM Journal on Scientific Computing, 38(1):A376-A384, 2016. URL: https://doi.org/10.1137/15M1021908, arXiv:https://doi.org/10.1137/15M1021908, doi:10.1137/15M1021908.">12</a>]</span>.</p>
+It can be <a class="reference external" href="https://fy.chalmers.se/subatom/wigxjpf/">computed using software</a> such as that by <span id="id3">Johansson and Forssén [<a class="reference internal" href="bibliography.html#id193" title="H. Johansson and C. Forssén. Fast and accurate evaluation of Wigner 3j, 6j, and 9j symbols using prime factorization and multiword integer arithmetic. SIAM Journal on Scientific Computing, 38(1):A376-A384, 2016. URL: https://doi.org/10.1137/15M1021908, arXiv:https://doi.org/10.1137/15M1021908, doi:10.1137/15M1021908.">17</a>]</span>.</p>
 </section>
 </section>
 </section>
-<section id="line-mixing-using-error-corrected-sudden">
-<span id="lbl-ecs"></span><h2>Line-mixing using Error-corrected Sudden<a class="headerlink" href="#line-mixing-using-error-corrected-sudden" title="Link to this heading"></a></h2>
+<section id="line-mixing-using-energy-corrected-sudden">
+<span id="lbl-ecs"></span><h2>Line-mixing using Energy-Corrected Sudden<a class="headerlink" href="#line-mixing-using-energy-corrected-sudden" title="Link to this heading"></a></h2>
 <p>When the atmosphere is at sufficient pressure, collisions occur frequently enough that
 absorption lines of a vibrational-rotational band can no longer be treated
 independently.  Molecules undergoing collisions may exchange rotational angular
 momentum, transferring population between rotational levels.  At intermediate
 pressures this introduces off-diagonal couplings between lines in a spectral band,
-leading to the phenomenon of <em>line mixing</em>.  At high pressures the lines collapse
-towards a pressure-broadened Q-branch.</p>
-<p>The Error-corrected Sudden (ECS) approximation provides a rigorous, quantum-mechanical
+leading to the phenomenon of <em>line mixing</em>.  This redistributes absorption across
+the band and can strongly change its shape.</p>
+<p>The Energy-Corrected Sudden (ECS) approximation provides a semi-empirical
 framework for computing this mixing.  The “Sudden” part refers to the
 Infinite-Order-Sudden (IOS) approximation, in which the collision time is assumed short
-compared with the rotational period.  The “Error-corrected” part refers to the
-subsequent rescaling of the relaxation matrix elements to satisfy the first-order
-optical sum rule exactly, removing a systematic bias that arises from the sudden
-approximation.</p>
+compared with the rotational period.  The energy correction introduces an
+adiabatic factor accounting for a finite collision duration.  The additional
+sum-rule rescaling used below is a separate step; it does not make the model exact.</p>
 <section id="ecs-line-shape">
 <span id="lbl-ecs-lineshape"></span><h3>ECS Line Shape<a class="headerlink" href="#ecs-line-shape" title="Link to this heading"></a></h3>
 <p>For a band of <span class="math notranslate nohighlight">\(n\)</span> interacting absorption lines, the ECS complex absorption shape
 for a single broadening species (see <a class="reference internal" href="#lbl-ecs-multispecies"><span class="std std-ref">Multiple Broadening Species</span></a> for the full
-expression) is written in terms of the complex relaxation matrix <span class="math notranslate nohighlight">\(\mathbf{W}\)</span> as</p>
+expression) is written in terms of the complex relaxation matrix
+<span class="math notranslate nohighlight">\(\mathbf{W}\)</span> of <a class="reference internal" href="#lbl-ecs-relaxmat"><span class="std std-ref">Relaxation Matrix</span></a> as</p>
 <div class="math notranslate nohighlight">
-\[\chi(\nu) \propto \mathrm{Im}\left[\mathbf{d}^T \left(\nu \mathbf{I} - \mathbf{W}\right)^{-1} \mathbf{p}\, \mathbf{d}\right],\]</div>
-<p>where <span class="math notranslate nohighlight">\(\mathbf{d}\)</span> is the vector of reduced dipole matrix elements (one entry per
-line), <span class="math notranslate nohighlight">\(\mathbf{p}\)</span> is the diagonal matrix of lower-state thermal populations
-(<span class="math notranslate nohighlight">\(p_j = g_j\exp(-E_l^{(j)}/kT)/Q(T)\)</span>, the Boltzmann fractional population of
-the lower state of line <span class="math notranslate nohighlight">\(j\)</span>, following the <a class="reference internal" href="#lbl-lte"><span class="std std-ref">Local thermodynamic equilibrium</span></a> notation where
-<span class="math notranslate nohighlight">\(g_j\)</span> is the lower-state degeneracy and <span class="math notranslate nohighlight">\(Q(T)\)</span> the partition function),
-and <span class="math notranslate nohighlight">\(\mathbf{W}\)</span> is the full complex <span class="math notranslate nohighlight">\(n \times n\)</span> relaxation matrix whose
-diagonal and off-diagonal elements are described in <a class="reference internal" href="#lbl-ecs-relaxmat"><span class="std std-ref">Relaxation Matrix</span></a>.</p>
-<p>The relaxation matrix is diagonalised as <span class="math notranslate nohighlight">\(\mathbf{W} = \mathbf{V} \tilde{\boldsymbol{\nu}} \mathbf{V}^{-1}\)</span>,
+\[\chi(\nu) \propto \mathrm{Im}\left[\mathbf{d}^T \left(\nu \mathbf{I} - \mathbf{W}\right)^{-1} \mathbf{p}\, \mathbf{d}\right].\]</div>
+<p>The CO<sub>2</sub> and O<sub>2</sub> models use the diagonal weights
+<span class="math notranslate nohighlight">\(p_j=g_{u,j}\exp(-E_l^{(j)}/kT)/Q(T)\)</span> and signed amplitudes</p>
+<div class="math notranslate nohighlight">
+\[d_j = \mathrm{sgn}(d_{r,j})\,\frac{c}{2}
+      \sqrt{\frac{A_j}{2\pi\nu_{0,j}^3}}.\]</div>
+<p>Here <span class="math notranslate nohighlight">\(g_{u,j}\)</span> is the upper-state statistical weight, <span class="math notranslate nohighlight">\(A_j\)</span> the
+Einstein A coefficient, and <span class="math notranslate nohighlight">\(d_{r,j}\)</span> the angular reduced dipole used by
+the sum-rule correction.  The weights <span class="math notranslate nohighlight">\(p_j\)</span> therefore should not be
+interpreted as the total lower-state populations. A change of normalisation
+requires a consistent transformation of the amplitudes, weights, and angular
+kernels.</p>
+<p>The matrix is diagonalised as <span class="math notranslate nohighlight">\(\mathbf{W} = \mathbf{V} \tilde{\boldsymbol{\nu}} \mathbf{V}^{-1}\)</span>,
 where <span class="math notranslate nohighlight">\(\tilde{\boldsymbol{\nu}}\)</span> is the diagonal matrix of complex
 <em>equivalent line</em> positions.  Each equivalent line <span class="math notranslate nohighlight">\(k\)</span> has a complex
 frequency <span class="math notranslate nohighlight">\(\tilde{\nu}_k\)</span> (real part: position, imaginary part: pressure
 broadening) and a complex <em>equivalent strength</em> <span class="math notranslate nohighlight">\(\tilde{S}_k\)</span>.</p>
 <p>Explicitly, the equivalent strength for line <span class="math notranslate nohighlight">\(k\)</span> is</p>
 <div class="math notranslate nohighlight">
-\[\tilde{S}_k = \left(\sum_j d_j V_{jk}\right) \left(\sum_j p_j d_j V^{-1}_{kj}\right),\]</div>
-<p>and the ECS line shape function is</p>
+\[\tilde{S}_k = \left(\sum_j d_j V_{jk}\right) \left(\sum_j p_j d_j V^{-1}_{kj}\right).\]</div>
+<p>Equivalently, the second factor is <span class="math notranslate nohighlight">\(a_k\)</span>, where
+<span class="math notranslate nohighlight">\(\mathbf{V}\mathbf{a}=\mathbf{p}\mathbf{d}\)</span>. This representation requires
+a complete eigenvector basis; nonnegative damping is necessary for physical
+absorption profiles.</p>
+<p>The ECS line shape function is</p>
 <div class="math notranslate nohighlight">
-\[F_{ECS}(\nu) = \frac{\sqrt{\ln 2}}{\sqrt{\pi}} \sum_k \tilde{S}_k \frac{w(z_k)}{G_{D,k}},\]</div>
+\[F_{ECS}(\nu) = \frac{1}{\sqrt{\pi}} \sum_k \tilde{S}_k \frac{w(z_k)}{G_{D,k}},\]</div>
 <p>where <span class="math notranslate nohighlight">\(w\)</span> is the Faddeeva function and</p>
 <div class="math notranslate nohighlight">
-\[z_k = \frac{\left(\tilde{\nu}_k - \nu\right)\sqrt{\ln 2}}{G_{D,k}}, \qquad
+\[z_k = \frac{\tilde{\nu}_k - \nu}{G_{D,k}}, \qquad
 G_{D,k} = G_D^{fac} \cdot \mathrm{Re}\!\left[\tilde{\nu}_k\right],\]</div>
 <p>with the Doppler scale factor</p>
 <div class="math notranslate nohighlight">
 \[G_D^{fac} = \sqrt{\frac{2000 R T}{m c^2}},\]</div>
 <p>where <span class="math notranslate nohighlight">\(R\)</span> is the ideal gas constant in J mol<sup>-1</sup> K<sup>-1</sup>,
 <span class="math notranslate nohighlight">\(m\)</span> the molar mass in g mol<sup>-1</sup>, <span class="math notranslate nohighlight">\(c\)</span> the speed of light, and
-<span class="math notranslate nohighlight">\(T\)</span> the temperature (same symbols as in the plain LBL definition in
-<a class="reference internal" href="#lbl-line-shape"><span class="std std-ref">Line Shapes</span></a>).</p>
-<p>Note that <span class="math notranslate nohighlight">\(G_{D,k}\)</span> is formed by multiplying <span class="math notranslate nohighlight">\(G_D^{fac}\)</span> by
-<span class="math notranslate nohighlight">\(\mathrm{Re}[\tilde{\nu}_k]\)</span> — the real part of the <span class="math notranslate nohighlight">\(k\)</span>-th eigenvalue
-— rather than by any original line centre <span class="math notranslate nohighlight">\(\nu_{0,j}\)</span>.  This is necessary
-because eigenvalue decomposition does not in general return eigenvalues in the same
-order as the input lines, so there is no well-defined mapping from equivalent line
-<span class="math notranslate nohighlight">\(k\)</span> to a single physical line <span class="math notranslate nohighlight">\(j\)</span>.  Using <span class="math notranslate nohighlight">\(\mathrm{Re}[\tilde{\nu}_k]\)</span>
-keeps the Doppler width self-consistent with the actual position of each equivalent
-line.</p>
+<span class="math notranslate nohighlight">\(T\)</span> the temperature.  Here <span class="math notranslate nohighlight">\(G_{D,k}\)</span> is the Gaussian <span class="math notranslate nohighlight">\(1/e\)</span>
+half-width, as in <a class="reference internal" href="#lbl-line-shape"><span class="std std-ref">Line Shapes</span></a>, rather than its half-width at half-maximum.</p>
+<p>Assigning each equivalent line the Doppler width of
+<span class="math notranslate nohighlight">\(\mathrm{Re}[\tilde{\nu}_k]\)</span> is an approximation.  It recovers isolated
+Voigt profiles when coupling vanishes, but does not generally equal the velocity
+average of the coupled resolvent when the physical lines have different Doppler
+widths.  Diagonalising a collision matrix and averaging over velocities need not
+commute.  Bands spanning a wide frequency range require particular care.</p>
 <p>The contribution to the <a class="reference internal" href="concept.absorption.html#prop-mat"><span class="std std-ref">propagation matrix</span></a> from the entire band is
 then</p>
 <div class="math notranslate nohighlight">
 \[K_{A, ecs} = N \nu \left(1 - \exp\!\left(-\frac{h\nu}{kT}\right)\right) \mathrm{Re}\!\left[F_{ECS}(\nu)\right],\]</div>
 <p>where <span class="math notranslate nohighlight">\(N\)</span> is the total number density of the absorbing species.</p>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>Zeeman splitting within a band is not currently supported together with ECS
-line mixing.</p>
-</div>
+<section id="ecs-jacobians">
+<h4>ECS Jacobians<a class="headerlink" href="#ecs-jacobians" title="Link to this heading"></a></h4>
+<p>Derivatives of the absorption spectrum follow from the dependence of the
+collision matrix, optical populations, dipole amplitudes, and Doppler widths on
+the perturbed quantity. Temperature, pressure, composition, isotopic abundance,
+line frequencies, lower-state energies, Einstein coefficients, and collisional
+width and shift parameters can all contribute. A perturbation of a spectroscopic
+lower-state energy changes the optical population; the collision energies
+remain determined by the chosen rotational-state model unless that model is
+also perturbed.</p>
+<p>Derivatives of individual equivalent lines require resolved, distinct modes
+and a well-conditioned eigenvector basis. Degenerate modes require a coupled
+subspace treatment. Perturbations that leave the centered spectral operator
+fixed change the populations, amplitudes, or common frequency offset without
+changing its eigenvectors.</p>
+</section>
 </section>
 <section id="relaxation-matrix">
 <span id="lbl-ecs-relaxmat"></span><h3>Relaxation Matrix<a class="headerlink" href="#relaxation-matrix" title="Link to this heading"></a></h3>
@@ -622,14 +645,16 @@ pressure shift of line <span class="math notranslate nohighlight">\(i\)</span>.<
 <div class="math notranslate nohighlight">
 \[\mathrm{Im}\, W_{ii} = G_{P,0,i},\]</div>
 <p>where <span class="math notranslate nohighlight">\(G_{P,0,i}\)</span> is the pressure-broadening half-width half-maximum.</p>
-<p>The off-diagonal elements <span class="math notranslate nohighlight">\(W_{ij}\)</span> (<span class="math notranslate nohighlight">\(i \neq j\)</span>) encode the rate of
-transfer from line <span class="math notranslate nohighlight">\(j\)</span> to line <span class="math notranslate nohighlight">\(i\)</span> via collisions.  Their construction
-from the ECS basis rates is described below.</p>
+<p>The off-diagonal elements are purely imaginary.  Write
+<span class="math notranslate nohighlight">\(R_{ij}=\mathrm{Im}\,W_{ij}\)</span> for the real collisional coupling
+coefficients, where <span class="math notranslate nohighlight">\(j\)</span> is the state the collision transfers population
+from and <span class="math notranslate nohighlight">\(i\)</span> the state it transfers to. Their construction from the ECS
+basis rates is described below.</p>
 </section>
 <section id="ecs-basis-rates">
 <span id="lbl-ecs-rates"></span><h3>ECS Basis Rates<a class="headerlink" href="#ecs-basis-rates" title="Link to this heading"></a></h3>
-<p>The ECS approach introduces two species-dependent functions of the integer angular
-momentum transfer channel <span class="math notranslate nohighlight">\(L\)</span>:</p>
+<p>The CO<sub>2</sub> and O<sub>2</sub> ECS models introduce two species-dependent
+functions of the integer angular momentum transfer channel <span class="math notranslate nohighlight">\(L\)</span>:</p>
 <dl>
 <dt><strong>Basic rate</strong> <span class="math notranslate nohighlight">\(Q(L)\)</span>:</dt><dd><p>This encodes the intrinsic probability of a collision transferring <span class="math notranslate nohighlight">\(L\)</span> units of
 angular momentum.  Its temperature dependence is parameterised as</p>
@@ -637,7 +662,7 @@ angular momentum.  Its temperature dependence is parameterised as</p>
 \[Q(L, T) = s(T) \cdot \frac{e^{-\beta(T)\, E_L / kT}}{[L(L+1)]^{\lambda(T)}},\]</div>
 <p>where <span class="math notranslate nohighlight">\(E_L\)</span> is the rotational energy of level <span class="math notranslate nohighlight">\(L\)</span>,
 and <span class="math notranslate nohighlight">\(s(T)\)</span>, <span class="math notranslate nohighlight">\(\beta(T)\)</span>, and <span class="math notranslate nohighlight">\(\lambda(T)\)</span> are
-temperature-dependent model parameters stored per broadening species
+temperature-dependent model parameters specified per broadening species
 (see <a class="reference internal" href="#lbl-line-shape-params"><span class="std std-ref">Line Shape Parameters</span></a> for the available temperature dependence forms).</p>
 </dd>
 <dt><strong>Adiabatic factor</strong> <span class="math notranslate nohighlight">\(\Omega(L)\)</span>:</dt><dd><p>The IOS approximation becomes inaccurate when the rotational period approaches
@@ -659,167 +684,260 @@ mean relative thermal speed.</p>
 </section>
 <section id="off-diagonal-elements">
 <span id="lbl-ecs-offdiag"></span><h3>Off-diagonal Elements<a class="headerlink" href="#off-diagonal-elements" title="Link to this heading"></a></h3>
-<p>The off-diagonal elements of <span class="math notranslate nohighlight">\(\mathbf{W}\)</span> are computed species-by-species.
-All variants follow the formal IOS structure: they are written as a sum over
-even angular momentum transfer channels <span class="math notranslate nohighlight">\(L\)</span>, weighted by the ratio
+<p>The CO<sub>2</sub> and O<sub>2</sub> off-diagonal elements follow the formal IOS
+structure: both models are written as a sum over even angular momentum transfer
+channels <span class="math notranslate nohighlight">\(L\)</span>, weighted by the ratio
 <span class="math notranslate nohighlight">\(Q(L)/\Omega(L)\)</span> and by Wigner 3-j and 6-j coupling coefficients.
-After the IOS computation an error-correction (sum-rule rescaling) is applied
-(see <a class="reference internal" href="#lbl-ecs-sumrule"><span class="std std-ref">Sum-rule Correction</span></a>).</p>
-<p>Detailed balance is enforced throughout: the rate of transfer from a lower strength
-line <span class="math notranslate nohighlight">\(j\)</span> to a higher strength line <span class="math notranslate nohighlight">\(i\)</span> is obtained from the downward
-rate <span class="math notranslate nohighlight">\(W_{ij}\)</span> via</p>
+After the IOS computation a sum-rule rescaling is applied
+(see <a class="reference internal" href="#lbl-ecs-sumrule"><span class="std std-ref">CO2/O2 Sum-rule Correction</span></a>).</p>
+<p>For these two models, the reverse coupling is assigned using the following
+Boltzmann relation:</p>
 <div class="math notranslate nohighlight">
-\[W_{ji} = W_{ij} \exp\!\left(\frac{E_j - E_i}{kT}\right),\]</div>
+\[R_{ij} = R_{ji} \exp\!\left(\frac{E_j - E_i}{kT}\right),\]</div>
 <p>where <span class="math notranslate nohighlight">\(E_i\)</span> is the energy of the lower rotational state of line <span class="math notranslate nohighlight">\(i\)</span>
 (using the same <span class="math notranslate nohighlight">\(E_l\)</span> convention as in <a class="reference internal" href="#lbl-lte"><span class="std std-ref">Local thermodynamic equilibrium</span></a>).</p>
-<p>The four variants implemented in ARTS, corresponding to the four line shape model
-types <code class="docutils literal notranslate"><span class="pre">VP_ECS_HARTMANN</span></code>, <code class="docutils literal notranslate"><span class="pre">VP_ECS_MAKAROV</span></code>, <code class="docutils literal notranslate"><span class="pre">VP_ECS_STOTOP</span></code>, and <code class="docutils literal notranslate"><span class="pre">VP_ECS_SPHTOP</span></code>,
-are described below.</p>
+<p>The Hartmann CO<sub>2</sub> band model and Makarov O<sub>2</sub> microwave band
+model have different angular couplings and molecular energy models, described
+below.</p>
 <section id="linear-molecules-hartmann-co2">
 <h4>Linear Molecules — Hartmann (CO<sub>2</sub>)<a class="headerlink" href="#linear-molecules-hartmann-co2" title="Link to this heading"></a></h4>
-<p>For linear molecules (e.g. CO<sub>2</sub>) the off-diagonal rate from line <span class="math notranslate nohighlight">\(j\)</span>
+<p>For linear molecules (e.g. CO<sub>2</sub>) the angular coupling for line <span class="math notranslate nohighlight">\(j\)</span>
 (upper/lower rotational quantum numbers <span class="math notranslate nohighlight">\(J'_i, J'_f\)</span>, vibrational angular
 momentum <span class="math notranslate nohighlight">\(l\)</span>) to line <span class="math notranslate nohighlight">\(i\)</span> (<span class="math notranslate nohighlight">\(J_i, J_f\)</span>) is
-<span id="id4">[<a class="reference internal" href="bibliography.html#id215" title="F Niro, C Boulet, and J.-M Hartmann. Spectra calculations in central and wing regions of co2 ir bands between 10 and 20μm. i: model and laboratory measurements. Journal of Quantitative Spectroscopy and Radiative Transfer, 88(4):483-498, 2004. URL: https://www.sciencedirect.com/science/article/pii/S0022407304001049, doi:https://doi.org/10.1016/j.jqsrt.2004.04.003.">26</a>]</span></p>
+<span id="id4">[<a class="reference internal" href="bibliography.html#id219" title="F Niro, C Boulet, and J.-M Hartmann. Spectra calculations in central and wing regions of co2 ir bands between 10 and 20μm. i: model and laboratory measurements. Journal of Quantitative Spectroscopy and Radiative Transfer, 88(4):483-498, 2004. URL: https://www.sciencedirect.com/science/article/pii/S0022407304001049, doi:https://doi.org/10.1016/j.jqsrt.2004.04.003.">34</a>]</span></p>
 <div class="math notranslate nohighlight">
-\[\begin{split}W_{ij} =
+\[\begin{split}R_{ji} =
   \Omega(J_i)\, (2J'_i+1)\sqrt{(2J_f+1)(2J'_f+1)}
   \sum_L (2L+1)
-  \begin{pmatrix} J_i &amp; J'_i &amp; L \\ l &amp; -l &amp; 0 \end{pmatrix}
-  \begin{pmatrix} J_f &amp; J'_f &amp; L \\ l &amp; -l &amp; 0 \end{pmatrix}
+  \begin{pmatrix} J_i &amp; J'_i &amp; L \\ l_i &amp; -l_i &amp; 0 \end{pmatrix}
+  \begin{pmatrix} J_f &amp; J'_f &amp; L \\ l_f &amp; -l_f &amp; 0 \end{pmatrix}
   \begin{Bmatrix} J_i &amp; J_f &amp; 1 \\ J'_f &amp; J'_i &amp; L \end{Bmatrix}
   \frac{Q(L)}{\Omega(L)},\end{split}\]</div>
-<p>where the sum runs over even <span class="math notranslate nohighlight">\(L \geq \max(|J_i-J'_i|, |J_f-J'_f|)\)</span>,
+<p>where the sum runs over allowed even <span class="math notranslate nohighlight">\(L\geq 2\)</span> satisfying the angular
+momentum triangle bounds,
 <span class="math notranslate nohighlight">\((\,\cdots)\)</span> denotes a Wigner 3-j symbol,
 and <span class="math notranslate nohighlight">\(\{\,\cdots\}\)</span> a Wigner 6-j symbol.</p>
-<p>The corresponding reduced dipole element used in the equivalent-strength
-calculation is</p>
+<p>The upper and lower angular labels in this expression are interchanged when
+<span class="math notranslate nohighlight">\(l_i&gt;l_f\)</span>.  The angular reduced dipole used for the sign and
+sum-rule correction is, in upper/lower state notation,</p>
 <div class="math notranslate nohighlight">
-\[\begin{split}d(J_f, J_i) = (-1)^{J_f + l_f + 1} \sqrt{2J_f+1}\;
-  \begin{pmatrix} J_f &amp; 1 &amp; J_i \\ l_i &amp; l_f - l_i &amp; -l_f \end{pmatrix}.\end{split}\]</div>
+\[\begin{split}d_r(J_u,J_l,l_u,l_l) = (-1)^{J_u+l_u+1}\sqrt{2J_u+1}\;
+  \begin{pmatrix} J_u &amp; 1 &amp; J_l \\ l_u &amp; l_l-l_u &amp; -l_l \end{pmatrix}.\end{split}\]</div>
 <p>The rotational energy entering <span class="math notranslate nohighlight">\(Q\)</span> and <span class="math notranslate nohighlight">\(\Omega\)</span> is the rigid-rotor
-expression <span class="math notranslate nohighlight">\(E_J = B_0 J(J+1)\)</span>, where <span class="math notranslate nohighlight">\(B_0\)</span> is the effective
-ground-state rotational constant for the species.  Energy levels provided by
-quantum-chemical calculations are used directly where available; the rigid-rotor
-expression serves to extrapolate to levels not covered by those calculations.</p>
+expression <span class="math notranslate nohighlight">\(E_J = hcB_0 J(J+1)\)</span>, with <span class="math notranslate nohighlight">\(B_0=0.39021\,\mathrm{cm}^{-1}\)</span>
+for CO<sub>2</sub>-626.  This is currently the only isotopologue with a rotational
+energy model considered here. Other isotopologues require their own consistent
+rotational energies as well as collision parameters.</p>
 </section>
-<section id="symmetric-tops-with-electron-spin-makarov-o2">
-<h4>Symmetric Tops with Electron Spin — Makarov (O<sub>2</sub>)<a class="headerlink" href="#symmetric-tops-with-electron-spin-makarov-o2" title="Link to this heading"></a></h4>
+<section id="linear-molecules-with-electron-spin-makarov-o2">
+<h4>Linear Molecules with Electron Spin — Makarov (O<sub>2</sub>)<a class="headerlink" href="#linear-molecules-with-electron-spin-makarov-o2" title="Link to this heading"></a></h4>
 <p>Molecular oxygen (O<sub>2</sub>) has an unpaired electron spin <span class="math notranslate nohighlight">\(S = 1\)</span>, so each
 rotational quantum number <span class="math notranslate nohighlight">\(N\)</span> gives rise to a triplet <span class="math notranslate nohighlight">\(J = N-1, N, N+1\)</span>.
 The off-diagonal coupling between lines <span class="math notranslate nohighlight">\((i: N_l J_l \to N_u J_u)\)</span> and
 <span class="math notranslate nohighlight">\((j: N'_l J'_l \to N'_u J'_u)\)</span> is (using <span class="math notranslate nohighlight">\(l\)</span>/<span class="math notranslate nohighlight">\(u\)</span> for the
 lower/upper state of each transition, matching the convention of <a class="reference internal" href="#lbl-lte"><span class="std std-ref">Local thermodynamic equilibrium</span></a>)
-<span id="id5">[<a class="reference internal" href="bibliography.html#id201" title="Dmitriy S. Makarov, Mikhail Yu. Tretyakov, and Philip W. Rosenkranz. Revision of the 60-ghz atmospheric oxygen absorption band models for practical use. Journal of Quantitative Spectroscopy and Radiative Transfer, 243:106798, 2020. URL: https://www.sciencedirect.com/science/article/pii/S002240731930576X, doi:https://doi.org/10.1016/j.jqsrt.2019.106798.">19</a>]</span></p>
+<span id="id5">[<a class="reference internal" href="bibliography.html#id205" title="Dmitriy S. Makarov, Mikhail Yu. Tretyakov, and Philip W. Rosenkranz. Revision of the 60-ghz atmospheric oxygen absorption band models for practical use. Journal of Quantitative Spectroscopy and Radiative Transfer, 243:106798, 2020. URL: https://www.sciencedirect.com/science/article/pii/S002240731930576X, doi:https://doi.org/10.1016/j.jqsrt.2019.106798.">24</a>]</span></p>
 <div class="math notranslate nohighlight">
-\[\begin{split}W_{ij} =&amp;
-  (-1)^{J'_l + J_l + 1}\,
-  [N_l][N_u][N'_u][N'_l][J_u][J'_u][J_l][J'_l] \Omega(N_l) \\ &amp;
+\[\begin{split}R_{ij} =&amp;
+  (-1)^{J'_u + J_u + 1}\,
+  [N_l][N_u][N'_u][N'_l][J_u][J'_u][J_l][J'_l] \Omega(N_u) \\ &amp;
   \begin{array}{llll}
     \sum_L (2L+1) &amp;
     \begin{pmatrix} N'_l &amp; N_l &amp; L \\ 0 &amp; 0 &amp; 0 \end{pmatrix} &amp;
     \begin{pmatrix} N'_u &amp; N_u &amp; L \\ 0 &amp; 0 &amp; 0 \end{pmatrix} \\ &amp;
     \begin{Bmatrix} L &amp; J_l &amp; J'_l \\ S &amp; N'_l &amp; N_l \end{Bmatrix} &amp;
     \begin{Bmatrix} L &amp; J_u &amp; J'_u \\ S &amp; N'_u &amp; N_u \end{Bmatrix} &amp;
-    \begin{Bmatrix} L &amp; J_l &amp; J'_l \\ 1 &amp; J'_u &amp; J_u \end{Bmatrix}
+    \begin{Bmatrix} L &amp; J_u &amp; J'_u \\ 1 &amp; J'_l &amp; J_l \end{Bmatrix}
     \frac{Q(L)}{\Omega(L)},
   \end{array}\end{split}\]</div>
 <p>where <span class="math notranslate nohighlight">\([X] \equiv \sqrt{2X+1}\)</span>, <span class="math notranslate nohighlight">\((\cdots)\)</span> denotes a Wigner 3-j symbol,
 and <span class="math notranslate nohighlight">\(\{\cdots\}\)</span> a Wigner 6-j symbol.</p>
 <p>The reduced dipole is</p>
 <div class="math notranslate nohighlight">
-\[\begin{split}d(J_u, J_l, N) = (-1)^{J_l + N}
+\[\begin{split}d_r(J_u, J_l, N) = (-1)^{J_l + N}
   \sqrt{6(2J_l+1)(2J_u+1)}
   \begin{Bmatrix} 1 &amp; 1 &amp; 1 \\ J_l &amp; J_u &amp; N \end{Bmatrix}.\end{split}\]</div>
-<p>The rotational energy for the O<sub>2</sub> microwave band is computed from the
-full ground-state Hamiltonian including spin–rotation coupling and magnetic
-interactions.</p>
+<p>The kernel is specific to O<sub>2</sub>-66.  A single set of molecular constants
+<span id="id6">[<a class="reference internal" href="bibliography.html#id170" title="M. Yu. Tretyakov, M. A. Koshelev, V.V. Dorovskikh, D. S. Makarov, and P. W. Rosenkranz. 60-GHz oxygen band: precise broadening and central frequencies of fine-structure lines, absolute absorption profile at atmospheric pressure, and revision of mixing coefficients. Journal of Molecular Structure, 231:1–14, 2005. doi:10.1016/j.jms.2004.11.011.">46</a>]</span> supplies two energy functions:
+a reference-rotor energy depending on <span class="math notranslate nohighlight">\(N\)</span>, and a resolved spin-triplet
+energy depending on both <span class="math notranslate nohighlight">\(N\)</span> and <span class="math notranslate nohighlight">\(J\)</span>.  Both use the <span class="math notranslate nohighlight">\(N=1, J=0\)</span> ground
+state as their energy zero.</p>
+<p>The reference rotor contains the rotational and centrifugal-distortion terms.
+Its energies enter <span class="math notranslate nohighlight">\(Q(L)\)</span> and the <span class="math notranslate nohighlight">\(N\leftrightarrow N-2\)</span> spacings
+in <span class="math notranslate nohighlight">\(\Omega\)</span>.  This retains the ECS approximation of a spinless reference
+rotor; the angular factors recouple it to the spin-triplet states.  The resolved
+level function also includes the spin–rotation and spin–spin terms.  Evaluated
+at each line’s actual lower <span class="math notranslate nohighlight">\((N_l,J_l)\)</span>, it supplies the Boltzmann factors
+relating opposite matrix elements and the sum-rule correction.</p>
+<p>The resolved energies retain approximate spin-triplet expressions.  The
+<span class="math notranslate nohighlight">\(N=1,J=0\)</span> special case has the spin correction <span class="math notranslate nohighlight">\(-2\lambda-\gamma\)</span>,
+giving a <span class="math notranslate nohighlight">\(J=1\leftarrow0\)</span> splitting of 118.750334 GHz, compared with the
+measured 118.750340 GHz.  Other tested <span class="math notranslate nohighlight">\(N=1,3,5\)</span> branches differ from the
+measured frequencies by up to about 24 MHz.  These energies therefore do not
+replace catalogue line frequencies.  The common ground-state reference also
+enters the absolute energy in <span class="math notranslate nohighlight">\(Q\)</span>, where a reference shift does not cancel.</p>
 </section>
-<section id="symmetric-tops-nh3-ph3">
-<h4>Symmetric Tops (NH<sub>3</sub>, PH<sub>3</sub>)<a class="headerlink" href="#symmetric-tops-nh3-ph3" title="Link to this heading"></a></h4>
-<p>This part is mostly untested and may be incorrect.
-It has been generated by AI and is available in ARTS
-only for experimentation to see if it produces reasonable results.</p>
-<p>For symmetric top molecules (e.g. NH<sub>3</sub>, PH<sub>3</sub>) with <span class="math notranslate nohighlight">\(\Delta K = 0\)</span>
-collisions, lines within the same <span class="math notranslate nohighlight">\(K\)</span> sub-band are coupled identically to the
-Hartmann linear-molecule formula with the vibrational angular momentum <span class="math notranslate nohighlight">\(l\)</span>
-replaced by <span class="math notranslate nohighlight">\(K\)</span>: <span id="id6">[<a class="reference internal" href="bibliography.html#id218" title="S. Hadded, F. Thibault, P.-M. Flaud, H. Aroui, and J.-M. Hartmann. Experimental and theoretical study of line mixing in nh$_3$ spectra. i. scaling analysis of parallel bands perturbed by he. The Journal of Chemical Physics, 116(17):7544-7557, 05 2002. URL: https://doi.org/10.1063/1.1463442, arXiv:https://pubs.aip.org/aip/jcp/article-pdf/116/17/7544/19021600/7544_1_online.pdf, doi:10.1063/1.1463442.">10</a>]</span></p>
+<section id="symmetric-tops-with-inversion-hadded-nh3">
+<span id="lbl-ecs-nh3"></span><h4>Symmetric Tops with Inversion — Hadded (NH<sub>3</sub>)<a class="headerlink" href="#symmetric-tops-with-inversion-hadded-nh3" title="Link to this heading"></a></h4>
+<p>The angular couplings and energy corrections of <span id="id7">Hadded <em>et al.</em> [<a class="reference internal" href="bibliography.html#id222" title="S. Hadded, F. Thibault, P.-M. Flaud, H. Aroui, and J.-M. Hartmann. Experimental and theoretical study of line mixing in nh$_3$ spectra. i. scaling analysis of parallel bands perturbed by he. The Journal of Chemical Physics, 116(17):7544-7557, 05 2002. URL: https://doi.org/10.1063/1.1463442, arXiv:https://pubs.aip.org/aip/jcp/article-pdf/116/17/7544/19021600/7544_1_online.pdf, doi:10.1063/1.1463442.">13</a>]</span>
+(Eqs. 9–19) describe one parallel band: <span class="math notranslate nohighlight">\(K_u=K_l\)</span>,
+<span class="math notranslate nohighlight">\(|J_u-J_l|\leq1\)</span>, and opposite upper/lower inversion symmetry
+(<span class="math notranslate nohighlight">\(a\leftarrow s\)</span> or <span class="math notranslate nohighlight">\(s\leftarrow a\)</span>). This includes <span class="math notranslate nohighlight">\(\nu_2\)</span>;
+perpendicular bands are outside its domain.</p>
+<p>The signed dipole and population must use the paper’s common normalization:</p>
 <div class="math notranslate nohighlight">
-\[\begin{split}W_{ij} =
-  \Omega(J_i)\, (2J'_i+1)\sqrt{(2J_f+1)(2J'_f+1)}
-  \sum_L (2L+1)
-  \begin{pmatrix} J_i &amp; J'_i &amp; L \\ K &amp; -K &amp; 0 \end{pmatrix}
-  \begin{pmatrix} J_f &amp; J'_f &amp; L \\ K &amp; -K &amp; 0 \end{pmatrix}
-  \begin{Bmatrix} J_i &amp; J_f &amp; 1 \\ J'_f &amp; J'_i &amp; L \end{Bmatrix}
-  \frac{Q(L)}{\Omega(L)}.\end{split}\]</div>
-<p>Lines with different <span class="math notranslate nohighlight">\(K\)</span> are not coupled. The reduced dipole is</p>
+\[\begin{split}\mu_i = (-1)^{J_{u,i}+K_i}\sqrt{2J_{u,i}+1}
+  \begin{pmatrix}J_{u,i}&amp;1&amp;J_{l,i}\\K_i&amp;0&amp;-K_i\end{pmatrix},
+\qquad
+\rho_i = \frac{g_i(2J_{l,i}+1)}{Z(T)}
+  \exp\!\left(-\frac{E_i}{kT}\right),\end{split}\]</div>
+<p>where <span class="math notranslate nohighlight">\(Z(T)\)</span> is the partition function and <span class="math notranslate nohighlight">\(g_i\)</span> is 4 for ortho and
+2 for para states. Collisions do not couple the ortho and para nuclear-spin
+blocks.</p>
+<p>For the IOS angular kernel (Eq. 10), use unprimed quantum numbers for the
+source line <span class="math notranslate nohighlight">\(i\)</span> and primed quantum numbers for the destination line
+<span class="math notranslate nohighlight">\(j\)</span>. Subscripts <span class="math notranslate nohighlight">\(l,u\)</span> denote each line’s lower and upper state
+(the paper uses <span class="math notranslate nohighlight">\(i,f\)</span> for these state labels). With
+<span class="math notranslate nohighlight">\(R_{ij}=\langle j|\hat R|i\rangle\)</span>, the full expression is</p>
 <div class="math notranslate nohighlight">
-\[\begin{split}d(J_f, J_i, K) = (-1)^{J_f + K + 1}\sqrt{2J_f+1}\;
-  \begin{pmatrix} J_f &amp; 1 &amp; J_i \\ K &amp; 0 &amp; -K \end{pmatrix}.\end{split}\]</div>
-<p>Rotational energy levels provided by quantum-chemical calculations are used
-directly where available; levels beyond those are extrapolated using the
-rigid-rotor expression <span class="math notranslate nohighlight">\(E_J = B_0 J(J+1)\)</span> with the species-specific
-ground-state rotational constant <span class="math notranslate nohighlight">\(B_0\)</span>.</p>
+\[\begin{split}R_{ij}^{\mathrm{IOS}} ={}&amp;
+  -N_l N_u N'_l N'_u (2J'_l+1)
+  \sqrt{(2J'_u+1)(2J_u+1)} \\
+  &amp;\times \sum_L (-1)^{J'_u+J_u+K'_u+K'_l+1+L}
+  \begin{Bmatrix}J_l&amp;J_u&amp;1\\J'_u&amp;J'_l&amp;L\end{Bmatrix}
+  \mathcal{A}_L,\end{split}\]</div>
+<p>where the four products of Wigner 3-j symbols and dynamical factors are</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\mathcal{A}_L ={}&amp;
+  A_l A_u
+  \begin{pmatrix}J'_l&amp;L&amp;J_l\\K'_l&amp;M_l^-&amp;-K_l\end{pmatrix}
+  \begin{pmatrix}J'_u&amp;L&amp;J_u\\K'_u&amp;M_u^-&amp;-K_u\end{pmatrix}
+  Q(L,M_l^-,M_u^-) \\
+  &amp;+ B_l A_u
+  \begin{pmatrix}J'_l&amp;L&amp;J_l\\-K'_l&amp;M_l^+&amp;-K_l\end{pmatrix}
+  \begin{pmatrix}J'_u&amp;L&amp;J_u\\K'_u&amp;M_u^-&amp;-K_u\end{pmatrix}
+  Q(L,M_l^+,M_u^-) \\
+  &amp;+ A_l B_u
+  \begin{pmatrix}J'_l&amp;L&amp;J_l\\K'_l&amp;M_l^-&amp;-K_l\end{pmatrix}
+  \begin{pmatrix}J'_u&amp;L&amp;J_u\\-K'_u&amp;M_u^+&amp;-K_u\end{pmatrix}
+  Q(L,M_l^-,M_u^+) \\
+  &amp;+ B_l B_u
+  \begin{pmatrix}J'_l&amp;L&amp;J_l\\-K'_l&amp;M_l^+&amp;-K_l\end{pmatrix}
+  \begin{pmatrix}J'_u&amp;L&amp;J_u\\-K'_u&amp;M_u^+&amp;-K_u\end{pmatrix}
+  Q(L,M_l^+,M_u^+).\end{split}\]</div>
+<p>For <span class="math notranslate nohighlight">\(x\in\{l,u\}\)</span>, the projections and inversion factors are</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}M_x^\pm &amp;= K_x\pm K'_x, \qquad
+P_x = (-1)^{J'_x+K'_x+J_x+K_x+L}, \\
+A_x &amp;= 1+\epsilon_x\epsilon'_x P_x, \qquad
+B_x = \epsilon'_x+\epsilon_x P_x.\end{split}\]</div>
+<p>The normalization and inversion sign for each state, and analogously for
+primed states, follow Eq. 5:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}N_x =
+  \begin{cases}1,&amp;K_x=0,\\1/\sqrt{2},&amp;K_x&gt;0,\end{cases}
+\qquad
+\epsilon_x =
+  \begin{cases}
+    0,&amp;K_x=0,\\
+    (-1)^{J_x},&amp;K_x&gt;0\text{, antisymmetric }(a),\\
+    (-1)^{J_x+1},&amp;K_x&gt;0\text{, symmetric }(s).
+  \end{cases}\end{split}\]</div>
+<p>The braces denote a Wigner 6-j symbol. The integer sum spans
+<span class="math notranslate nohighlight">\(\max(|J_l-J'_l|,|J_u-J'_u|)\leq L\leq
+\min(J_l+J'_l,J_u+J'_u)\)</span>, subject to the 3-j projection conditions and the
+nonzero dynamical factors. Allowed odd and even <span class="math notranslate nohighlight">\(L\)</span> are included;
+there is no additional <span class="math notranslate nohighlight">\((2L+1)\)</span> multiplier. The projections are signed
+multiples of 3 for NH<sub>3</sub>. Distinct <span class="math notranslate nohighlight">\(Q(L,M_l,M_u)\)</span> factors cannot
+in general be identified by taking absolute values of the projections.</p>
+<p>For downward transfer from line <span class="math notranslate nohighlight">\(i\)</span> to line <span class="math notranslate nohighlight">\(j\)</span>, selected by
+<span class="math notranslate nohighlight">\(E_j\leq E_i\)</span>, the ECS correction replaces <span class="math notranslate nohighlight">\(Q\)</span> by
+<span class="math notranslate nohighlight">\(Q'(L,M_l,M_u)=Q(L,M_l,M_u)\,\Omega(L,M_l)\)</span> inside the angular sum
+and divides the result by
+<span class="math notranslate nohighlight">\(\Omega(J_{l,i},K_{l,i})\)</span>. Here the paper’s convention is</p>
+<div class="math notranslate nohighlight">
+\[\Omega = \left[1+\frac{(\tau\,\Delta E/\hbar)^2}{24}\right]^2,
+\qquad \tau=\ell_c/\bar v,
+\qquad \rho_i R_{ij}=\rho_j R_{ji}.\]</div>
+<p>Detailed balance therefore includes the lower-state rotational degeneracy in
+<span class="math notranslate nohighlight">\(\rho\)</span>. This <span class="math notranslate nohighlight">\(\Omega\geq1\)</span> is reciprocal to the
+CO<sub>2</sub>/O<sub>2</sub> convention above. Setting all factors to one gives IOS
+with detailed balance enforced. The energies <span class="math notranslate nohighlight">\(E_i\)</span> and adiabatic gaps
+must come from one consistent molecular energy model. The gap connects a
+rotational level to an appropriate lower-energy level; its selection is part
+of the physical collision model.</p>
+<p>The diagonal widths are independent spectroscopic parameters in these studies.
+An alternative estimate follows from the optical sum rule
+<span class="math notranslate nohighlight">\(\sum_j\mu_jR_{ij}=0\)</span>. Applied to a finite set of transitions, this
+estimate depends on which lines are retained. It differs from the
+CO<sub>2</sub>/O<sub>2</sub> rescaling described below, which adjusts off-diagonal
+couplings to supplied widths.</p>
+<p>The He study and its H<sub>2</sub>/Ar extension <span id="id8">[<a class="reference internal" href="bibliography.html#id223" title="S. Hadded, F. Thibault, P.-M. Flaud, H. Aroui, and J.-M. Hartmann. Experimental and theoretical study of line mixing in nh$_3$ spectra. ii. effect of the perturber in infrared parallel bands. The Journal of Chemical Physics, 120(1):217–223, 2004. URL: https://doi.org/10.1063/1.1630306, doi:10.1063/1.1630306.">14</a>]</span> compare with
+room-temperature measurements. They do not establish a general calibrated
+H<sub>2</sub>/He temperature law for planetary atmospheres. Extension to other
+conditions requires appropriate collision factors, widths, collision duration,
+and their temperature dependence.</p>
+<p>Interface guidance and a plotted <span class="math notranslate nohighlight">\(\nu_2\)</span> example are in <a class="reference internal" href="user.lbl.html"><span class="doc">Line-by-line interfaces</span></a>;
+implementation conventions are in <a class="reference internal" href="dev.lbl.html"><span class="doc">Line-by-line implementation</span></a>.</p>
 </section>
-<section id="spherical-tops-ch4">
-<h4>Spherical Tops (CH<sub>4</sub>)<a class="headerlink" href="#spherical-tops-ch4" title="Link to this heading"></a></h4>
-<p>This part is mostly untested and may be incorrect.
-It has been generated by AI and is available in ARTS
-only for experimentation to see if it produces reasonable results.</p>
-<p>For spherical top molecules (e.g. CH<sub>4</sub>) the coupling reduces to the
-<span class="math notranslate nohighlight">\(l = 0\)</span> limit of the Hartmann formula: <span id="id7">[<a class="reference internal" href="bibliography.html#id216" title="D. Pieroni, Nguyen-Van-Thanh, C. Brodbeck, C. Claveau, A. Valentin, J. M. Hartmann, T. Gabard, J.-P. Champion, D. Bermejo, and J.-L. Domenech. Experimental and theoretical study of line mixing in methane spectra. i. the n$_2$-broadened $\nu _3$ band at room temperature. The Journal of Chemical Physics, 110(16):7717-7732, 04 1999. URL: https://doi.org/10.1063/1.478724, arXiv:https://pubs.aip.org/aip/jcp/article-pdf/110/16/7717/19328457/7717_1_online.pdf, doi:10.1063/1.478724.">28</a>]</span></p>
-<div class="math notranslate nohighlight">
-\[\begin{split}W_{ij} =
-  \Omega(J_i)\, (2J'_i+1)\sqrt{(2J_f+1)(2J'_f+1)}
-  \sum_L (2L+1)
-  \begin{pmatrix} J_i &amp; J'_i &amp; L \\ 0 &amp; 0 &amp; 0 \end{pmatrix}
-  \begin{pmatrix} J_f &amp; J'_f &amp; L \\ 0 &amp; 0 &amp; 0 \end{pmatrix}
-  \begin{Bmatrix} J_i &amp; J_f &amp; 1 \\ J'_f &amp; J'_i &amp; L \end{Bmatrix}
-  \frac{Q(L)}{\Omega(L)},\end{split}\]</div>
-<p>and the reduced dipole is</p>
-<div class="math notranslate nohighlight">
-\[\begin{split}d(J_f, J_i) = (-1)^{J_f+1}\sqrt{2J_f+1}\;
-  \begin{pmatrix} J_f &amp; 1 &amp; J_i \\ 0 &amp; 0 &amp; 0 \end{pmatrix}.\end{split}\]</div>
-<p>Rotational energy levels provided by quantum-chemical calculations are used
-directly where available; levels beyond those are extrapolated using the
-rigid-rotor expression <span class="math notranslate nohighlight">\(E_J = B_0 J(J+1)\)</span> with the species-specific
-ground-state rotational constant <span class="math notranslate nohighlight">\(B_0\)</span>.</p>
 </section>
-</section>
-<section id="sum-rule-correction">
-<span id="lbl-ecs-sumrule"></span><h3>Sum-rule Correction<a class="headerlink" href="#sum-rule-correction" title="Link to this heading"></a></h3>
-<p>The pure IOS matrix elements computed above do not, in general, satisfy the
-first-order optical sum rule exactly due to the finite range of the <span class="math notranslate nohighlight">\(L\)</span> sum and
-the approximate nature of the adiabatic factor.  The <em>error-correction</em> step
-rescales each column of off-diagonal elements to enforce</p>
+<section id="co2-o2-sum-rule-correction">
+<span id="lbl-ecs-sumrule"></span><h3>CO<sub>2</sub>/O<sub>2</sub> Sum-rule Correction<a class="headerlink" href="#co2-o2-sum-rule-correction" title="Link to this heading"></a></h3>
+<p>For CO<sub>2</sub> and O<sub>2</sub>, the approximate angular couplings and supplied
+diagonal widths need not satisfy the optical sum rule on a finite set of lines.
+The rescaling seeks to impose</p>
 <div class="math notranslate nohighlight">
-\[\sum_j d_j\, W_{ji} = 0 \quad \forall\, i.\]</div>
-<p>This is done as follows.  For each line <span class="math notranslate nohighlight">\(i\)</span>, partition the off-diagonal
-elements into those coupling to lines with lower intensity-weighted frequency
-(summed into <span class="math notranslate nohighlight">\(s_\downarrow\)</span>) and those coupling to higher-frequency lines
-(<span class="math notranslate nohighlight">\(s_\uparrow\)</span>):</p>
+\[\sum_j d_{r,j}\, R_{ij} = 0.\]</div>
+<p>Lines are ordered by decreasing <span class="math notranslate nohighlight">\(\nu_{0,i}p_i d_i^2\)</span>.  For each row
+<span class="math notranslate nohighlight">\(i\)</span>, define the contribution from entries still available to rescale and
+the contribution from the diagonal and entries already fixed:</p>
 <div class="math notranslate nohighlight">
-\[s_\downarrow = \sum_{j &gt; i} d_j\, W_{ji}, \qquad
-s_\uparrow   = \sum_{j &lt; i} d_j\, W_{ji}.\]</div>
-<p>All downward-coupling elements are then rescaled by <span class="math notranslate nohighlight">\(-s_\uparrow / s_\downarrow\)</span>,
-and the corresponding upward-coupling elements are updated by detailed balance.</p>
-<p>This rescaling constitutes the “error-corrected” part of the ECS method and ensures
-the resulting relaxation matrix produces physically consistent absorption profiles
-that recover the correct integrated line intensity at all pressures.</p>
+\[s_\downarrow = \sum_{j &gt; i} d_{r,j}\, R_{ij}, \qquad
+s_\uparrow   = \sum_{j \leq i} d_{r,j}\, R_{ij}.\]</div>
+<p>When <span class="math notranslate nohighlight">\(s_\downarrow\ne 0\)</span>, the remaining entries are rescaled by
+<span class="math notranslate nohighlight">\(-s_\uparrow/s_\downarrow\)</span>, and their reverse couplings are updated using
+the CO<sub>2</sub>/O<sub>2</sub> Boltzmann relation above.</p>
+<p>Both the raw reverse couplings and this correction use each line’s original
+lower-state rotational energy. Hartmann uses the lower <span class="math notranslate nohighlight">\(J\)</span>, even when
+its angular labels are interchanged; Makarov uses the resolved
+<span class="math notranslate nohighlight">\((N_l,J_l)\)</span> energy. The reference-rotor energies <span class="math notranslate nohighlight">\(E_L\)</span> and
+<span class="math notranslate nohighlight">\(E_{L-2}\)</span> entering the collision basis must belong to the same molecular
+energy model. These collision energies remain distinct from the spectroscopic
+energies determining the optical populations.</p>
+<p>This sequential prescription cannot generally enforce every row: the final
+row has no remaining entries to adjust, and zero or nearly cancelling sums
+can prevent a stable correction.  Truncating a band or a connected symmetry
+block can also leave a nonzero residual. Sum-rule closure and nonnegative
+absorption must be checked for the band and conditions of interest. The
+rescaling alone is not a proof of either property.</p>
 </section>
 <section id="multiple-broadening-species">
 <span id="lbl-ecs-multispecies"></span><h3>Multiple Broadening Species<a class="headerlink" href="#multiple-broadening-species" title="Link to this heading"></a></h3>
-<p>When multiple broadening species are present, the ARTS implementation offers two
-modes:</p>
-<p>In the <strong>single-W mode</strong> (used by default when calling <code class="docutils literal notranslate"><span class="pre">calculate</span></code>), the per-species
-relaxation matrices are first volume-mixing-ratio weighted and summed into a single
-effective <span class="math notranslate nohighlight">\(\mathbf{W}\)</span>:</p>
+<p>For a gas mixture, the collision contributions of the individual partners are
+volume-mixing-ratio weighted and summed into a single effective
+<span class="math notranslate nohighlight">\(\mathbf{W}\)</span> before diagonalisation.  With
+<span class="math notranslate nohighlight">\(\mathbf{F}=\operatorname{diag}(\nu_{0,i})\)</span>, this is</p>
 <div class="math notranslate nohighlight">
-\[\mathbf{W}_{eff} = \sum_s x_s\, \mathbf{W}^{(s)},\]</div>
+\[\mathbf{W}_{eff} = \mathbf{F}
+  + \sum_s x_s\,\bigl(\mathbf{W}^{(s)}-\mathbf{F}\bigr),\]</div>
 <p>and a single diagonalisation is performed.</p>
-<p>In the <strong>multi-W mode</strong> (used by <code class="docutils literal notranslate"><span class="pre">equivalent_values</span></code> for pre-computing equivalent
-lines at multiple temperatures), the diagonalisation is performed separately per
-species and the resulting absorption contributions are VMR-weighted and summed.</p>
+<p>For fractions summing to one, the expression reduces to
+<span class="math notranslate nohighlight">\(\mathbf{W}_{eff}=\sum_s x_s\mathbf{W}^{(s)}\)</span>. With no collisions,
+only the unperturbed line frequencies remain.</p>
+<p>Each pure partner may also be diagonalised separately, for example to obtain
+its equivalent lines for a pressure-expansion fit. Summing the resulting
+pure-partner spectra is not generally equivalent to diagonalising the combined
+collision matrix. Combining the matrices preserves the distinct thermal
+dependence and collision dynamics of each partner, including their
+contributions to higher orders of line mixing.</p>
+<p>A catalogue may provide only a mean-air diagonal width, rather than separate
+O<sub>2</sub> and N<sub>2</sub> widths. One approximation is then to combine that
+width with a bath model obtained by averaging the collision parameters of its
+constituents. This coefficient average is an approximate bath model: the ECS
+basis rates and adiabatic factors depend nonlinearly on those parameters, so
+the resulting matrix generally differs from a weighted sum of separately
+constructed partner matrices. A mean-air width alone does not determine the
+individual partner widths.</p>
 </section>
 <section id="rosenkranz-approximation">
 <span id="lbl-ecs-rosenkranz"></span><h3>Rosenkranz Approximation<a class="headerlink" href="#rosenkranz-approximation" title="Link to this heading"></a></h3>
@@ -865,73 +983,49 @@ are derived from the ECS equivalent lines or, equivalently, from the relaxation 
 itself via perturbation theory — both approaches are described below.</p>
 <section id="perturbation-theory-from-the-relaxation-matrix">
 <span id="lbl-ecs-rosenkranz-w"></span><h4>Perturbation Theory from the Relaxation Matrix<a class="headerlink" href="#perturbation-theory-from-the-relaxation-matrix" title="Link to this heading"></a></h4>
-<p>When the off-diagonal elements of <span class="math notranslate nohighlight">\(\mathbf{W}\)</span> are small compared with the
-spacings between line centres (the “weak coupling” limit, valid for resolved lines or
-moderate pressures), the Rosenkranz parameters can be obtained analytically by
-expanding the resolvent <span class="math notranslate nohighlight">\((\nu\mathbf{I} - \mathbf{W})^{-1}\)</span> in powers of the
-off-diagonal part.  This is the original approach of <span id="id8">Rosenkranz [<a class="reference internal" href="bibliography.html#id146" title="P. W. Rosenkranz. Shape of the 5 mm oxygen band in the atmosphere. IEEE Trans. Ant. Prop., AP-23:498-506, 1975.">33</a>]</span>.</p>
-<p>Write <span class="math notranslate nohighlight">\(\mathbf{W} = \mathbf{D} + \mathbf{V}\)</span>, where <span class="math notranslate nohighlight">\(\mathbf{D}\)</span> is the
-diagonal part (line centres plus pressure broadening) and <span class="math notranslate nohighlight">\(\mathbf{V}_{ij} =
-W_{ij}\)</span> for <span class="math notranslate nohighlight">\(i \neq j\)</span> (the off-diagonal relaxation rates, purely imaginary in
-the ARTS convention: <span class="math notranslate nohighlight">\(V_{ij} = i R_{ij}\)</span> with <span class="math notranslate nohighlight">\(R_{ij}\)</span> real and
-proportional to <span class="math notranslate nohighlight">\(P\)</span>).  Let <span class="math notranslate nohighlight">\(g_i(\nu) = [\nu - W_{ii}]^{-1}\)</span> be the
-unperturbed resolvent for line <span class="math notranslate nohighlight">\(i\)</span>.  The Neumann expansion then gives</p>
+<p>For weak coupling, <span class="math notranslate nohighlight">\(\mathbf{W}\)</span> can be expanded about its diagonal
+part.  Write
+<span class="math notranslate nohighlight">\(\mathbf{W}=\mathbf{D}+\mathbf{U}\)</span>, with <span class="math notranslate nohighlight">\(\mathbf{U}\)</span> containing
+only off-diagonal entries, and define
+<span class="math notranslate nohighlight">\(\mathbf{G}_0=(\nu\mathbf{I}-\mathbf{D})^{-1}\)</span>.  Where the Neumann
+series converges,</p>
 <div class="math notranslate nohighlight">
-\[(\nu\mathbf{I} - \mathbf{W})^{-1} =
-  \mathbf{G}_0 + \mathbf{G}_0 \mathbf{V} \mathbf{G}_0
-  + \mathbf{G}_0 \mathbf{V} \mathbf{G}_0 \mathbf{V} \mathbf{G}_0 + \cdots,\]</div>
-<p>where <span class="math notranslate nohighlight">\(\mathbf{G}_0 = \mathrm{diag}(g_i(\nu))\)</span>.</p>
-<p>Collecting all contributions to the absorption of line <span class="math notranslate nohighlight">\(i\)</span> through first and
-second order, and evaluating the slowly varying factors involving other lines <span class="math notranslate nohighlight">\(j\)</span>
-at <span class="math notranslate nohighlight">\(\nu = \nu_i\)</span>, yields the three Rosenkranz parameters for line <span class="math notranslate nohighlight">\(i\)</span>:</p>
-<p><strong>First-order mixing parameter</strong> (<span class="math notranslate nohighlight">\(Y_i \sim P\)</span>):</p>
+\[(\nu\mathbf{I}-\mathbf{W})^{-1} =
+  \mathbf{G}_0+\mathbf{G}_0\mathbf{U}\mathbf{G}_0
+  +\mathbf{G}_0\mathbf{U}\mathbf{G}_0\mathbf{U}\mathbf{G}_0+\cdots.\]</div>
+<p>The absorption follows by contracting each term with <span class="math notranslate nohighlight">\(\mathbf{d}^T\)</span>
+and <span class="math notranslate nohighlight">\(\mathbf{p}\mathbf{d}\)</span>, using the amplitude and population convention
+in <a class="reference internal" href="#lbl-ecs-lineshape"><span class="std std-ref">ECS Line Shape</span></a>.  The first-order term contains products
+<span class="math notranslate nohighlight">\(d_i d_j p_j U_{ij}\)</span>.  Second-order terms contain products
+<span class="math notranslate nohighlight">\(d_i d_k p_k U_{ij}U_{jk}\)</span> summed over intermediate lines <span class="math notranslate nohighlight">\(j\)</span>.
+Consequently they cannot in general be represented by a squared single
+coupling weighted only by the isolated line strengths.</p>
+<p>For example, if
+<span class="math notranslate nohighlight">\(\mathbf{W}=\mathrm{diag}(\nu_{0,i})+P\mathbf{B}\)</span> and the unperturbed
+frequencies are distinct, the equivalent frequency has the expansion</p>
 <div class="math notranslate nohighlight">
-\[Y_i = \frac{2}{S_i} \sum_{j \neq i} S_j \frac{R_{ij}}{\nu_i - \nu_j},\]</div>
-<p>where <span class="math notranslate nohighlight">\(S_i = p_i d_i^2\)</span> is proportional to the LBL line strength of line
-<span class="math notranslate nohighlight">\(i\)</span> (see <a class="reference internal" href="#lbl-ecs-lineshape"><span class="std std-ref">ECS Line Shape</span></a> for the definition of <span class="math notranslate nohighlight">\(p_i\)</span>),
-and
-<span class="math notranslate nohighlight">\(R_{ij} = \mathrm{Im}[W_{ij}] / P\)</span> is the pressure-normalised off-diagonal
-relaxation rate (transfer from line <span class="math notranslate nohighlight">\(j\)</span> to line <span class="math notranslate nohighlight">\(i\)</span>; note
-<span class="math notranslate nohighlight">\(\mathrm{Re}[W_{ij}] = 0\)</span> for <span class="math notranslate nohighlight">\(i \neq j\)</span>), and the sum is over
-all other lines <span class="math notranslate nohighlight">\(j\)</span> in the band.</p>
-<p><strong>Second-order strength correction</strong> (<span class="math notranslate nohighlight">\(G_i \sim P^2\)</span>):</p>
-<p>From the squared first-order cross terms, the fractional modification to the
-integrated area of line <span class="math notranslate nohighlight">\(i\)</span> is</p>
-<div class="math notranslate nohighlight">
-\[G_i = -\frac{1}{S_i} \sum_{j \neq i} S_j \left(\frac{R_{ij}}{\nu_i - \nu_j}\right)^2.\]</div>
-<p><strong>Second-order line-centre shift</strong> (<span class="math notranslate nohighlight">\(\Delta\nu_i \sim P^2\)</span>):</p>
-<p>The diagonal self-energy correction (virtual transition <span class="math notranslate nohighlight">\(i \to j \to i\)</span>) gives</p>
-<div class="math notranslate nohighlight">
-\[\Delta\nu_i = -\frac{1}{S_i} \sum_{j \neq i} S_j \frac{R_{ij}^2}{\nu_i - \nu_j},\]</div>
-<p>where detailed balance (<span class="math notranslate nohighlight">\(S_i R_{ji} = S_j R_{ij}\)</span>) has been used to express
-everything in terms of the downward rate <span class="math notranslate nohighlight">\(R_{ij}\)</span>.</p>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>Note that <span class="math notranslate nohighlight">\(\Delta\nu_i = G_i (\nu_i - \nu_j)\)</span> only for a single interfering
-line.  In general they have different frequency denominators (<span class="math notranslate nohighlight">\(\nu_i - \nu_j\)</span>
-vs <span class="math notranslate nohighlight">\((\nu_i - \nu_j)^2\)</span>) and thus differ quantitatively when multiple lines
-contribute.  The two parameters are both needed to correctly reproduce the
-second-order pressure dependence of the band profile.</p>
-<p>The perturbation theory expressions above assume the off-diagonal elements are
-small relative to the line spacing.  They break down for overlapping lines
-(e.g., at very high pressures or for lines very close in frequency).  In that
-regime the full ECS calculation should be used instead.</p>
-</div>
+\[\tilde{\nu}_i = \nu_{0,i}+P B_{ii}
+  +P^2\sum_{j\ne i}\frac{B_{ij}B_{ji}}{\nu_{0,i}-\nu_{0,j}}
+  +O(P^3).\]</div>
+<p>For purely imaginary off-diagonal collision terms this second-order product
+is negative times the product of the two real coupling coefficients.  The
+corresponding strength correction also depends on the left and right amplitude
+projections.  Degenerate or nearly degenerate transitions require a coupled
+subspace treatment rather than these nondegenerate formulas.</p>
 </section>
 <section id="fitting-from-equivalent-lines">
 <span id="lbl-ecs-rosenkranz-fitting"></span><h4>Fitting from Equivalent Lines<a class="headerlink" href="#fitting-from-equivalent-lines" title="Link to this heading"></a></h4>
-<p>The perturbation theory expressions above are analytically exact in the weak-coupling
-limit, but in practice it is often more accurate to extract the Rosenkranz parameters
-<em>numerically</em> from the ECS equivalent lines, because the equivalent-line calculation
-already includes the full resummation of the relaxation matrix (not just the first few
-terms of the Neumann series).  The two approaches agree at low pressure but the
-equivalent-line fit is preferred at higher pressures where the perturbation series
-converges slowly.</p>
+<p>Rosenkranz coefficients can be extracted numerically from equivalent lines at a
+chosen reference pressure.  The equivalent-line calculation includes all orders
+of coupling, but retaining only linear and quadratic pressure terms in the
+adapted model is still an approximation.  At finite reference pressure the
+extracted coefficients can include higher-order contributions; their accuracy
+must be checked over the intended pressure and temperature range.</p>
 <p>Given the complex equivalent lines <span class="math notranslate nohighlight">\((\tilde{S}_{k,s}, \tilde{\nu}_{k,s})\)</span>
 (indexed by <span class="math notranslate nohighlight">\(k\)</span> in eigenvalue-decomposition order, which carries no physical
 meaning) computed by ECS for broadening species <span class="math notranslate nohighlight">\(s\)</span> at pressure <span class="math notranslate nohighlight">\(P_0\)</span>
 and a grid of temperatures <span class="math notranslate nohighlight">\(T_1, \ldots, T_M\)</span>, the Rosenkranz coefficients are
-extracted by <code class="docutils literal notranslate"><span class="pre">abs_bandsLineMixingAdaptation</span></code> as follows.
+obtained by the following procedure.
 Here, <span class="math notranslate nohighlight">\(i\)</span> will denote the index of the physical LBL lines (the rows/columns of
 <span class="math notranslate nohighlight">\(\mathbf{W}\)</span>) and <span class="math notranslate nohighlight">\(k\)</span> the index of the equivalent lines.</p>
 <p><strong>Step 1 — Sort and match.</strong>
@@ -940,21 +1034,21 @@ and the <span class="math notranslate nohighlight">\(n\)</span> physical LBL lin
 at sorted position <span class="math notranslate nohighlight">\(n\)</span> is then identified with the physical line at sorted
 position <span class="math notranslate nohighlight">\(n\)</span>, giving a bijection <span class="math notranslate nohighlight">\(k \leftrightarrow i\)</span> between the two
 index sets.  This is a heuristic matching: because eigenvalue decomposition does not
-guarantee any particular ordering of eigenvalues, sorting is the only way to establish a
+guarantee any particular ordering of eigenvalues, sorting defines the chosen
 correspondence.  The identification is reliable as long as the second-order frequency
 shifts and pressure shifts remain small compared with the separations between adjacent
 line centres; it can fail if either effect is comparable in magnitude to the line spacing.</p>
 <p><strong>Step 2 — Form normalised differences.</strong>
-For each matched pair <span class="math notranslate nohighlight">\((k, i)\)</span>, the LTE line strength of physical line <span class="math notranslate nohighlight">\(i\)</span>
-at temperature <span class="math notranslate nohighlight">\(T\)</span> is <span class="math notranslate nohighlight">\(S_{LTE,i}(T)\)</span> as defined in <a class="reference internal" href="#lbl-lte"><span class="std std-ref">Local thermodynamic equilibrium</span></a>
-(without the number density factor <span class="math notranslate nohighlight">\(\rho\)</span>; the equivalent per-molecule strength is
-<span class="math notranslate nohighlight">\(s_i(T) = S_{LTE,i}(T)/\rho\)</span>).  The unperturbed complex frequency of physical
+For each matched pair <span class="math notranslate nohighlight">\((k, i)\)</span>, define the unperturbed ECS strength of
+physical line <span class="math notranslate nohighlight">\(i\)</span> as <span class="math notranslate nohighlight">\(s_i(T)=p_i(T)d_i^2\)</span>.  This excludes number
+density and the frequency-dependent stimulated-emission factor.  The
+unperturbed complex frequency of physical
 line <span class="math notranslate nohighlight">\(i\)</span> is</p>
 <div class="math notranslate nohighlight">
 \[\nu_i^{LBL}(T) = \nu_{0,i} + \Delta\nu_{P,0,i}(T,P_0) + i\,G_{P,0,i}(T,P_0).\]</div>
 <p>The residual strength ratio and frequency residual are then formed:</p>
 <div class="math notranslate nohighlight">
-\[\begin{split}r_{i,s}(T) &amp;= \frac{\tilde{S}_{k,s}(T)}{S_{LTE,i}(T)}, \\
+\[\begin{split}r_{i,s}(T) &amp;= \frac{\tilde{S}_{k,s}(T)}{s_i(T)}, \\
 \delta\nu_{i,s}(T) &amp;= \tilde{\nu}_{k,s}(T) - \nu_i^{LBL}(T),\end{split}\]</div>
 <p>where <span class="math notranslate nohighlight">\(k\)</span> is the equivalent line matched to physical line <span class="math notranslate nohighlight">\(i\)</span> in Step 1.</p>
 <p><strong>Step 3 — Extract pressure-normalised Rosenkranz coefficients.</strong>
@@ -966,9 +1060,8 @@ G_{lm,i,s}(T) &amp;= \frac{\mathrm{Re}\!\left[r_{i,s}(T)\right] - 1}{P_0^2}, \\[
 \Delta\nu_{lm,i,s}(T) &amp;= \frac{\mathrm{Re}\!\left[\delta\nu_{i,s}(T)\right]}{P_0^2}.\end{split}\]</div>
 <p>The imaginary part of <span class="math notranslate nohighlight">\(\delta\nu_{i,s}(T)\)</span> — which represents the
 correction to the pressure-broadening half-width — is divided by
-<span class="math notranslate nohighlight">\(P_0^3\)</span> but is not retained as a separate Rosenkranz coefficient
-(it is already captured by the diagonal of <span class="math notranslate nohighlight">\(\mathbf{W}\)</span> at first
-order in <span class="math notranslate nohighlight">\(P\)</span>).</p>
+<span class="math notranslate nohighlight">\(P_0^3\)</span> but is not retained as a separate Rosenkranz coefficient.
+This higher-order correction is not supplied by the first-order diagonal width.</p>
 <p><strong>Step 4 — Polynomial fit in temperature.</strong>
 Each of the three coefficients is fitted as a polynomial in temperature of
 configurable degree <span class="math notranslate nohighlight">\(d\)</span>:</p>
@@ -976,24 +1069,26 @@ configurable degree <span class="math notranslate nohighlight">\(d\)</span>:</p>
 \[\begin{split}Y_{lm,i,s}(T)         &amp;\approx \sum_{n=0}^{d} a_n^{(Y)}\,T^n, \\
 G_{lm,i,s}(T)         &amp;\approx \sum_{n=0}^{d} a_n^{(G)}\,T^n, \\
 \Delta\nu_{lm,i,s}(T) &amp;\approx \sum_{n=0}^{d} a_n^{(DV)}\,T^n.\end{split}\]</div>
-<p>These polynomials are stored using the <code class="docutils literal notranslate"><span class="pre">POLY</span></code> temperature model (see
-<a class="reference internal" href="#lbl-line-shape-params"><span class="std std-ref">Line Shape Parameters</span></a>) for each broadening species separately and
-are then evaluated at runtime using the ordinary VMR-weighted sum of the
-<a class="reference internal" href="#lbl-line-shape-params"><span class="std std-ref">line shape parameter</span></a> framework, with the
-coefficients attached to physical line <span class="math notranslate nohighlight">\(i\)</span>.</p>
+<p>These polynomials describe each broadening species separately. Their
+contributions to a physical line <span class="math notranslate nohighlight">\(i\)</span> are combined using the
+volume-mixing-ratio weights of the <a class="reference internal" href="#lbl-line-shape-params"><span class="std std-ref">line shape parameter</span></a> model.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>Setting <code class="docutils literal notranslate"><span class="pre">rosenkranz_fit_order</span> <span class="pre">=</span> <span class="pre">1</span></code> retains only <span class="math notranslate nohighlight">\(Y_{lm}\)</span> and is
-appropriate for moderate pressures where the quadratic-in-pressure corrections
-are negligible.  Setting it to 2 also fits <span class="math notranslate nohighlight">\(G_{lm}\)</span> and
-<span class="math notranslate nohighlight">\(\Delta\nu_{lm}\)</span>, which is necessary at higher pressures or when
-second-order effects are important (e.g. near the Q-branch of O <sub>2</sub>
-at tens of GHz).</p>
-<p>The polynomial fits implicitly assume that the reference pressure <span class="math notranslate nohighlight">\(P_0\)</span>
-is fixed; the resulting coefficients must be used at the same pressure
-normalisation.  This is handled automatically when the output of
-<code class="docutils literal notranslate"><span class="pre">abs_bandsLineMixingAdaptation</span></code> is fed back into the ordinary line-by-line
-calculation.</p>
+<p>A first-order expansion retains only <span class="math notranslate nohighlight">\(Y_{lm}\)</span> and is appropriate for
+moderate pressures where the quadratic-in-pressure corrections are negligible.
+A second-order expansion also retains <span class="math notranslate nohighlight">\(G_{lm}\)</span> and
+<span class="math notranslate nohighlight">\(\Delta\nu_{lm}\)</span> within the range where a perturbation expansion remains
+accurate; increasing the order does not make it valid for arbitrarily strong
+mixing.</p>
+<p>Adaptation fits each collision partner separately.  For a mixture, second-order
+perturbation theory contains products <span class="math notranslate nohighlight">\(x_sx_t\mathbf{R}^{(s)}
+\mathbf{R}^{(t)}\)</span> between different partners.  Averaging independently fitted
+per-partner coefficients cannot in general reproduce these cross terms.  A
+second-order adapted mixture therefore need not agree with the full ECS
+calculation that combines the matrices before diagonalisation.</p>
+<p>The indicated powers of pressure are restored when evaluating the expansion.
+Coefficients inferred at one finite <span class="math notranslate nohighlight">\(P_0\)</span> need not reproduce the full
+ECS calculation at another pressure, even with an accurate temperature fit.</p>
 </div>
 </section>
 </section>

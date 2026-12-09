@@ -1,0 +1,735 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link href="_static/favicon-16x16.png" sizes="16x16" rel="icon" type="image/png">
+    <link href="_static/favicon-32x32.png" sizes="32x32" rel="icon" type="image/png">
+    <link rel="apple-touch-icon" sizes="180x180" href="_static/apple-touch-icon.png" type="image/png">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RT3 reference solver &mdash; ARTS 3.0.0dev11 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="_static/plot_directive.css" />
+      <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=73457b95" />
+
+  
+    <link rel="canonical" href="https://atmtools.github.io/arts-docs-master/dev.rt3.html" />
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=0f9bcd94"></script>
+      <script src="_static/doctools.js?v=9bcbadda"></script>
+      <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="_static/copybutton.js?v=f281be69"></script>
+      <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+      <script>window.MathJax = {"loader": {"load": ["[tex]/boldsymbol"]}, "tex": {"inlineMath": [["$", "$"], ["\\(", "\\)"]], "processEscapes": true, "packages": {"[+]": ["boldsymbol"]}}, "options": {"ignoreHtmlClass": "tex2jax_ignore|mathjax_ignore|document", "processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="author" title="About these documents" href="about.html" />
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Heating-rate reference tests" href="dev.heating.html" />
+    <link rel="prev" title="RT4 reference solver" href="dev.rt4.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html">
+            
+              <img src="_static/arts-logo-light-bg.svg" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="about.html">About</a></li>
+<li class="toctree-l1"><a class="reference internal" href="installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples.html">Examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="users.html">Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="workspace.html">The Workspace</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pyarts3.html">API Reference</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="devs.html">For Developers</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="dev.classes.html">ARTS Classes and Structs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dev.error.html">Errors inside the C++ code</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dev.matpack.html">Matpack</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dev.workspace.html">Workspace</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dev.plots.html">Plot Modules for GUI Integration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dev.edit.html">Editor modules for GUI integration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dev.gui.html">Plot GUI architecture</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dev.doc.html">Documentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dev.licenses.html">Licences of bundled code</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dev.xml.html">XML IO</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dev.species.html">Adding new species to ARTS</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dev.arts2missing.html">ARTS 2 Capabilities Missing from ARTS 3</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dev.arts2notintended.html">ARTS 2 Features Not Intended for ARTS 3</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dev.lbl.html">Line-by-line implementation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dev.tmatrix.html">T-matrix implementation and validation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dev.rt4.html">RT4 reference solver</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">RT3 reference solver</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#provenance">Provenance</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#design-of-the-port">Design of the port</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#validation-of-the-port">Validation of the port</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#build">Build</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#tests">Tests</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#interface">Interface</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#conventions">Conventions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#inputs-from-arts-data">Inputs from ARTS data</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#limitations">Limitations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#mapping-to-vdisort-inputs">Mapping to VDISORT inputs</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="dev.heating.html">Heating-rate reference tests</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dev.disort.html">DISORT implementation and validation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dev.disort.html#implementation-array-layouts">Implementation array layouts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dev.surface_emissivity.html">Surface emissivity integration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dev.radiative_transfer.html">Radiative-transfer implementation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dev.oem.html">Developing the OEM interface</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dev.oem.html#matching-grid-covariance-helper">Matching-grid covariance helper</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dev.oem.html#python-attribute-guards">Python attribute guards</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="indices.html">Indices</a></li>
+<li class="toctree-l1"><a class="reference internal" href="bibliography.html">Bibliography</a></li>
+<li class="toctree-l1"><a class="reference internal" href="contact.html">Contact</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">ARTS</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="devs.html">For Developers</a></li>
+      <li class="breadcrumb-item active">RT3 reference solver</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/dev.rt3.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="rt3-reference-solver">
+<h1>RT3 reference solver<a class="headerlink" href="#rt3-reference-solver" title="Link to this heading"></a></h1>
+<p>RT3 is Evans’ polarized doubling-adding solver for randomly oriented
+particles, from the polradtran package.  ARTS 3 keeps it as an external
+reference for validating other solvers, in particular the paths of the
+polarized discrete-ordinate solver VDISORT that RT4 (<a class="reference internal" href="dev.rt4.html"><span class="doc">RT4 reference solver</span></a>) cannot
+check: the solar beam, the Fourier modes m &gt; 0, and U and V.  RT3 solves the
+plane-parallel radiative transfer equation with a direct (solar) beam and
+thermal sources, for every Fourier azimuth mode and the Stokes components
+[I], [I, Q], [I, Q, U] or [I, Q, U, V].  Its equations are in
+<a class="reference internal" href="concept.rt3.html"><span class="doc">RT3 polarized doubling-adding solver</span></a>.</p>
+<p>The C++ is in <code class="docutils literal notranslate"><span class="pre">src/core/polradtran/rt3</span></code>, and what RT3 shares with RT4 is
+in <code class="docutils literal notranslate"><span class="pre">src/core/polradtran</span></code>.  The Python bindings are the submodules
+<code class="docutils literal notranslate"><span class="pre">pyarts3.arts.rt3</span></code> and <code class="docutils literal notranslate"><span class="pre">pyarts3.arts.polradtran</span></code>.  There are no workspace
+methods, variables or agendas.  The headers and the docstrings of the
+bindings are the reference for names, fields, defaults and array layouts.
+This page describes the design and the conventions.</p>
+<section id="provenance">
+<h2>Provenance<a class="headerlink" href="#provenance" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>K. F. Evans’ polradtran is distributed from
+<a class="reference external" href="https://nit.coloradolinux.com/polrad.html">https://nit.coloradolinux.com/polrad.html</a> under the MIT licence.  RT3 is
+described by <span id="id1">Evans and Stephens [<a class="reference internal" href="bibliography.html#id224" title="K.F. Evans and G.L. Stephens. A new polarized atmospheric radiative transfer model. Journal of Quantitative Spectroscopy and Radiative Transfer, 46(5):413-423, 1991. URL: https://www.sciencedirect.com/science/article/pii/002240739190043P, doi:https://doi.org/10.1016/0022-4073(91)90043-P.">11</a>]</span>.  ARTS 2 never shipped RT3.
+<code class="docutils literal notranslate"><span class="pre">3rdparty/polradtran</span></code> keeps Evans’ licence, his <code class="docutils literal notranslate"><span class="pre">README</span></code> and his
+benchmark scripts, unchanged; its <code class="docutils literal notranslate"><span class="pre">README.ARTS</span></code> gives their origin.</p></li>
+<li><p>ARTS keeps no Fortran: RT3 is a C++ port of Evans’ <code class="docutils literal notranslate"><span class="pre">RADTRAN</span></code> and of the
+routines it calls.</p></li>
+<li><p>As for RT4, the scattering properties are passed in memory: scattering sets
+(extinction, scattering coefficient and Legendre series), with a set index
+per layer, in place of Evans’ scattering files.  Each set is processed
+once.  With delta-M, the coefficients above the end of a series are zero.</p></li>
+</ul>
+</section>
+<section id="design-of-the-port">
+<h2>Design of the port<a class="headerlink" href="#design-of-the-port" title="Link to this heading"></a></h2>
+<p>The port follows the same paradigms as RT4’s (see <a class="reference internal" href="dev.rt4.html"><span class="doc">RT4 reference solver</span></a>):</p>
+<ul class="simple">
+<li><p>Evans’ routines are ported one to one, as functions named after them in
+lower case, in files named after Evans’ files.</p></li>
+<li><p>What RT3 and RT4 share exists once, in the <code class="docutils literal notranslate"><span class="pre">polradtran</span></code> namespace.  This
+covers the doubling, the adding, the internal radiance, the non-scattering
+layer, the sky radiance, the Lambertian and Fresnel grounds, the external
+surface layer, the level loop, the initial sublayer and the work data.
+RT4 uses the shared code in the azimuthal mode 0, with the thermal source
+alone.</p></li>
+<li><p>The quadratures, the Planck function (SI, per hertz) and the Fresnel
+amplitudes are ARTS’s, and the matrix algebra is BLAS and LAPACK.</p></li>
+<li><p>The ground is data: for every azimuth mode, the solver core takes the
+ground’s reflection, its own radiance, and the radiance it reflects from
+the direct beam per unit of direct flux.  The direct flux that reaches the
+ground is computed inside the core, which adds that part itself.</p></li>
+<li><p>All scratch arrays live in RT3’s work data, which extends RT4’s.  The
+solver sizes it, so repeated calls with the same sizes allocate nothing.
+Its values between calls are unspecified, except the table of the FFT.  No
+other state is kept, so concurrent solves are safe.</p></li>
+</ul>
+<p>What is particular to RT3:</p>
+<ul class="simple">
+<li><p><strong>Scattering.</strong>  A Legendre series of the six scattering-plane elements is
+a vector of rtepack’s compact planar Mueller matrices, with the elements
+named, not in the column order of RT3’s files.</p>
+<ul>
+<li><p>The phase matrices in the meridional planes are full Mueller matrices,
+of which only the leading nstokes x nstokes block is transformed.</p></li>
+<li><p>The Stokes rotations are rtepack’s closed-form rotation of the compact
+matrix.  Evans’ symmetry operation on the off-diagonal 2 x 2 blocks is
+rtepack’s mirror.</p></li>
+<li><p>The Legendre polynomials are those of ARTS’s Legendre module, made once
+for all six series.  The cosine of the scattering angle is clamped to
+[-1, 1].</p></li>
+<li><p>Every scattering set is precomputed for every azimuth mode.</p></li>
+</ul>
+</li>
+<li><p><strong>Delta-M.</strong>  A division by zero in the delta-M scaling (a non-positive
+extinction, <code class="docutils literal notranslate"><span class="pre">1</span> <span class="pre">-</span> <span class="pre">f</span> <span class="pre">=</span> <span class="pre">0</span></code> or <code class="docutils literal notranslate"><span class="pre">1</span> <span class="pre">-</span> <span class="pre">albedo</span> <span class="pre">f</span> <span class="pre">=</span> <span class="pre">0</span></code>) throws, where the
+Fortran returned NaN or infinity.</p></li>
+<li><p><strong>Normalisation check.</strong>  RT3’s discrete normalisation check throws
+instead of stopping, and it also catches NaN.</p></li>
+<li><p><strong>FFT.</strong>  Evans’ real FFT is self-contained, in its own source file, and is
+used by nothing outside the scattering routines.  It needs a power of two
+of values but has no other size limit.  Its phase table grows as needed
+and lives in the work data.  Another FFT can replace it, if it gives the
+same packed format and scaling, which the header documents.</p></li>
+</ul>
+</section>
+<section id="validation-of-the-port">
+<h2>Validation of the port<a class="headerlink" href="#validation-of-the-port" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>The port was compared with the Fortran, routine by routine and as a whole,
+on random inputs that cover every branch: 1 to 4 Stokes components, every
+quadrature with extra angles, azimuth orders, delta-M, every source, both
+grounds, gas, thin, thick and shared layers, and each of RT3’s Legendre
+summation cases.</p></li>
+<li><p>The tolerance paradigm is RT4’s: a few units of rounding, times the
+amplification of the computation.  For the doubling, that is <span class="math notranslate nohighlight">\(2^n\)</span>
+times the condition number of <code class="docutils literal notranslate"><span class="pre">1</span> <span class="pre">-</span> <span class="pre">R</span> <span class="pre">R</span></code>.  Any replaced numerics add a
+separate term.</p></li>
+<li><p>The Fortran outputs of the branch-covering cases are kept as constants in
+<code class="docutils literal notranslate"><span class="pre">src/core/polradtran/rt3/test</span></code>, and the port is compared with them in
+the same way.  The test also runs every case with one work data shared over
+all cases, and with one that starts out as NaN, and requires identical
+bits.</p></li>
+<li><p>The diagonal of the initial sublayer’s transmission keeps the Fortran’s
+form, <code class="docutils literal notranslate"><span class="pre">1</span> <span class="pre">-</span> <span class="pre">f</span> <span class="pre">(1</span> <span class="pre">-</span> <span class="pre">albedo</span> <span class="pre">P)</span></code>, rounded once.  The sublayer’s optical
+thickness f is as small as <code class="docutils literal notranslate"><span class="pre">max_delta_tau</span></code>, so the last bit of the
+diagonal is a relative <code class="docutils literal notranslate"><span class="pre">eps</span> <span class="pre">/</span> <span class="pre">max_delta_tau</span></code> of f, and the doubling
+carries it to the radiances.  Another rounding order would move the
+radiances by that much.</p></li>
+</ul>
+</section>
+<section id="build">
+<h2>Build<a class="headerlink" href="#build" title="Link to this heading"></a></h2>
+<p>RT3 is C++ and is always built, like RT4.  Its arrays are sized to the
+problem, so the large static buffers of the Fortran are gone.</p>
+</section>
+<section id="tests">
+<h2>Tests<a class="headerlink" href="#tests" title="Link to this heading"></a></h2>
+<p>Every reference is either Evans’ own benchmark output or a closed form
+derived in the test.  None is an output of this build.  The C++ tests are in
+<code class="docutils literal notranslate"><span class="pre">src/core/polradtran/rt3/test</span></code>.  The Python tests in <code class="docutils literal notranslate"><span class="pre">tests/core/rt3</span></code>
+repeat several of them through the bindings and serve as the usage examples.</p>
+<ul class="simple">
+<li><p><strong>Quadrature exactness</strong> of the three rules.</p></li>
+<li><p><strong>Evans’ Mie benchmark</strong> (<code class="docutils literal notranslate"><span class="pre">runmietest</span></code>, the Mie case of
+<span id="id2">Evans and Stephens [<a class="reference internal" href="bibliography.html#id224" title="K.F. Evans and G.L. Stephens. A new polarized atmospheric radiative transfer model. Journal of Quantitative Spectroscopy and Radiative Transfer, 46(5):413-423, 1991. URL: https://www.sciencedirect.com/science/article/pii/002240739190043P, doi:https://doi.org/10.1016/0022-4073(91)90043-P.">11</a>]</span>).  It has a Mie layer of optical depth 1 and
+single-scattering albedo 0.99 over a Lambertian ground, under a grazing
+sun.  It uses Gauss streams and every Stokes component, and gives I, Q, U,
+V and the fluxes at both levels, at 0, 90 and 180 deg.  The Python test
+reads the scattering file and the expected output from the script itself.</p></li>
+<li><p><strong>Evans’ general benchmark</strong> (<code class="docutils literal notranslate"><span class="pre">runtesta</span></code>): a Rayleigh layer over a Mie
+layer with gas absorption, solar and thermal sources at 3 um, and a
+Lambertian ground.</p></li>
+<li><p><strong>Gas-only atmospheres</strong>, with the thermal source and 1 to 4 Stokes
+components, at microwave and infrared frequencies.  They run over a
+Lambertian ground with double Gauss streams and over a Fresnel ground with
+Gauss streams and extra angles.  The reference is the exact solution with
+the Planck function linear in optical depth, and every m &gt; 0 mode and U,
+V must be exactly 0.</p></li>
+<li><p><strong>Single scattering</strong> by a thin conservative Rayleigh layer over a black
+ground, lit by the beam, with 1 to 4 Stokes components.  The reference
+Stokes column is built from the vector geometry of dipole scattering,
+independently of RT3’s rotation formulas.  It fixes RT3’s azimuth origin
+and sense, Q, and the sign of U.  The neglected multiple scattering must
+shrink with the optical depth.</p></li>
+<li><p><strong>Delta-M with f = 0</strong> is the identity.</p></li>
+<li><p><strong>The direct beam</strong> with the delta-M scaled optical depth.</p></li>
+<li><p><strong>Extra angles</strong> with Lobatto and double Gauss leave the radiances on the
+nodes unchanged, and an extra angle on a node reproduces it.</p></li>
+<li><p><strong>Isothermal Kirchhoff</strong>: I = B and Q = U = V = 0 in an isothermal
+Rayleigh medium over a Fresnel ground, also beyond the Fortran’s array
+sizes.</p></li>
+<li><p><strong>The error paths.</strong></p></li>
+</ul>
+<p>Evans’ tables were printed by his <code class="docutils literal notranslate"><span class="pre">OUTPUT_FILE</span></code>, which sums the Fourier
+series in single precision and prints six significant digits.  The tolerance
+of each entry is therefore half a unit in its last printed digit, plus a
+bound on that single-precision summation error.  The <code class="docutils literal notranslate"><span class="pre">runtesta</span></code> table was
+made with Evans’ five-digit Planck constants.  RT3 evaluates the Planck
+function only at the interface, ground and sky temperatures, so the test
+reproduces the five-digit Planck values exactly: it passes the temperatures
+at which ARTS’s Planck function equals the five-digit one.</p>
+<p>The comparison of VDISORT with RT3 is in
+<code class="docutils literal notranslate"><span class="pre">src/core/disort-cpp/test/vdisort</span></code>, whose <code class="docutils literal notranslate"><span class="pre">COVERAGE.md</span></code> lists its cases.
+Its part E solves the problems of Evans’ two scripts, read from the
+scripts, with VDISORT.  See <a class="reference internal" href="#mapping-to-vdisort-inputs">Mapping to VDISORT inputs</a>.</p>
+</section>
+<section id="interface">
+<h2>Interface<a class="headerlink" href="#interface" title="Link to this heading"></a></h2>
+<p>A problem (<code class="docutils literal notranslate"><span class="pre">rt3.h</span></code>) describes:</p>
+<ul class="simple">
+<li><p>the streams: the number of quadrature nodes per hemisphere, the quadrature
+rule, and optional zero-weight extra angles, with any rule;</p></li>
+<li><p>the highest Fourier azimuth mode;</p></li>
+<li><p>the sources: the direct beam (its flux on the horizontal plane at the top,
+and its zenith cosine), and whether the layers and a Lambertian ground
+emit thermally;</p></li>
+<li><p>delta-M scaling on or off;</p></li>
+<li><p>the layers, top-down: the interface heights, the interface temperatures,
+the scalar gas extinction of each layer, and for each layer a scattering
+set or none (gas only);</p></li>
+<li><p>the scattering sets: the particle extinction and scattering coefficients,
+and the Legendre series of the scattering-plane matrix;</p></li>
+<li><p>the boundaries: the sky temperature, and the ground with its temperature;</p></li>
+<li><p>the largest optical thickness of the initial doubling sublayer;</p></li>
+<li><p>the frequency.</p></li>
+</ul>
+<p>The result holds the streams with their weights; the Fourier coefficients of
+the upward and downward radiance at every level, mode and stream; and the
+upward and downward fluxes.  A function in <code class="docutils literal notranslate"><span class="pre">rt3.h</span></code> sums the coefficients
+at given azimuths, as Evans’ <code class="docutils literal notranslate"><span class="pre">OUTPUT_FILE</span></code> does, in double precision.  The
+Python classes take every field as a keyword argument with the C++ default.
+The ground is returned as a copy, and the solve releases the GIL.</p>
+</section>
+<section id="conventions">
+<h2>Conventions<a class="headerlink" href="#conventions" title="Link to this heading"></a></h2>
+<p><strong>Geometry and azimuth.</strong></p>
+<ul class="simple">
+<li><p>A right-handed frame with z pointing up, out of the medium.  A ray
+propagating at zenith cosine mu_z (&gt; 0 upward) and azimuth phi has the
+direction <code class="docutils literal notranslate"><span class="pre">k</span> <span class="pre">=</span> <span class="pre">(sin(theta)</span> <span class="pre">cos(phi),</span> <span class="pre">sin(theta)</span> <span class="pre">sin(phi),</span> <span class="pre">mu_z)</span></code>.</p></li>
+<li><p>The direct beam propagates downward toward phi = 0.  So phi is the
+azimuth of the propagation direction of a ray, counted from x toward y,
+relative to the propagation direction of the beam.  For upwelling
+radiation, phi = 0 is forward scattering in azimuth.</p></li>
+<li><p>The single-scattering test pins this frame, together with the sign of U,
+against the vector construction.  It is the frame of VDISORT’s polarized
+tests, with the beam azimuth phi0 = 0.</p></li>
+</ul>
+<p><strong>Stokes basis.</strong></p>
+<ul class="simple">
+<li><p>[I, Q, U, V], with the meridional plane as the reference.
+<code class="docutils literal notranslate"><span class="pre">h</span> <span class="pre">=</span> <span class="pre">k</span> <span class="pre">x</span> <span class="pre">z</span> <span class="pre">/</span> <span class="pre">|k</span> <span class="pre">x</span> <span class="pre">z|</span></code> is horizontal, and <code class="docutils literal notranslate"><span class="pre">v</span> <span class="pre">=</span> <span class="pre">h</span> <span class="pre">x</span> <span class="pre">k</span></code> lies in the plane
+of k and z.</p></li>
+<li><p>I = I_v + I_h, Q = I_v - I_h and U = 2 Re(E_v E_h*).  The same basis is
+used in both hemispheres.  A warm dielectric surface emits Q &gt; 0 at
+oblique angles.</p></li>
+<li><p>RT3 transports V through F34 (and the Fresnel R4), so V has the sign
+convention of the scattering data.  Evans’ Mie series is in the convention
+of <span id="id3">Evans and Stephens [<a class="reference internal" href="bibliography.html#id224" title="K.F. Evans and G.L. Stephens. A new polarized atmospheric radiative transfer model. Journal of Quantitative Spectroscopy and Radiative Transfer, 46(5):413-423, 1991. URL: https://www.sciencedirect.com/science/article/pii/002240739190043P, doi:https://doi.org/10.1016/0022-4073(91)90043-P.">11</a>]</span>, in which RT3 reproduced the V of Garcia and
+Siewert (1989).  For the same spheres, ARTS’s Mie code gives F34 of the
+opposite sign (see <a class="reference internal" href="#inputs-from-arts-data">Inputs from ARTS data</a>), so RT3 run on ARTS data gives
+-1 times V in the convention of that paper.  Which of the two conventions
+makes V positive for left-hand circular polarization is not tested.</p></li>
+</ul>
+<p><strong>Streams and hemispheres.</strong></p>
+<ul class="simple">
+<li><p>A stream is <code class="docutils literal notranslate"><span class="pre">mu</span> <span class="pre">=</span> <span class="pre">|cos(zenith)|</span></code> in (0, 1], with the same values in both
+hemispheres.  The quadrature nodes come first, ascending, followed by the
+zero-weight extra angles in the order given.</p></li>
+<li><p>The rules are those of RT4 (see <a class="reference internal" href="dev.rt4.html"><span class="doc">RT4 reference solver</span></a>): Gauss, double Gauss and
+Lobatto.  The weights are for the integral over [0, 1] and sum to 1.</p></li>
+<li><p>The extra angles are allowed with every rule; Evans’ RT3 had them with the
+Gauss rule only.  They receive scattering and reflection but carry no
+weight, so they do not change the radiances on the quadrature nodes.</p></li>
+<li><p>The downward hemisphere is radiation propagating downward, toward
+increasing optical depth: RT3’s “+”, printed with mu &gt; 0 by Evans’
+program.  The upward hemisphere is RT3’s “-“.</p></li>
+<li><p><a class="reference internal" href="concept.rt3.html"><span class="doc">RT3 polarized doubling-adding solver</span></a> labels the hemispheres as DISORT does, “+” upward, and
+names the operators of a slab by their outgoing and incident hemispheres.
+The code’s (Evans’) R, T and S of the “+” part are its <span class="math notranslate nohighlight">\(R^{-+}\)</span>,
+<span class="math notranslate nohighlight">\(T^{--}\)</span> and <span class="math notranslate nohighlight">\(S^-\)</span>.  Those of the “-” part are its
+<span class="math notranslate nohighlight">\(R^{+-}\)</span>, <span class="math notranslate nohighlight">\(T^{++}\)</span> and <span class="math notranslate nohighlight">\(S^+\)</span>.  The same holds for RT4.</p></li>
+</ul>
+<p><strong>Fourier series.</strong></p>
+<ul class="simple">
+<li><p>The radiance at azimuth phi is <code class="docutils literal notranslate"><span class="pre">sum_m</span> <span class="pre">c_m</span> <span class="pre">cos(m</span> <span class="pre">phi)</span></code> for I and Q, and
+<code class="docutils literal notranslate"><span class="pre">sum_m</span> <span class="pre">c_m</span> <span class="pre">sin(m</span> <span class="pre">phi)</span></code> for U and V, for m = 0 up to the highest mode.
+These are RT3’s cosine modes of I and Q and sine modes of U and V.  The
+m = 0 coefficients of U and V are 0.</p></li>
+<li><p>At phi = 90 deg only the odd modes of U and V contribute, and at 0 and 180
+deg U and V vanish.  Evans’ tables at 0, 90 and 180 deg therefore do not
+test the even modes of U and V; the single-scattering test does.</p></li>
+<li><p>With only thermal sources, every m &gt; 0 mode and U and V are exactly 0.</p></li>
+</ul>
+<p><strong>Layers, levels and units.</strong></p>
+<ul class="simple">
+<li><p>Layers and levels are top-down.  Level 0 is the top, and the last level is
+just above the ground.  Only the differences of the interface heights are
+used; the extinctions are in the reciprocal unit.</p></li>
+<li><p>The frequency is in Hz.  The radiances are in W m-2 Hz-1 sr-1, the fluxes
+and the direct flux in W m-2 Hz-1.  The problem is linear in its sources,
+so a solar-only result does not depend on the frequency.</p></li>
+<li><p>The fluxes are <code class="docutils literal notranslate"><span class="pre">2</span> <span class="pre">pi</span> <span class="pre">sum_i</span> <span class="pre">w_i</span> <span class="pre">mu_i</span> <span class="pre">c_0</span></code>; only I and Q can be non-zero.
+The downward flux includes the direct beam <code class="docutils literal notranslate"><span class="pre">F</span> <span class="pre">exp(-tau</span> <span class="pre">/</span> <span class="pre">mu0)</span></code> in I,
+with the delta-M scaled optical depth when delta-M is on.  The downward
+radiance does not include the direct beam.</p></li>
+</ul>
+<p><strong>Scattering sets.</strong></p>
+<ul>
+<li><p>The extinction and scattering coefficients are those of the particles,
+per unit length.  The scalar, unpolarized gas extinction is added per
+layer, and the single-scattering albedo of a layer is
+<code class="docutils literal notranslate"><span class="pre">scattering</span> <span class="pre">/</span> <span class="pre">(extinction</span> <span class="pre">+</span> <span class="pre">gas)</span></code>.</p></li>
+<li><p>The Legendre series is that of the scattering-plane phase matrix</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="p">[[</span><span class="n">F11</span><span class="p">,</span> <span class="n">F12</span><span class="p">,</span>   <span class="mi">0</span><span class="p">,</span>   <span class="mi">0</span><span class="p">],</span>
+ <span class="p">[</span><span class="n">F12</span><span class="p">,</span> <span class="n">F22</span><span class="p">,</span>   <span class="mi">0</span><span class="p">,</span>   <span class="mi">0</span><span class="p">],</span>
+ <span class="p">[</span>  <span class="mi">0</span><span class="p">,</span>   <span class="mi">0</span><span class="p">,</span> <span class="n">F33</span><span class="p">,</span> <span class="n">F34</span><span class="p">],</span>
+ <span class="p">[</span>  <span class="mi">0</span><span class="p">,</span>   <span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="n">F34</span><span class="p">,</span> <span class="n">F44</span><span class="p">]]</span>
+</pre></div>
+</div>
+<p>as a plain Legendre series in cos(Theta),
+<code class="docutils literal notranslate"><span class="pre">F</span> <span class="pre">=</span> <span class="pre">sum_l</span> <span class="pre">c_l</span> <span class="pre">P_l(cos(Theta))</span></code>.  The basis is that of the scattering
+plane, with Q = I_par - I_perp, so Rayleigh scattering has
+F12 = -3/4 sin^2(Theta).</p>
+</li>
+<li><p>The coefficients include the factor 2 l + 1, so Henyey-Greenstein has
+<code class="docutils literal notranslate"><span class="pre">(2</span> <span class="pre">l</span> <span class="pre">+</span> <span class="pre">1)</span> <span class="pre">g^l</span></code>.  The phase function is normalised to 1 over 4 pi: the
+F11 coefficient of degree 0 must be 1.</p></li>
+<li><p>RT3 sums only F11 for one Stokes component.  Trailing all-zero
+coefficients are dropped before the solve.</p></li>
+<li><p>With delta-M, every set is scaled with M = 2 times the number of streams,
+including the extra angles, because RT3 passes its total stream count:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">f</span></code> is the F11 coefficient of degree M divided by 2 M + 1;</p></li>
+<li><p>the extinction becomes <code class="docutils literal notranslate"><span class="pre">(1</span> <span class="pre">-</span> <span class="pre">omega</span> <span class="pre">f)</span> <span class="pre">k</span></code>;</p></li>
+<li><p>the albedo becomes <code class="docutils literal notranslate"><span class="pre">(1</span> <span class="pre">-</span> <span class="pre">f)</span> <span class="pre">omega</span> <span class="pre">/</span> <span class="pre">(1</span> <span class="pre">-</span> <span class="pre">omega</span> <span class="pre">f)</span></code>;</p></li>
+<li><p>the series becomes <code class="docutils literal notranslate"><span class="pre">(2</span> <span class="pre">l</span> <span class="pre">+</span> <span class="pre">1)</span> <span class="pre">(c_l</span> <span class="pre">/</span> <span class="pre">(2</span> <span class="pre">l</span> <span class="pre">+</span> <span class="pre">1)</span> <span class="pre">-</span> <span class="pre">f</span> <span class="pre">id)</span> <span class="pre">/</span> <span class="pre">(1</span> <span class="pre">-</span> <span class="pre">f)</span></code>,
+with <code class="docutils literal notranslate"><span class="pre">id</span></code> the identity, to degree M - 1, so F12 and F34 become
+<code class="docutils literal notranslate"><span class="pre">c_l</span> <span class="pre">/</span> <span class="pre">(1</span> <span class="pre">-</span> <span class="pre">f)</span></code>.</p></li>
+</ul>
+<p>The beam is attenuated with the scaled extinction.  There is no correction
+of the radiances for the truncated peak.</p>
+</li>
+</ul>
+<p><strong>Sources.</strong></p>
+<ul class="simple">
+<li><p>The direct beam is on when its flux is positive, and it requires a
+Lambertian ground.</p></li>
+<li><p>The thermal switch turns the emission of the layers on or off:
+<code class="docutils literal notranslate"><span class="pre">(1</span> <span class="pre">-</span> <span class="pre">omega)</span> <span class="pre">B</span></code>, with B linear in optical depth.  It does the same for
+the emission of a Lambertian ground, <code class="docutils literal notranslate"><span class="pre">(1</span> <span class="pre">-</span> <span class="pre">A)</span> <span class="pre">B</span></code>.</p></li>
+<li><p>The sky and a Fresnel ground always emit, as in RT3; set their
+temperatures to 0 K to remove them.</p></li>
+<li><p>The Planck function is 0 at 0 K, and negative temperatures are rejected.
+With thermal emission, every interface temperature must be positive.</p></li>
+</ul>
+<p><strong>Grounds.</strong></p>
+<ul class="simple">
+<li><p>Lambertian (RT3 ‘L’): reflection <code class="docutils literal notranslate"><span class="pre">2</span> <span class="pre">A</span> <span class="pre">mu_j</span> <span class="pre">w_j</span></code> of the m = 0 mode into
+every stream, I to I only, and direct-beam reflection
+<code class="docutils literal notranslate"><span class="pre">A</span> <span class="pre">F_direct(ground)</span> <span class="pre">/</span> <span class="pre">pi</span></code>.  The diffuse reflection conserves energy on
+the streams only with double Gauss (<code class="docutils literal notranslate"><span class="pre">2</span> <span class="pre">sum</span> <span class="pre">mu</span> <span class="pre">w</span> <span class="pre">=</span> <span class="pre">1</span></code>).</p></li>
+<li><p>Fresnel (RT3 ‘F’): specular reflection in every mode, under a medium of
+index 1.  The reflection is <code class="docutils literal notranslate"><span class="pre">[[R1,</span> <span class="pre">R2,</span> <span class="pre">0,</span> <span class="pre">0],</span> <span class="pre">[R2,</span> <span class="pre">R1,</span> <span class="pre">0,</span> <span class="pre">0],</span> <span class="pre">[0,</span> <span class="pre">0,</span> <span class="pre">R3,</span>
+<span class="pre">-R4],</span> <span class="pre">[0,</span> <span class="pre">0,</span> <span class="pre">R4,</span> <span class="pre">R3]]</span></code>, with <code class="docutils literal notranslate"><span class="pre">R1</span> <span class="pre">=</span> <span class="pre">(|r_v|^2</span> <span class="pre">+</span> <span class="pre">|r_h|^2)</span> <span class="pre">/</span> <span class="pre">2</span></code>,
+<code class="docutils literal notranslate"><span class="pre">R2</span> <span class="pre">=</span> <span class="pre">(|r_v|^2</span> <span class="pre">-</span> <span class="pre">|r_h|^2)</span> <span class="pre">/</span> <span class="pre">2</span></code>, <code class="docutils literal notranslate"><span class="pre">R3</span> <span class="pre">=</span> <span class="pre">Re(r_v</span> <span class="pre">r_h*)</span></code> and
+<code class="docutils literal notranslate"><span class="pre">R4</span> <span class="pre">=</span> <span class="pre">Im(r_v</span> <span class="pre">r_h*)</span></code>.  The emission is <code class="docutils literal notranslate"><span class="pre">[(1</span> <span class="pre">-</span> <span class="pre">R1)</span> <span class="pre">B,</span> <span class="pre">-R2</span> <span class="pre">B,</span> <span class="pre">0,</span> <span class="pre">0]</span></code>.
+Without a beam the field is azimuthally symmetric, so R3 and R4 never
+act.</p></li>
+</ul>
+</section>
+<section id="inputs-from-arts-data">
+<h2>Inputs from ARTS data<a class="headerlink" href="#inputs-from-arts-data" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">rt3_arts.h</span></code> builds RT3 inputs from ARTS-native data.</p>
+<p><strong>The scattering set at an atmospheric point</strong> comes from the Legendre
+series that the scattering species give themselves (their TRO spectral bulk
+properties):</p>
+<ul class="simple">
+<li><p>The species’ coefficients on the orthonormal Y_l0 are converted to plain
+Legendre coefficients, <code class="docutils literal notranslate"><span class="pre">c_l</span> <span class="pre">=</span> <span class="pre">a_l</span> <span class="pre">sqrt((2</span> <span class="pre">l</span> <span class="pre">+</span> <span class="pre">1)</span> <span class="pre">/</span> <span class="pre">4</span> <span class="pre">pi)</span></code>.</p></li>
+<li><p>The elements are ARTS’s, by name, without any sign change.  The series is
+normalised so that its F11 coefficient of degree 0 is 1.</p></li>
+<li><p>The extinction is K11, and the scattering coefficient is K11 - a1, per
+metre.</p></li>
+<li><p>The phase-function integral <code class="docutils literal notranslate"><span class="pre">4</span> <span class="pre">pi</span> <span class="pre">c_0(F11)</span></code> must equal K11 - a1, to a
+tolerance relative to K11.  Otherwise it is an error: RT3 normalises the
+series and takes the albedo from the scattering coefficient, so a mismatch
+would change the scattered energy silently.  An infinite tolerance
+disables the check.</p></li>
+<li><p>Without particles, the set has zero extinction and scattering and an
+isotropic, depolarizing series.</p></li>
+<li><p>Only species that can give a Legendre series can be used.  Gridded TRO
+data must first be converted to a Legendre series.  ARO data cannot be
+used, because RT3 takes randomly oriented particles only.</p></li>
+</ul>
+<p><strong>Sign conventions.</strong>  The mapping without sign changes is the one under
+which RT3 transports ARTS’s Stokes vector:</p>
+<ul class="simple">
+<li><p>ARTS’s laboratory-frame phase matrix, for the propagation directions
+(za, aa), equals the vector-geometry phase matrix of the same F in RT3’s
+meridional basis, element by element and F34 included.  The angles map as
+<code class="docutils literal notranslate"><span class="pre">mu</span> <span class="pre">=</span> <span class="pre">cos(za)</span></code> and <code class="docutils literal notranslate"><span class="pre">phi</span> <span class="pre">=</span> <span class="pre">-aa</span></code>: ARTS’s azimuth runs clockwise seen
+from above, RT3’s counterclockwise.  This is tested against vector
+geometry in VDISORT’s ARTS-input test.</p></li>
+<li><p>Against an external reference, the ARTS-input test of RT3 reproduces
+Evans’ runmietest series from ARTS’s Mie code.  These are spheres of
+refractive index 1.44 at 0.951 um, with a gamma distribution of effective
+radius 0.2 um and effective variance 0.07.  F11, F12 and F33 (and
+F22 = F11, F44 = F33) agree with Evans’ table, and F34 agrees with the
+opposite sign.</p></li>
+<li><p>So F12, the meridional U and the relative sign of F34 are pinned, and RT3
+run on ARTS data gives V with the opposite sign to that convention.</p></li>
+</ul>
+<p><strong>A problem from a propagation path</strong> follows the path conventions of RT4’s
+builder (see <a class="reference internal" href="dev.rt4.html"><span class="doc">RT4 reference solver</span></a>), and uses the same path-layer builder:</p>
+<ul class="simple">
+<li><p>A layer’s scattering set has the mean extinction and scattering of its two
+levels, and the scattering-weighted mean of their normalised series, which
+is the normalised series of the mean phase matrix.</p></li>
+<li><p>A layer with zero mean extinction is gas-only.</p></li>
+<li><p>By default, the Legendre degree is RT3’s limit for the quadrature (see
+<a class="reference internal" href="#limitations">Limitations</a>).  With delta-M it is raised to 2 times the number of
+streams, so that RT3 can read the delta-M fraction.</p></li>
+<li><p>The problem has thermal emission and no beam.  Set the beam and the
+thermal switch on the problem for other sources.</p></li>
+</ul>
+<p><strong>Tests:</strong></p>
+<ul class="simple">
+<li><p>In <code class="docutils literal notranslate"><span class="pre">src/core/polradtran/rt3/test</span></code>:</p>
+<ul>
+<li><p>ARTS’s Rayleigh gas scattering against the closed-form series of
+Evans’ Rayleigh scattering file;</p></li>
+<li><p>Evans’ runmietest series, as above;</p></li>
+<li><p>the path builder against its inputs, and the scattering-weighted layer
+mean of Rayleigh and Henyey-Greenstein scattering whose mix changes with
+height;</p></li>
+<li><p>the error paths.</p></li>
+</ul>
+</li>
+<li><p>The three solvers on one ARTS atmosphere, in the VDISORT test directory.
+RT3 and VDISORT get the same inputs by different routes, and they agree to
+their doubling error, which is proportional to <code class="docutils literal notranslate"><span class="pre">max_delta_tau</span></code>.</p></li>
+<li><p>The Python tests in <code class="docutils literal notranslate"><span class="pre">tests/core/disort</span></code>, which run the builders through
+<code class="docutils literal notranslate"><span class="pre">pyarts3</span></code> and overlay the per-type plots of the three solutions.</p></li>
+</ul>
+</section>
+<section id="limitations">
+<h2>Limitations<a class="headerlink" href="#limitations" title="Link to this heading"></a></h2>
+<ul>
+<li><p><strong>Legendre truncation is an error.</strong>  RT3 silently truncates a series,
+after delta-M scaling, to its highest kept degree:</p>
+<ul class="simple">
+<li><p>Gauss: <code class="docutils literal notranslate"><span class="pre">4</span> <span class="pre">nmu</span> <span class="pre">-</span> <span class="pre">3</span></code>;</p></li>
+<li><p>double Gauss: <code class="docutils literal notranslate"><span class="pre">2</span> <span class="pre">nmu</span> <span class="pre">-</span> <span class="pre">3</span></code>;</p></li>
+<li><p>Lobatto: <code class="docutils literal notranslate"><span class="pre">4</span> <span class="pre">nmu</span> <span class="pre">-</span> <span class="pre">5</span></code>;</p></li>
+<li><p>at least 1, with nmu the quadrature nodes only.</p></li>
+</ul>
+<p>The solver raises an error instead when that would drop a non-zero
+coefficient, and it drops zeros silently.  Delta-M gives the degree
+2 nmu_total - 1, so delta-M is rejected, unless the scaled series vanishes
+there, with:</p>
+<ul class="simple">
+<li><p>double Gauss (nmu &gt;= 2);</p></li>
+<li><p>Gauss with nmu or more extra angles.</p></li>
+</ul>
+</li>
+<li><p><strong>Normalisation.</strong>  The F11 coefficient of degree 0 must be 1, after
+delta-M scaling, to a tight tolerance.  For a series within RT3’s degree
+limit, RT3’s discrete normalisation equals it up to rounding.</p></li>
+<li><p><strong>No array limits.</strong>  Every array is sized to the problem.  Every
+scattering set is precomputed, including an unused one, so memory grows as
+the number of sets times the number of modes times <code class="docutils literal notranslate"><span class="pre">2</span> <span class="pre">N^2</span></code>, with N the
+number of streams times Stokes components.</p></li>
+<li><p><strong>Accuracy.</strong>  The initial doubling sublayer is first order in its slant
+thickness <code class="docutils literal notranslate"><span class="pre">max_delta_tau</span> <span class="pre">/</span> <span class="pre">mu_min</span></code>.  Its transmission is stored as
+<code class="docutils literal notranslate"><span class="pre">1</span> <span class="pre">-</span> <span class="pre">O(max_delta_tau)</span></code>, so the results carry a rounding floor of about
+<code class="docutils literal notranslate"><span class="pre">eps</span> <span class="pre">/</span> <span class="pre">max_delta_tau</span></code>.  The thermal source of a scattering layer is
+linear in optical depth.</p></li>
+<li><p><strong>Cost.</strong>  For each output level, RT3 adds all layers above and below anew,
+so the cost grows as the square of the number of layers, per azimuth mode.
+Every level is returned.</p></li>
+<li><p><strong>Singular inverse.</strong>  The inverse of <code class="docutils literal notranslate"><span class="pre">1</span> <span class="pre">-</span> <span class="pre">R</span> <span class="pre">R</span></code> throws for an exactly
+singular matrix, which is not expected for physical inputs.</p></li>
+<li><p><strong>Grounds.</strong>  Only a Lambertian ground with a beam, and no BRDF.</p></li>
+<li><p><strong>Azimuth sampling.</strong>  RT3 samples the azimuth for its Fourier modes as
+densely as its Legendre degree requires.</p>
+<ul class="simple">
+<li><p>That is exact when the scattering matrix is regular at forward and
+backward scattering, as a physical matrix is: F12 and F34 vanish there,
+F22 + F33 has a double zero at 180 deg, and F22 - F33 has one at 0 deg.</p></li>
+<li><p>For a matrix that is not regular there, the laboratory-frame matrix is
+not a trigonometric polynomial in the azimuth.  RT3’s modes then carry
+an aliasing error that does not fall with <code class="docutils literal notranslate"><span class="pre">max_delta_tau</span></code>.</p></li>
+<li><p>VDISORT and RT4 take the species’ own Fourier modes, and do not sample.</p></li>
+</ul>
+</li>
+</ul>
+<p>RT3 complements RT4: it has the beam, the m &gt; 0 modes and U and V.  But it
+takes only randomly oriented particles (a scattering-plane matrix with six
+elements), a scalar unpolarized gas extinction, and no dichroic extinction.</p>
+</section>
+<section id="mapping-to-vdisort-inputs">
+<h2>Mapping to VDISORT inputs<a class="headerlink" href="#mapping-to-vdisort-inputs" title="Link to this heading"></a></h2>
+<p>The comparison test in <code class="docutils literal notranslate"><span class="pre">src/core/disort-cpp/test/vdisort</span></code> implements this
+mapping, and it is the reference for the code.  Its cases are listed in that
+directory’s <code class="docutils literal notranslate"><span class="pre">COVERAGE.md</span></code>.  Feed both solvers the same scattering sets, so
+that a comparison tests the solvers and not two preprocessing chains.  Give
+VDISORT as many Fourier modes as RT3 has.  For a layer with the set
+(extinction k, scattering sigma, series) and gas extinction <code class="docutils literal notranslate"><span class="pre">k_g</span></code>:</p>
+<ul class="simple">
+<li><p><strong>Quadrature.</strong></p>
+<ul>
+<li><p>Use RT3’s double Gauss with half as many nodes as VDISORT has streams.
+The nodes and weights are then VDISORT’s, to rounding.  RT3’s double
+Gauss rule keeps Legendre degrees up to <code class="docutils literal notranslate"><span class="pre">2</span> <span class="pre">nmu</span> <span class="pre">-</span> <span class="pre">3</span></code> only.</p></li>
+<li><p>VDISORT’s upward stream i is RT3’s upward stream i.  VDISORT’s downward
+streams follow its upward ones, in the same order.</p></li>
+<li><p>RT3 takes extra angles with every rule, so its extra angles can match
+VDISORT’s user angles on identical quadrature streams.  The comparison
+test compares them at seven angles between the streams, at every level
+and azimuth, for the Mie and the multilayer cases.</p></li>
+</ul>
+</li>
+<li><p><strong>Optical depth.</strong>  The cumulative <code class="docutils literal notranslate"><span class="pre">(k</span> <span class="pre">+</span> <span class="pre">k_g)</span> <span class="pre">dz</span></code> at the layer bottoms.
+RT3’s level l is VDISORT’s <code class="docutils literal notranslate"><span class="pre">tau_l</span></code>, with <code class="docutils literal notranslate"><span class="pre">tau_0</span> <span class="pre">=</span> <span class="pre">0</span></code>.</p></li>
+<li><p><strong>Single-scattering albedo.</strong>  <code class="docutils literal notranslate"><span class="pre">omega</span> <span class="pre">=</span> <span class="pre">sigma</span> <span class="pre">/</span> <span class="pre">(k</span> <span class="pre">+</span> <span class="pre">k_g)</span></code>, and 0 for
+gas-only layers.</p></li>
+<li><p><strong>Phase matrix.</strong></p>
+<ul>
+<li><p>Build the ordinary Fourier coefficients on the signed streams (&gt; 0
+upward), without <code class="docutils literal notranslate"><span class="pre">epsilon_m</span></code>:
+<code class="docutils literal notranslate"><span class="pre">C^m(mu_o,</span> <span class="pre">mu_i)</span> <span class="pre">=</span> <span class="pre">(1</span> <span class="pre">/</span> <span class="pre">2</span> <span class="pre">pi)</span> <span class="pre">int</span> <span class="pre">Z(mu_o,</span> <span class="pre">0;</span> <span class="pre">mu_i,</span> <span class="pre">phi')</span> <span class="pre">cos(m</span> <span class="pre">phi')</span> <span class="pre">dphi'</span></code>,
+and <code class="docutils literal notranslate"><span class="pre">S^m</span></code> with <code class="docutils literal notranslate"><span class="pre">sin(m</span> <span class="pre">phi')</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Z</span> <span class="pre">=</span> <span class="pre">L_out^T</span> <span class="pre">F(Theta)</span> <span class="pre">L_in</span></code> is the laboratory-frame phase matrix of the
+series in the meridional basis of <a class="reference internal" href="#conventions">Conventions</a>, from ARTS’s
+polarization geometry (<a class="reference internal" href="concept.polarization.html#sec-polarization-scattering"><span class="std std-ref">Scattering</span></a>), which its
+own test checks against electric fields.  The test’s <code class="docutils literal notranslate"><span class="pre">lab-frame.h</span></code>
+applies it.</p></li>
+<li><p>Combine the coefficients into VDISORT’s diffuse operator without omega,
+weights or <code class="docutils literal notranslate"><span class="pre">epsilon_m</span></code>.</p></li>
+<li><p>For an identical discrete problem, sample at RT3’s own azimuths.  For a
+series that is regular at Theta = 0 and 180 deg, the samples do not
+matter.</p></li>
+<li><p>With fewer than four Stokes components, zero the rows and columns of Z
+from nstokes on before the transform.  RT3 transports the leading block,
+and VDISORT’s other components then stay exactly 0.</p></li>
+</ul>
+</li>
+<li><p><strong>Beam.</strong></p>
+<ul>
+<li><p>VDISORT’s beam Stokes vector is <code class="docutils literal notranslate"><span class="pre">[F</span> <span class="pre">/</span> <span class="pre">mu0,</span> <span class="pre">0,</span> <span class="pre">0,</span> <span class="pre">0]</span></code>, the irradiance
+normal to the beam, with <code class="docutils literal notranslate"><span class="pre">mu0</span></code> the beam cosine, which must not be a
+node.</p></li>
+<li><p>The beam’s phase matrix comes from <code class="docutils literal notranslate"><span class="pre">C^m(mu_i,</span> <span class="pre">-mu0)</span></code> and
+<code class="docutils literal notranslate"><span class="pre">S^m(mu_i,</span> <span class="pre">-mu0)</span></code>.  The beam is a delta in azimuth, so it has cosine
+terms only.</p></li>
+<li><p>The cosine system (I^c, Q^c, U^s, V^s) gets rows I and Q of <code class="docutils literal notranslate"><span class="pre">C^m</span></code> and
+rows U and V of <code class="docutils literal notranslate"><span class="pre">S^m</span></code>.  The sine system (I^s, Q^s, U^c, V^c) gets rows
+I and Q of <code class="docutils literal notranslate"><span class="pre">S^m</span></code> and rows U and V of <code class="docutils literal notranslate"><span class="pre">C^m</span></code>.  VDISORT applies
+<code class="docutils literal notranslate"><span class="pre">epsilon_m</span></code> itself.</p></li>
+<li><p>VDISORT’s beam combination does exactly this.  The diffuse combination
+does not apply to the beam (see <code class="docutils literal notranslate"><span class="pre">COVERAGE.md</span></code>).</p></li>
+</ul>
+</li>
+<li><p><strong>Azimuth.</strong>  VDISORT’s radiance at <code class="docutils literal notranslate"><span class="pre">phi0</span> <span class="pre">+</span> <span class="pre">psi</span></code> is RT3’s at <code class="docutils literal notranslate"><span class="pre">psi</span></code>.
+Both are azimuths of the propagation direction: VDISORT’s beam propagates
+toward <code class="docutils literal notranslate"><span class="pre">phi0</span></code>, and RT3’s toward 0.</p></li>
+<li><p><strong>Sources.</strong></p>
+<ul>
+<li><p>The Planck function is linear in the global optical depth.  The slope is
+<code class="docutils literal notranslate"><span class="pre">(B_bottom</span> <span class="pre">-</span> <span class="pre">B_top)</span> <span class="pre">/</span> <span class="pre">dtau_l</span></code>, and the offset is
+<code class="docutils literal notranslate"><span class="pre">B_top</span> <span class="pre">-</span> <span class="pre">slope</span> <span class="pre">*</span> <span class="pre">tau_top</span></code>.  VDISORT emits <code class="docutils literal notranslate"><span class="pre">(1</span> <span class="pre">-</span> <span class="pre">omega)</span> <span class="pre">B</span></code>, as RT3
+does.</p></li>
+<li><p>The top boundary is <code class="docutils literal notranslate"><span class="pre">B(T_sky)</span></code>, always, because RT3 always includes
+the sky.</p></li>
+<li><p>With thermal emission, the ground emits <code class="docutils literal notranslate"><span class="pre">[(1</span> <span class="pre">-</span> <span class="pre">A)</span> <span class="pre">B_s,</span> <span class="pre">0,</span> <span class="pre">0,</span> <span class="pre">0]</span></code>.</p></li>
+</ul>
+</li>
+<li><p><strong>Lambertian ground.</strong>  VDISORT’s Lambertian modes.  Their diffuse operator
+equals RT3’s <code class="docutils literal notranslate"><span class="pre">2</span> <span class="pre">A</span> <span class="pre">mu</span> <span class="pre">w</span></code>, and their beam reflection equals RT3’s
+<code class="docutils literal notranslate"><span class="pre">A</span> <span class="pre">F_direct</span> <span class="pre">/</span> <span class="pre">pi</span></code>.</p></li>
+<li><p><strong>Fluxes.</strong>  VDISORT’s upward flux is RT3’s upward I flux.  Its downward
+diffuse plus direct flux is RT3’s downward I flux.  The Q fluxes are
+<code class="docutils literal notranslate"><span class="pre">2</span> <span class="pre">pi</span> <span class="pre">sum_i</span> <span class="pre">W_i</span> <span class="pre">mu_i</span></code> times the m = 0 Q radiance over each hemisphere.</p></li>
+<li><p><strong>Delta-M.</strong></p>
+<ul>
+<li><p>RT3’s delta-M corresponds to VDISORT given the scaled set:
+<code class="docutils literal notranslate"><span class="pre">k'</span> <span class="pre">=</span> <span class="pre">(1</span> <span class="pre">-</span> <span class="pre">w</span> <span class="pre">f)</span> <span class="pre">k</span></code> with <code class="docutils literal notranslate"><span class="pre">w</span> <span class="pre">=</span> <span class="pre">sigma</span> <span class="pre">/</span> <span class="pre">k</span></code>, <code class="docutils literal notranslate"><span class="pre">sigma'</span> <span class="pre">=</span> <span class="pre">(1</span> <span class="pre">-</span> <span class="pre">f)</span> <span class="pre">sigma</span></code>,
+and the scaled series (see <a class="reference internal" href="#conventions">Conventions</a>).  The direct beam is then
+attenuated with the scaled optical depth in both.</p></li>
+<li><p>This is not VDISORT’s own delta-M with IMS and TMS corrections.</p></li>
+<li><p>With double Gauss, the scaled series must vanish at the degrees
+<code class="docutils literal notranslate"><span class="pre">2</span> <span class="pre">nmu</span> <span class="pre">-</span> <span class="pre">2</span></code> and <code class="docutils literal notranslate"><span class="pre">2</span> <span class="pre">nmu</span> <span class="pre">-</span> <span class="pre">1</span></code>.  The test builds such a series from Mie
+scattering plus a forward peak truncated at that degree.</p></li>
+</ul>
+</li>
+<li><p><strong>Other grounds.</strong>  RT3 allows only a Lambertian ground with a beam, so
+VDISORT’s Fresnel and BRDF beam paths are not compared.</p></li>
+<li><p><strong>V.</strong>  VDISORT reproduces RT3’s V, which is generated through F34.  That
+shows that both use F34 consistently.  The relative sign of ARTS’s F34 is
+in <a class="reference internal" href="#inputs-from-arts-data">Inputs from ARTS data</a>.</p></li>
+<li><p><strong>Units.</strong>  Both solvers are linear in their sources.  The results are per
+hertz, so pass the Planck function per hertz and the per-hertz direct flux
+to VDISORT unchanged.</p></li>
+</ul>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="dev.rt4.html" class="btn btn-neutral float-left" title="RT4 reference solver" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="dev.heating.html" class="btn btn-neutral float-right" title="Heating-rate reference tests" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright The ARTS Developers.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

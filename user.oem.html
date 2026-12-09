@@ -32,8 +32,8 @@
     <link rel="author" title="About these documents" href="about.html" />
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="T-matrix interface" href="user.tmatrix.html" />
-    <link rel="prev" title="Sensor description" href="user.sensors.html" /> 
+    <link rel="next" title="Line-by-line interfaces" href="user.lbl.html" />
+    <link rel="prev" title="Building a sensor" href="user.sensor_builder.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -64,9 +64,13 @@
 <li class="toctree-l2"><a class="reference internal" href="user.atm_field.html">The atmosphere</a></li>
 <li class="toctree-l2"><a class="reference internal" href="user.surf_field.html">The surface and planet</a></li>
 <li class="toctree-l2"><a class="reference internal" href="user.subsurf_field.html">The subsurface</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user.scattering_species.html">Scattering species</a></li>
 <li class="toctree-l2"><a class="reference internal" href="user.sensors.html">Sensor description</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user.sensor_builder.html">Building a sensor</a></li>
 <li class="toctree-l2 current"><a class="current reference internal" href="#">Configuring an optimal-estimation retrieval</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="#retrieval-data-and-ownership">Retrieval data and ownership</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#retrieving-spectral-properties">Retrieving spectral properties</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#derivatives-by-perturbation">Derivatives by perturbation</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#checking-manually-edited-data">Checking manually edited data</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#choosing-a-method">Choosing a method</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="#reducing-forward-model-work">Reducing forward-model work</a></li>
@@ -93,6 +97,7 @@
 </li>
 </ul>
 </li>
+<li class="toctree-l2"><a class="reference internal" href="user.lbl.html">Line-by-line interfaces</a></li>
 <li class="toctree-l2"><a class="reference internal" href="user.tmatrix.html">T-matrix interface</a></li>
 <li class="toctree-l2"><a class="reference internal" href="user.heating.html">Radiative heating rates</a></li>
 <li class="toctree-l2"><a class="reference internal" href="user.physical_grids.html">Physical grids</a></li>
@@ -202,6 +207,55 @@ Either calculation can run again afterwards;
 the discarded products will be recomputed as needed. Basis selection needs
 a spectrum, so rerun <code class="docutils literal notranslate"><span class="pre">oemBasisCalc</span></code> before selecting modes again.
 <code class="docutils literal notranslate"><span class="pre">ws.oem.clear()</span></code> instead resets the entire object, including its inputs.</p>
+</section>
+<section id="retrieving-spectral-properties">
+<h2>Retrieving spectral properties<a class="headerlink" href="#retrieving-spectral-properties" title="Link to this heading"></a></h2>
+<p>A property of a spectral field (<a class="reference internal" href="user.atm_field.html#sec-atmospheric-field"><span class="std std-ref">The atmosphere</span></a>,
+<a class="reference internal" href="user.surf_field.html#sec-surface-field"><span class="std std-ref">The surface and planet</span></a>, <a class="reference internal" href="user.subsurf_field.html#sec-subsurface-field"><span class="std std-ref">The subsurface</span></a>) is a target of its own.
+<code class="docutils literal notranslate"><span class="pre">oemAddAtmosphereSpectral</span></code>, <code class="docutils literal notranslate"><span class="pre">oemAddSurfaceSpectral</span></code> and
+<code class="docutils literal notranslate"><span class="pre">oemAddSubsurfaceSpectral</span></code> add one property of
+<a class="reference internal" href="pyarts3.workspace.Workspace.atm_spectral_field.html#pyarts3.workspace.Workspace.atm_spectral_field" title="pyarts3.workspace.Workspace.atm_spectral_field"><code class="xref py py-attr docutils literal notranslate"><span class="pre">atm_spectral_field</span></code></a>,
+<a class="reference internal" href="pyarts3.workspace.Workspace.surf_spectral_field.html#pyarts3.workspace.Workspace.surf_spectral_field" title="pyarts3.workspace.Workspace.surf_spectral_field"><code class="xref py py-attr docutils literal notranslate"><span class="pre">surf_spectral_field</span></code></a> or
+<a class="reference internal" href="pyarts3.workspace.Workspace.subsurf_spectral_field.html#pyarts3.workspace.Workspace.subsurf_spectral_field" title="pyarts3.workspace.Workspace.subsurf_spectral_field"><code class="xref py py-attr docutils literal notranslate"><span class="pre">subsurf_spectral_field</span></code></a> with its
+covariance block, as the <code class="docutils literal notranslate"><span class="pre">jac_targetsAdd...Spectral</span></code> methods do without one.</p>
+<p>The state of such a target is the data of the property: one value for a
+constant, or all values of gridded data, frequency slowest.  To retrieve a
+property per frequency, give it as gridded data on the frequencies to
+retrieve.  A property given as a function has no state.  Here the loss
+tangent of the subsurface, the same at all positions, is retrieved at two
+frequencies:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">ws</span><span class="o">.</span><span class="n">subsurf_spectral_field</span><span class="p">[</span><span class="s2">&quot;loss tangent&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">pyarts</span><span class="o">.</span><span class="n">arts</span><span class="o">.</span><span class="n">SpectralGeodeticField4</span><span class="p">(</span>
+    <span class="n">data</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">((</span><span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="mf">0.008</span><span class="p">),</span>
+    <span class="n">grid_names</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;frequency&quot;</span><span class="p">,</span> <span class="s2">&quot;altitude&quot;</span><span class="p">,</span> <span class="s2">&quot;latitude&quot;</span><span class="p">,</span> <span class="s2">&quot;longitude&quot;</span><span class="p">],</span>
+    <span class="n">grids</span><span class="o">=</span><span class="p">[[</span><span class="mf">280e9</span><span class="p">,</span> <span class="mf">490e9</span><span class="p">],</span> <span class="p">[</span><span class="mf">0.0</span><span class="p">],</span> <span class="p">[</span><span class="mf">0.0</span><span class="p">],</span> <span class="p">[</span><span class="mf">0.0</span><span class="p">]],</span>
+<span class="p">)</span>
+<span class="n">ws</span><span class="o">.</span><span class="n">oemAddSubsurfaceSpectral</span><span class="p">(</span><span class="n">target</span><span class="o">=</span><span class="s2">&quot;loss tangent&quot;</span><span class="p">,</span> <span class="n">matrix</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">diag</span><span class="p">([</span><span class="mf">1e-6</span><span class="p">,</span> <span class="mf">1e-6</span><span class="p">]))</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">model_state_vecFromData</span></code> writes these states into
+<code class="docutils literal notranslate"><span class="pre">model_state_vec</span></code>, and <code class="docutils literal notranslate"><span class="pre">UpdateModelStates</span></code> writes <code class="docutils literal notranslate"><span class="pre">model_state_vec</span></code>
+back into the spectral fields, as for the other targets.  Spectral targets
+have no transformations.</p>
+<p>A method computes the derivatives by the properties it reads, as its
+description states.  Examples are the scattering species’ derivatives by
+their spectral properties (see <a class="reference internal" href="user.scattering_species.html"><span class="doc">Scattering species</span></a>) and
+<code class="docutils literal notranslate"><span class="pre">spectral_radSurfaceDepolarization</span></code>’s by its depolarization factor.</p>
+</section>
+<section id="derivatives-by-perturbation">
+<h2>Derivatives by perturbation<a class="headerlink" href="#derivatives-by-perturbation" title="Link to this heading"></a></h2>
+<p>A target can be set as manual with a perturbation <code class="docutils literal notranslate"><span class="pre">d</span></code>, e.g., by
+<code class="docutils literal notranslate"><span class="pre">jac_targetsSetManualSubsurfaceTarget</span></code>.
+<code class="docutils literal notranslate"><span class="pre">measurement_jacPerturbationFromSensor</span></code>, which the predefined
+<code class="docutils literal notranslate"><span class="pre">measurement_inversion_agenda</span></code> calls after <code class="docutils literal notranslate"><span class="pre">measurement_vecFromSensor</span></code>,
+then overwrites the derivatives of the target.  It perturbs the field of the
+target by <code class="docutils literal notranslate"><span class="pre">d</span></code>, one element at a time, and simulates the measurement again.
+The analytical derivatives are still computed first, so setting a target as
+manual saves no work.  It gives the derivatives that the methods in use do not
+compute.  Sensor targets are always computed this way.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">ws</span><span class="o">.</span><span class="n">oemAddSubsurface</span><span class="p">(</span><span class="n">target</span><span class="o">=</span><span class="s2">&quot;t&quot;</span><span class="p">,</span> <span class="n">matrix</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">diag</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="n">nz</span><span class="p">,</span> <span class="mf">1e-1</span><span class="p">)))</span>
+<span class="n">ws</span><span class="o">.</span><span class="n">jac_targetsSetManualSubsurfaceTarget</span><span class="p">(</span><span class="n">key</span><span class="o">=</span><span class="s2">&quot;t&quot;</span><span class="p">,</span> <span class="n">d</span><span class="o">=</span><span class="mf">0.1</span><span class="p">)</span>
+</pre></div>
+</div>
 </section>
 <section id="checking-manually-edited-data">
 <h2>Checking manually edited data<a class="headerlink" href="#checking-manually-edited-data" title="Link to this heading"></a></h2>
@@ -604,7 +658,7 @@ it.  <code class="docutils literal notranslate"><span class="pre">measurement_mo
 coordinates; with correlated errors these mix the original channels.
 Signs of modes are arbitrary, and equally informative modes do not have
 a unique orientation.  The spectrum and its connection to reduced
-retrieval spaces are discussed by <span id="id1">Nesser <em>et al.</em> [<a class="reference internal" href="bibliography.html#id217" title="Hannah Nesser, Daniel J. Jacob, Joannes D. Maasakkers, Tia R. Scarpelli, Melissa P. Sulprizio, Yuzhong Zhang, and Chris H. Rycroft. Reduced-cost construction of Jacobian matrices for high-resolution inversions of satellite observations of atmospheric composition. Atmospheric Measurement Techniques, 14(8):5521–5534, 2021. URL: https://amt.copernicus.org/articles/14/5521/2021/, doi:10.5194/amt-14-5521-2021.">25</a>]</span>; the expressions
+retrieval spaces are discussed by <span id="id1">Nesser <em>et al.</em> [<a class="reference internal" href="bibliography.html#id221" title="Hannah Nesser, Daniel J. Jacob, Joannes D. Maasakkers, Tia R. Scarpelli, Melissa P. Sulprizio, Yuzhong Zhang, and Chris H. Rycroft. Reduced-cost construction of Jacobian matrices for high-resolution inversions of satellite observations of atmospheric composition. Atmospheric Measurement Techniques, 14(8):5521–5534, 2021. URL: https://amt.copernicus.org/articles/14/5521/2021/, doi:10.5194/amt-14-5521-2021.">33</a>]</span>; the expressions
 used here are in <a class="reference internal" href="concept.oem.html#sec-oem-information"><span class="std std-ref">Information carried by the measurements</span></a>.</p>
 <p>The plot shows variance reduction by mode and the ratio of posterior to
 prior standard deviation by state element.  Ratios allow state elements
@@ -1185,8 +1239,8 @@ preparation and a dense reduced covariance.</p>
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="user.sensors.html" class="btn btn-neutral float-left" title="Sensor description" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="user.tmatrix.html" class="btn btn-neutral float-right" title="T-matrix interface" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="user.sensor_builder.html" class="btn btn-neutral float-left" title="Building a sensor" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="user.lbl.html" class="btn btn-neutral float-right" title="Line-by-line interfaces" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

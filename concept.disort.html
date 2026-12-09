@@ -32,7 +32,7 @@
     <link rel="author" title="About these documents" href="about.html" />
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="Radiative heating rates" href="concept.heating.html" />
+    <link rel="next" title="RT3 polarized doubling-adding solver" href="concept.rt3.html" />
     <link rel="prev" title="T-matrix particle scattering" href="concept.tmatrix.html" /> 
 </head>
 
@@ -64,8 +64,11 @@
 <li class="toctree-l2"><a class="reference internal" href="user.atm_field.html">The atmosphere</a></li>
 <li class="toctree-l2"><a class="reference internal" href="user.surf_field.html">The surface and planet</a></li>
 <li class="toctree-l2"><a class="reference internal" href="user.subsurf_field.html">The subsurface</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user.scattering_species.html">Scattering species</a></li>
 <li class="toctree-l2"><a class="reference internal" href="user.sensors.html">Sensor description</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user.sensor_builder.html">Building a sensor</a></li>
 <li class="toctree-l2"><a class="reference internal" href="user.oem.html">Configuring an optimal-estimation retrieval</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user.lbl.html">Line-by-line interfaces</a></li>
 <li class="toctree-l2"><a class="reference internal" href="user.tmatrix.html">T-matrix interface</a></li>
 <li class="toctree-l2"><a class="reference internal" href="user.heating.html">Radiative heating rates</a></li>
 <li class="toctree-l2"><a class="reference internal" href="user.physical_grids.html">Physical grids</a></li>
@@ -75,6 +78,7 @@
 <li class="toctree-l2 current"><a class="reference internal" href="concepts.html">Mathematics and physical concepts</a><ul class="current">
 <li class="toctree-l3"><a class="reference internal" href="concept.absorption.html">Absorption</a></li>
 <li class="toctree-l3"><a class="reference internal" href="concept.radiative_transfer.html">Radiative Transfer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="concept.polarization.html">Polarization geometry</a></li>
 <li class="toctree-l3"><a class="reference internal" href="concept.tmatrix.html">T-matrix particle scattering</a></li>
 <li class="toctree-l3 current"><a class="current reference internal" href="#">DISORT and VDISORT core solvers</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="#geometry-and-sign-conventions">Geometry and sign conventions</a></li>
@@ -82,6 +86,7 @@
 <li class="toctree-l4"><a class="reference internal" href="#polarized-radiative-transfer">Polarized radiative transfer</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#sources-and-boundary-conditions">Sources and boundary conditions</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#surface-reflection">Surface reflection</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#surface-emission">Surface emission</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#global-boundary-value-matrix">Global boundary-value matrix</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#delta-m-scaling">Delta-M scaling</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#arbitrary-angle-radiances">Arbitrary-angle radiances</a></li>
@@ -89,6 +94,8 @@
 <li class="toctree-l4"><a class="reference internal" href="#mathematical-limitations">Mathematical limitations</a></li>
 </ul>
 </li>
+<li class="toctree-l3"><a class="reference internal" href="concept.rt3.html">RT3 polarized doubling-adding solver</a></li>
+<li class="toctree-l3"><a class="reference internal" href="concept.rt4.html">RT4 polarized doubling-adding solver</a></li>
 <li class="toctree-l3"><a class="reference internal" href="concept.heating.html">Radiative heating rates</a></li>
 <li class="toctree-l3"><a class="reference internal" href="concept.oem.html">Optimal estimation</a></li>
 </ul>
@@ -506,12 +513,20 @@ and <span class="math notranslate nohighlight">\(s_i\)</span> its column.</p>
 <div class="math notranslate nohighlight">
 \[\boldsymbol A^{am\ell}\boldsymbol G^{am\ell}
    =\boldsymbol G^{am\ell}\operatorname{diag}(\boldsymbol K^{am\ell})\]</div>
-<p>as a full <span class="math notranslate nohighlight">\(D\times D\)</span> complex eigensystem.  There are two such
-eigensystems for each <span class="math notranslate nohighlight">\((m,r)\)</span>, one for each combined system; there is not
-one <span class="math notranslate nohighlight">\(2D\times2D\)</span> system.  The input matrix is real, but general Mueller
-coupling makes it non-symmetric, so complex conjugate eigenpairs are retained.
-This differs from an explicitly real conjugate-pair basis, but reconstructs the
-same real physical field when those pairs cancel.</p>
+<p>as a full <span class="math notranslate nohighlight">\(D\times D\)</span> eigensystem.  There are two such eigensystems for
+each <span class="math notranslate nohighlight">\((m,r)\)</span>, one for each combined system; there is not one
+<span class="math notranslate nohighlight">\(2D\times2D\)</span> system.  The matrix is real, but general Mueller coupling
+makes it non-symmetric, so its eigenpairs are real or complex conjugate pairs.
+It is diagonalized in real arithmetic, which gives real roots exactly zero
+imaginary parts and returns each conjugate pair as the real and imaginary parts
+of one vector.  Both members of a pair are retained as complex columns; their
+contributions to the physical field are complex conjugates and sum to a real
+field.  Real arithmetic costs about a third of a complex eigensolution of the
+same matrix.  Without scattering, <span class="math notranslate nohighlight">\(\omega_\ell=0\)</span> or a vanishing
+phase matrix in the Fourier order, the operator is
+<span class="math notranslate nohighlight">\(\widehat{\boldsymbol M}^{-1}\)</span>: its eigenvalues are the inverse stream
+cosines and its eigenvectors the states themselves, so no eigensolution is
+needed.</p>
 <p>Eigenvalues are sorted lexicographically by real part and then imaginary part.
 The first <span class="math notranslate nohighlight">\(D/2\)</span> columns are anchored at the layer top and the remaining
 <span class="math notranslate nohighlight">\(D/2\)</span> at the layer bottom:</p>
@@ -527,10 +542,57 @@ and positive-real-part modes at the bottom.  The code classifies by sorted
 position rather than explicitly checking the sign.  When comparing with a
 formulation that writes attenuation as <span class="math notranslate nohighlight">\(\exp(-k\tau)\)</span>, remember that the
 C++ propagation constant has the opposite sign.</p>
-<p>The full eigenproblem is intentionally retained instead of using the optional
-reduced polarized problem.  It is simpler to audit against the published
-equations and supports general Mueller coupling, but it makes VDISORT
-substantially more expensive than scalar DISORT.</p>
+</section>
+<section id="vdisort-half-size-eigenproblem">
+<h3>VDISORT half-size eigenproblem<a class="headerlink" href="#vdisort-half-size-eigenproblem" title="Link to this heading"></a></h3>
+<p>A medium that is unchanged by reflection in the horizontal plane, such as
+randomly oriented particles with a plane of symmetry or azimuthally randomly
+oriented spheroids, plates and columns, has phase matrices with</p>
+<div class="math notranslate nohighlight">
+\[\boldsymbol P^{am\ell}(-\mu_i,-\mu_j)
+   =\boldsymbol\Delta\boldsymbol P^{am\ell}(\mu_i,\mu_j)\boldsymbol\Delta,
+\qquad
+\boldsymbol P^{am\ell}(-\mu_i,\mu_j)
+   =\boldsymbol\Delta\boldsymbol P^{am\ell}(\mu_i,-\mu_j)\boldsymbol\Delta,\]</div>
+<p>with <span class="math notranslate nohighlight">\(\boldsymbol\Delta=\operatorname{diag}(1,1,-1,-1)\)</span>: the reflection
+keeps <span class="math notranslate nohighlight">\(\hat h\)</span> and reverses <span class="math notranslate nohighlight">\(\hat v\)</span> of the meridional basis, which
+changes the signs of <span class="math notranslate nohighlight">\(U\)</span> and <span class="math notranslate nohighlight">\(V\)</span>.  With
+<span class="math notranslate nohighlight">\(\boldsymbol\alpha\)</span> and <span class="math notranslate nohighlight">\(\boldsymbol\beta\)</span> the upward rows of
+<span class="math notranslate nohighlight">\(\boldsymbol A^{am\ell}\)</span>, its downward rows are then
+<span class="math notranslate nohighlight">\(-\boldsymbol\Delta\boldsymbol\beta\boldsymbol\Delta\)</span> and
+<span class="math notranslate nohighlight">\(-\boldsymbol\Delta\boldsymbol\alpha\boldsymbol\Delta\)</span>, and with
+<span class="math notranslate nohighlight">\(\boldsymbol S=\operatorname{diag}(\boldsymbol I,\boldsymbol\Delta)\)</span> and
+<span class="math notranslate nohighlight">\(\tilde{\boldsymbol\beta}=\boldsymbol\beta\boldsymbol\Delta\)</span>,</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\boldsymbol S\boldsymbol A^{am\ell}\boldsymbol S
+   =\begin{pmatrix}\boldsymbol\alpha&amp;\tilde{\boldsymbol\beta}\\
+                   -\tilde{\boldsymbol\beta}&amp;-\boldsymbol\alpha\end{pmatrix},\end{split}\]</div>
+<p>the structure of the scalar problem.  Its eigenvalues come in pairs
+<span class="math notranslate nohighlight">\(\pm k\)</span>, and as in the scalar reduction, with
+<span class="math notranslate nohighlight">\(\boldsymbol u=\boldsymbol x+\boldsymbol y\)</span> and
+<span class="math notranslate nohighlight">\(\boldsymbol w=\boldsymbol x-\boldsymbol y\)</span> for an eigenvector
+<span class="math notranslate nohighlight">\((\boldsymbol x,\boldsymbol y)\)</span> of <span class="math notranslate nohighlight">\(k\)</span>,</p>
+<div class="math notranslate nohighlight">
+\[(\boldsymbol\alpha-\tilde{\boldsymbol\beta})
+(\boldsymbol\alpha+\tilde{\boldsymbol\beta})\boldsymbol u=k^2\boldsymbol u,
+\qquad
+\boldsymbol w=(\boldsymbol\alpha+\tilde{\boldsymbol\beta})\boldsymbol u/k.\]</div>
+<p>The eigenvectors of <span class="math notranslate nohighlight">\(\boldsymbol A^{am\ell}\)</span> are
+<span class="math notranslate nohighlight">\((\boldsymbol x,\boldsymbol\Delta\boldsymbol y)\)</span> for <span class="math notranslate nohighlight">\(k\)</span> and
+<span class="math notranslate nohighlight">\((\boldsymbol y,\boldsymbol\Delta\boldsymbol x)\)</span> for <span class="math notranslate nohighlight">\(-k\)</span>.  A
+squared eigenvalue may be complex, giving the four eigenvalues
+<span class="math notranslate nohighlight">\(\pm k\)</span> and <span class="math notranslate nohighlight">\(\pm\bar k\)</span>, or negative, giving the conjugate pair
+<span class="math notranslate nohighlight">\(\pm i\sqrt{-k^2}\)</span>.  This is the reduction of the polarized
+discrete-ordinate problem of Siewert (2000, J. Quant. Spectrosc. Radiat.
+Transfer 64) used by VLIDORT (Spurr, 2006, J. Quant. Spectrosc. Radiat.
+Transfer 102); the formulation of Lin et al. (2022) keeps the full problem.</p>
+<p>VDISORT checks the symmetry for every layer and Fourier order, to
+<span class="math notranslate nohighlight">\(10^{-12}\)</span> of the largest element of the phase matrix, and solves the
+full problem where it does not hold.  The cosine system of order zero always
+keeps the full problem: it holds the energy-conservation pair, whose small
+<span class="math notranslate nohighlight">\(k\)</span> the squared eigenvalue <span class="math notranslate nohighlight">\(k^2\)</span> gives with too little relative
+accuracy.  The half-size problem has an eighth of the floating-point work of
+the full one.</p>
 <p>The physical energy-conservation pair receives the same centered treatment as
 the scalar solver.  This pair can occur only in the cosine system at
 <span class="math notranslate nohighlight">\(m=0\)</span>.  Before selecting it, the code verifies directly that the supplied
@@ -570,10 +632,10 @@ F_1(s)&amp;=X\frac{\sinh(\kappa s)}{\kappa}+R\cosh(\kappa s).\end{split}\]</div>
 <span class="math notranslate nohighlight">\(\kappa=0\)</span>.  Boundary assembly, gridded radiances, fluxes, and the
 arbitrary-angle formal integral all use these same columns.  The centered path
 is selected for <span class="math notranslate nohighlight">\(\omega\in[1-10^{-8},1]\)</span>, or whenever the measured
-<span class="math notranslate nohighlight">\(\kappa\leq10^{-4}\)</span>, matching scalar DISORT.  If the general complex
-eigensolver perturbs an unresolved real pair into slightly complex roots, only
-that pair is recomputed with the real eigensolver.  This fallback adds no
-eigensolve or allocation to the ordinary-albedo path.</p>
+<span class="math notranslate nohighlight">\(\kappa\leq10^{-4}\)</span>, matching scalar DISORT.  If rounding resolves the
+two nearly equal real roots as a slightly complex pair, the pair is taken
+instead from the nearest real roots of the same eigensolution, so no further
+eigensolve is needed.</p>
 </section>
 <section id="vdisort-particular-solution-right-hand-sides">
 <h3>VDISORT particular-solution right-hand sides<a class="headerlink" href="#vdisort-particular-solution-right-hand-sides" title="Link to this heading"></a></h3>
@@ -635,9 +697,10 @@ VDISORT’s greater memory and computational cost.</p>
 </section>
 <section id="sources-and-boundary-conditions">
 <h2>Sources and boundary conditions<a class="headerlink" href="#sources-and-boundary-conditions" title="Link to this heading"></a></h2>
-<p>Both solvers support prescribed upper and lower diffuse boundary fields, a
-direct beam, an internal source polynomial in every layer, and a reflecting
-lower boundary.  Only the zeroth Fourier mode contains an azimuth-independent
+<p>Both solvers support a prescribed downward diffuse field at the top, the
+radiance beneath the lower boundary (see <a class="reference internal" href="#surface-emission">Surface emission</a>), a direct beam,
+an internal source polynomial in every layer, and a reflecting lower
+boundary.  Only the zeroth Fourier mode contains an azimuth-independent
 internal source.</p>
 <p>In both cores the polynomial represents a source radiance.  VDISORT takes the
 Stokes source function <span class="math notranslate nohighlight">\(\boldsymbol B(\tau)\)</span>, and the transport code
@@ -672,9 +735,28 @@ RPV, and Ross–Li raw scalar models use this same transformation.</p>
 direct-beam reflection in the lower boundary equation.  VDISORT generalizes
 each Fourier coefficient to a <span class="math notranslate nohighlight">\(4\times4\)</span> Mueller operator and retains a
 cosine and sine operator for each mode.  The core applies the angular
-quadrature weights exactly once; callbacks must therefore return the Fourier
-BRDF or Mueller-BRDF coefficient itself, without a quadrature weight folded
-into it.</p>
+quadrature weights exactly once; the surface therefore holds the Fourier BRDF
+or Mueller-BRDF coefficients themselves, without a quadrature weight folded
+into them.</p>
+<p><em>The surface as data.</em>  The solver is given the surface already evaluated, as
+the coefficients on the directions it needs: the reflection from its downward
+streams into its upward streams for each retained mode, and the reflection of
+the direct beam into the same upward streams.  The beam reflection belongs to
+one beam cosine, which the surface records with it.  A solver with a beam
+refuses a surface evaluated for another beam cosine, or without one, since it
+would reflect the wrong sun; without a beam the beam reflection is unused.
+Radiances at user directions need the reflection into those directions as
+well, evaluated for the same modes, streams and beam, which the caller
+supplies with them.  A surface’s shapes are fixed when it is created, and its
+data is replaced in place: the solver’s surface is allocated once and
+overwritten for each frequency without reallocation.</p>
+<p>In the solver settings the surface is held this way for every frequency.  The
+setting methods evaluate a surface model on the streams, and its beam
+reflection at the sun’s zenith angle, so the sun must be set before the
+surface.  A model with the same parameters at every frequency is evaluated
+once, and again only where the sun’s zenith angle changes; a spectral model is
+evaluated for each frequency.  The azimuth integral samples the raw BRDF once
+per quadrature node and accumulates every Fourier mode from those samples.</p>
 <p>For positive outgoing and incident quadrature streams, VDISORT assembles the
 actual bottom reflection matrix as</p>
 <div class="math notranslate nohighlight">
@@ -719,18 +801,17 @@ that volume’s optical depth separately.  Scalar DISORT multiplies the factor b
 <div class="math notranslate nohighlight">
 \[\frac{|r_v|^2+|r_h|^2}{2},\]</div>
 <p>which is exactly the <span class="math notranslate nohighlight">\(M_{00}\)</span> element used by VDISORT.  VDISORT alone
-constructs and rotates the remaining Mueller elements.  Thus the scalar path
+constructs and rotates the remaining Mueller elements, by the facet reflection
+of <a class="reference internal" href="concept.polarization.html#sec-polarization-reflection"><span class="std std-ref">Surface reflection</span></a>.  Thus the scalar path
 does not pay for a <span class="math notranslate nohighlight">\(4\times4\)</span> Mueller matrix or its reference-frame
 rotations, while both paths retain identical optics, shadowing, and treatment
 of total internal reflection.</p>
-<p>The two exact Lambertian <em>factories</em> remain deliberately separate thin
-adapters.  The common physical value is <span class="math notranslate nohighlight">\(A/\pi\)</span>, but the solver callback
-normalizations differ: scalar DISORT stores <span class="math notranslate nohighlight">\(R_0=A\)</span>, whereas VDISORT
-stores <span class="math notranslate nohighlight">\(R^{c,0}_{00}=2A/\pi\)</span> before applying its boundary factor
-<span class="math notranslate nohighlight">\(\pi\)</span>.  Sharing one returned callback would therefore either give one
-solver the wrong normalization or add a conversion on every evaluation.  The
-current conversion is performed once while constructing the modes and has no
-runtime cost.  Likewise, scalar Fourier projection evaluates one real cosine
+<p>The two exact Lambertian surfaces remain deliberately separate.  The common
+physical value is <span class="math notranslate nohighlight">\(A/\pi\)</span>, but the solvers’ normalizations differ:
+scalar DISORT holds <span class="math notranslate nohighlight">\(R_0=A\)</span>, whereas VDISORT holds
+<span class="math notranslate nohighlight">\(R^{c,0}_{00}=2A/\pi\)</span> before applying its boundary factor <span class="math notranslate nohighlight">\(\pi\)</span>.
+Each is evaluated directly in its solver’s normalization, once, when the
+surface is evaluated, so there is no conversion at solve time.  Likewise, scalar Fourier projection evaluates one real cosine
 series using reflection symmetry; polarized projection must retain full-circle
 Mueller-valued cosine and sine series.  Reusing the polarized projector for
 scalar DISORT would do substantially more setup work without changing its
@@ -742,22 +823,90 @@ combination is simply</p>
 <div class="math notranslate nohighlight">
 \[\boldsymbol R^{am}_{\mathrm{mix}}
    =w_a\boldsymbol R^{am}_a+w_b\boldsymbol R^{am}_b.\]</div>
-<p>The same sum is applied to the direct-beam callbacks.  Missing higher modes
-are zero, so an azimuth-independent Lambertian operator can be mixed directly
+<p>The same sum is applied to the direct-beam reflections, so both surfaces must
+be evaluated on the same directions and for the same beam cosine.  Missing
+higher modes are zero, so an azimuth-independent Lambertian operator can be mixed directly
 with a multi-mode surface.  Named factories provide Cox–Munk/Lambertian
 mixtures in both cores and ideal-Fresnel/Lambertian mixtures in VDISORT; the
 generic combiner permits other pairs and repeated composition.  The named
 factories use complementary fractions, whereas the generic weights need not
 sum to one.</p>
-<p>An ideal Fresnel surface is a directional delta distribution.  Its diffuse
-operator is exact on matching native quadrature directions, but its reflected
-direct beam generally lies off that grid.  Mixing it with Lambertian reflection
-does not remove this limitation.  A Cox–Munk/Lambertian mixture supplies a
+<p>An ideal Fresnel surface is a directional delta distribution, so VDISORT
+represents it by a specular part rather than a reflection kernel: the Fresnel
+matrix <span class="math notranslate nohighlight">\(\boldsymbol R(\mu)\)</span>, the same in every Fourier mode, reflects
+downward radiance at <span class="math notranslate nohighlight">\(-\mu\)</span> into the upward direction <span class="math notranslate nohighlight">\(\mu\)</span>.  The
+solver applies it between equal quadrature streams and, at an upward user
+direction, to the downward radiance in the partner direction <span class="math notranslate nohighlight">\(-\mu\)</span>,
+which the caller must therefore also request.  Mixing sums the specular parts
+with the same weights as the kernels.  The reflected direct beam would be an
+upward beam, which the solver cannot represent, so an ideal Fresnel surface
+refuses a beam.  Mixing it with Lambertian reflection does not remove this
+limitation.  A Cox–Munk/Lambertian mixture supplies a
 finite-width polarized specular lobe and is therefore the beam-compatible
-choice.  Surface thermal emission is a separate boundary input: for a physical
-opaque surface it must be derived from the directional hemispherical
-reflectance of the complete mixture, rather than inferred from the mixture
-weights alone.</p>
+choice.</p>
+</section>
+<section id="surface-emission">
+<h2>Surface emission<a class="headerlink" href="#surface-emission" title="Link to this heading"></a></h2>
+<p>The lower boundary input is not the emitted radiance but the radiance
+<em>beneath</em> the surface, and the surface transmits it into the atmosphere.  For
+an opaque surface at temperature <span class="math notranslate nohighlight">\(T_s\)</span> this is the Planck radiance
+<span class="math notranslate nohighlight">\(B(T_s)\)</span>, and the transmission is Kirchhoff’s law.</p>
+<p><em>Kirchhoff’s law.</em>  With diffuse reflection <span class="math notranslate nohighlight">\(\boldsymbol f\)</span>, specular
+reflection <span class="math notranslate nohighlight">\(\boldsymbol R_s\)</span> and emission <span class="math notranslate nohighlight">\(\boldsymbol E\)</span>, the
+upward Stokes radiance at the surface is</p>
+<div class="math notranslate nohighlight">
+\[\boldsymbol I^\uparrow(\mu,\phi)
+  =\int_0^{2\pi}\!\!\int_0^1
+    \boldsymbol f(\mu,\phi;\mu',\phi')\,\boldsymbol I^\downarrow(\mu',\phi')
+    \,\mu'\,\mathrm d\mu'\,\mathrm d\phi'
+  +\boldsymbol R_s(\mu)\,\boldsymbol I^\downarrow(\mu,\phi)
+  +\boldsymbol E(\mu,\phi).\]</div>
+<p>In an isothermal enclosure the radiation is the isotropic, unpolarized
+blackbody field <span class="math notranslate nohighlight">\(B\,\boldsymbol e_I\)</span>, <span class="math notranslate nohighlight">\(\boldsymbol e_I=[1,0,0,0]^{\mathsf T}\)</span>,
+and the surface must return it unchanged.  Hence</p>
+<div class="math notranslate nohighlight">
+\[\boldsymbol E=B(T_s)\,\boldsymbol\varepsilon,\qquad
+\boldsymbol\varepsilon=\boldsymbol e_I-\boldsymbol\rho,\qquad
+\boldsymbol\rho(\mu,\phi)=\Bigl[\int\!\!\int\boldsymbol f\,\mu'\,
+  \mathrm d\mu'\,\mathrm d\phi'+\boldsymbol R_s(\mu)\Bigr]\boldsymbol e_I .\]</div>
+<p>Emission depends only on the surface’s own state, and the boundary equation is
+linear, so this holds in any radiation field.  <span class="math notranslate nohighlight">\(\boldsymbol\rho\)</span> is the
+reflection of unit isotropic unpolarized light <em>into</em> the outgoing direction:
+the first column of the reflection integrated over incidence.  Its polarized
+part is opposite to the emission’s (<span class="math notranslate nohighlight">\(\varepsilon_Q=-\rho_Q\)</span>), so that
+reflection and emission add up to an unpolarized field.  A Lambertian surface
+of albedo <span class="math notranslate nohighlight">\(A\)</span> gives <span class="math notranslate nohighlight">\(\boldsymbol\varepsilon=(1-A)\boldsymbol e_I\)</span>,
+and a flat Fresnel surface gives
+<span class="math notranslate nohighlight">\(\boldsymbol\varepsilon=\tfrac12[e_v+e_h,\,e_v-e_h,\,0,\,0]^{\mathsf T}\)</span>
+with <span class="math notranslate nohighlight">\(e_p=1-R_p\)</span>.  For a surface without a preferred azimuth only the
+zeroth Fourier mode contributes; in VDISORT’s combined form the emission
+enters the <span class="math notranslate nohighlight">\(I\)</span> and <span class="math notranslate nohighlight">\(Q\)</span> rows of the cosine system of mode zero.</p>
+<p><em>On the streams.</em>  Both solvers apply the transmission themselves, with the
+reflection operator of the boundary equation,</p>
+<div class="math notranslate nohighlight">
+\[\boldsymbol E_m=\bigl(\boldsymbol 1-\boldsymbol{\mathcal R}_m\bigr)\,
+  \boldsymbol b^\uparrow_m ,\]</div>
+<p>where <span class="math notranslate nohighlight">\(\boldsymbol b^\uparrow_m\)</span> is the radiance beneath the surface and
+<span class="math notranslate nohighlight">\(\boldsymbol{\mathcal R}_m\)</span> includes the specular part.  For
+<span class="math notranslate nohighlight">\(\boldsymbol b^\uparrow_0=B\,\boldsymbol e_I\)</span> on every stream this is
+<span class="math notranslate nohighlight">\(B\boldsymbol\varepsilon_i\)</span> with the emissivity computed by the solver’s
+own quadrature,
+<span class="math notranslate nohighlight">\(\boldsymbol\varepsilon_i=\boldsymbol e_I-\sum_j[\boldsymbol{\mathcal R}_0]_{ij}\boldsymbol e_I\)</span>.
+The discrete equations then satisfy detailed balance exactly: the bottom rows
+map <span class="math notranslate nohighlight">\(B\boldsymbol e_I\)</span> on every downward stream to <span class="math notranslate nohighlight">\(B\boldsymbol e_I\)</span>
+on every upward stream, so an isothermal atmosphere over any surface gives
+<span class="math notranslate nohighlight">\(B\boldsymbol e_I\)</span> everywhere to rounding.  An emissivity from a finer,
+separate quadrature would not balance the stream reflection in this way.
+User directions use the same quadrature and are balanced too.  Without a
+surface, <span class="math notranslate nohighlight">\(\boldsymbol b^\uparrow_m\)</span> is the upward radiance itself.</p>
+<p><em>Coupled media.</em>  The same reading serves an interface between the
+atmosphere and a medium below: <span class="math notranslate nohighlight">\(\boldsymbol b^\uparrow_m\)</span> is then that
+medium’s upward radiance, and <span class="math notranslate nohighlight">\(\boldsymbol 1-\boldsymbol{\mathcal R}_m\)</span>
+is the transmission complementary to the interface’s reflection, the operator
+also applied to the atmosphere’s radiance entering the medium.  It conserves
+flux for any incident field and reduces to Kirchhoff’s law for the Planck
+radiance, but it is not the angular transmission of a refracting interface,
+which needs a model of its own.</p>
 </section>
 <section id="global-boundary-value-matrix">
 <h2>Global boundary-value matrix<a class="headerlink" href="#global-boundary-value-matrix" title="Link to this heading"></a></h2>
@@ -811,7 +960,8 @@ reflection operator, the unknown and equation ordering is</p>
   \vdots\\
   \boldsymbol p_{L-1}(t_{L-1})
     -\boldsymbol p_{L-2}(t_{L-1})\\
-  \boldsymbol b^\uparrow_m+\boldsymbol d_m
+  (\boldsymbol 1-\boldsymbol{\mathcal R}_m)\boldsymbol b^\uparrow_m
+    +\boldsymbol d_m
     -\boldsymbol S_+\boldsymbol p_{L-1}(t_L)
     +\boldsymbol{\mathcal R}_m\boldsymbol S_-
        \boldsymbol p_{L-1}(t_L)
@@ -823,8 +973,19 @@ impose the reflecting bottom boundary.  The count is therefore</p>
 \[h+(L-1)d+h=Ld,\]</div>
 <p>matching the <span class="math notranslate nohighlight">\(Ld\)</span> unknown modal constants.  Only adjacent layer blocks
 couple, so the matrix is stored as a band matrix.  Both implementations use
-upper and lower half-bandwidth <span class="math notranslate nohighlight">\(3h-1\)</span>.  In VDISORT this entire system is
-complex and is assembled independently for every <span class="math notranslate nohighlight">\((a,m)\)</span>.</p>
+upper and lower half-bandwidth <span class="math notranslate nohighlight">\(3h-1\)</span>.  In VDISORT the system is
+assembled independently for every <span class="math notranslate nohighlight">\((a,m)\)</span>, and an order with no source,
+beam, boundary radiance or surface term has the zero solution.</p>
+<p>The modal columns of VDISORT are complex, but its operator and boundary values
+are real, so the modal constants of a conjugate pair of modes are conjugate as
+well: the solution with each pair’s constants conjugated and exchanged solves
+the same system.  A pair therefore contributes</p>
+<div class="math notranslate nohighlight">
+\[c\,\boldsymbol H+\bar c\,\bar{\boldsymbol H}
+   =2\Re(c)\,\Re\boldsymbol H-2\Im(c)\,\Im\boldsymbol H,\]</div>
+<p>and the system is solved in real arithmetic for the real and imaginary parts
+of one member of each pair, with the same size and bandwidth.  This is the
+real form that VLIDORT uses as well.</p>
 <p>The vector <span class="math notranslate nohighlight">\(\boldsymbol d_m\)</span> is direct-beam reflection.  With no
 reflecting surface, <span class="math notranslate nohighlight">\(\boldsymbol{\mathcal R}_m=0\)</span> and
 <span class="math notranslate nohighlight">\(\boldsymbol d_m=0\)</span>.  The formula also shows why a particular solution
@@ -910,10 +1071,19 @@ direction.</p>
 gridded path which reuses angle-dependent work.  It is restricted to classical
 delta-M.  It is intentionally disabled for a non-classical removed peak,
 including delta-M-plus.</p>
-<p>VDISORT provides a fully Mueller-valued correction cache.  Its TMS operator is
-formed from the difference between original and transport Mueller phase
-matrices.  For normalized removed peak <span class="math notranslate nohighlight">\(\mathbf R\)</span>, the IMS angular
-operator contains</p>
+<p>VDISORT provides a fully Mueller-valued correction cache.  Its TMS term is the
+difference between the single scattering of the beam with the original Mueller
+phase matrix and that which the transport solver carries.  The latter is the
+transport beam phase matrix into the output directions synthesised from its
+<span class="math notranslate nohighlight">\(N_{\mathrm{Fourier}}\)</span> modes, the solver’s own (or those given for user
+directions), not the full transport matrix.  The two differ for the polarized
+elements: they contain the rotation angles between the scattering plane and the
+meridional planes, which are not band-limited in azimuth even when the phase
+matrix’s Legendre series is, so subtracting the full matrix would add their
+azimuthal truncation back as an error.  For <span class="math notranslate nohighlight">\(M_{00}\)</span> the two agree.  The
+cache holds the original part, computed once; the transport part costs a sum of
+<span class="math notranslate nohighlight">\(N_{\mathrm{Fourier}}\)</span> modes per direction and azimuth.  For normalized
+removed peak <span class="math notranslate nohighlight">\(\mathbf R\)</span>, the IMS angular operator contains</p>
 <div class="math notranslate nohighlight">
 \[2\mathbf R(\Omega,\Omega_0)
 - \frac{1}{4\pi}\int_{4\pi}
@@ -927,9 +1097,9 @@ different optical depths then reuses the cached operators.  The vector core
 exposes TMS and IMS separately at one depth or at all layer bottoms, as well as
 <code class="docutils literal notranslate"><span class="pre">u_corr</span></code>, <code class="docutils literal notranslate"><span class="pre">u_user_corr</span></code>, and <code class="docutils literal notranslate"><span class="pre">gridded_u_corr</span></code> combinations analogous to
 the scalar core.  The correction cache remains a separate argument because it
-depends on the original, transport, and removed physical Mueller phase
-functions, whereas the VDISORT transport object contains only the already
-transformed discrete-ordinate operators.</p>
+depends on the original and removed physical Mueller phase functions, whereas
+the VDISORT transport object contains only the already transformed
+discrete-ordinate operators.</p>
 </section>
 </section>
 <section id="arbitrary-angle-radiances">
@@ -956,8 +1126,9 @@ cache is part of the solver state.</p>
 <p>The diffuse top and bottom boundary fields are stored only at quadrature
 directions.  Their values at a new direction are therefore not uniquely
 defined by the core inputs.  The test-facing arbitrary-angle path uses stable
-half-range barycentric interpolation, which is exact for the constant boundary
-fields exercised by the reference suite.  General polarized user-angle use
+half-range barycentric interpolation, which is exact for constant boundary
+fields such as the Planck radiance beneath a surface; the surface’s
+transmission of that radiance is then evaluated at the user direction itself.  General polarized user-angle use
 would require explicit directional boundary data or a boundary callback.</p>
 <p>The direction <span class="math notranslate nohighlight">\(\mu=0\)</span> is excluded in both formal solutions because the
 ray equation contains <span class="math notranslate nohighlight">\(1/\mu\)</span>.</p>
@@ -1020,7 +1191,7 @@ functions require enough Legendre moments or a suitable delta-M treatment.</p></
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
         <a href="concept.tmatrix.html" class="btn btn-neutral float-left" title="T-matrix particle scattering" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="concept.heating.html" class="btn btn-neutral float-right" title="Radiative heating rates" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="concept.rt3.html" class="btn btn-neutral float-right" title="RT3 polarized doubling-adding solver" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

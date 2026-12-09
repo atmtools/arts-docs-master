@@ -64,8 +64,11 @@
 <li class="toctree-l2"><a class="reference internal" href="user.atm_field.html">The atmosphere</a></li>
 <li class="toctree-l2"><a class="reference internal" href="user.surf_field.html">The surface and planet</a></li>
 <li class="toctree-l2"><a class="reference internal" href="user.subsurf_field.html">The subsurface</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user.scattering_species.html">Scattering species</a></li>
 <li class="toctree-l2"><a class="reference internal" href="user.sensors.html">Sensor description</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user.sensor_builder.html">Building a sensor</a></li>
 <li class="toctree-l2"><a class="reference internal" href="user.oem.html">Configuring an optimal-estimation retrieval</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user.lbl.html">Line-by-line interfaces</a></li>
 <li class="toctree-l2"><a class="reference internal" href="user.tmatrix.html">T-matrix interface</a></li>
 <li class="toctree-l2 current"><a class="current reference internal" href="#">Radiative heating rates</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="#from-radiance-to-flux">From radiance to flux</a></li>
@@ -167,19 +170,19 @@ not include horizontal flux divergence or spherical-area divergence.</p>
 <p>Total extinction is required: the absorption fraction is already present in
 DFDT. Frequency-dependent extinction must be applied before integration:</p>
 <div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="n">rate</span> <span class="o">=</span> <span class="n">heating</span><span class="o">.</span><span class="n">from_disort</span><span class="p">(</span>
-    <span class="n">ws</span><span class="o">.</span><span class="n">disort_spectral_flux_field</span><span class="p">,</span>
+    <span class="n">ws</span><span class="o">.</span><span class="n">spectral_flux_components_profile</span><span class="p">,</span>
     <span class="n">extinction</span><span class="p">,</span> <span class="n">density</span><span class="p">,</span> <span class="n">heat_capacity</span><span class="p">,</span>
     <span class="n">weights</span><span class="o">=</span><span class="n">frequency_quadrature_weights</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>Omit <code class="docutils literal notranslate"><span class="pre">weights</span></code> for trapezoidal integration. Extinction broadcasts to
 (frequency, layer); density and heat capacity normally have shape (layer,).
-Workspace <code class="docutils literal notranslate"><span class="pre">DisortFlux</span></code> stores values at <code class="docutils literal notranslate"><span class="pre">alt_grid[1:]</span></code>, the lower boundary
-of each layer, and uses optical properties of the layer immediately above
-that boundary. It omits the top boundary. It does not store layer averages
-or layer-center values. Thermodynamic inputs must match the output locations.
-This local DFDT diagnostic differs from finite-differencing flux on pressure
-levels and need not produce identical numbers.</p>
+Workspace <code class="docutils literal notranslate"><span class="pre">FluxComponentsProfile</span></code> stores values at <code class="docutils literal notranslate"><span class="pre">alt_grid[1:]</span></code>, the
+lower boundary of each layer, and uses optical properties of the layer
+immediately above that boundary. It omits the top boundary. It does not store
+layer averages or layer-center values. Thermodynamic inputs must match the
+output locations. This local DFDT diagnostic differs from finite-differencing
+flux on pressure levels and need not produce identical numbers.</p>
 <p>For low-level <code class="docutils literal notranslate"><span class="pre">cppdisort</span></code> or <code class="docutils literal notranslate"><span class="pre">cppvdisort</span></code> output, select row 3 of
 <code class="docutils literal notranslate"><span class="pre">solver.flux(tau)</span></code> and call <code class="docutils literal notranslate"><span class="pre">from_optical_depth_derivative</span></code>. This preserves
 spectral dimensions; integrate the resulting K/(s Hz) values afterwards.

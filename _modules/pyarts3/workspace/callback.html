@@ -88,9 +88,8 @@
              
   <h1>Source code for pyarts3.workspace.callback</h1><div class="highlight"><pre>
 <span></span><span class="kn">from</span><span class="w"> </span><span class="nn">ast</span><span class="w"> </span><span class="kn">import</span> <span class="n">parse</span><span class="p">,</span> <span class="n">FunctionDef</span><span class="p">,</span> <span class="n">Return</span><span class="p">,</span> <span class="n">Name</span><span class="p">,</span> <span class="n">Tuple</span><span class="p">,</span> <span class="n">List</span><span class="p">,</span> <span class="n">ClassDef</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">inspect</span><span class="w"> </span><span class="kn">import</span> <span class="n">getsource</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">pyarts3.arts</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">cxx</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">pyarts3.workspace.utility</span><span class="w"> </span><span class="kn">import</span> <span class="n">unindent</span> <span class="k">as</span> <span class="n">unindent</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pyarts3.workspace.utility</span><span class="w"> </span><span class="kn">import</span> <span class="n">source_and_location</span><span class="p">,</span> <span class="n">unindent</span> <span class="k">as</span> <span class="n">unindent</span>
 
 
 <span class="n">_errvar</span> <span class="o">=</span> <span class="s2">&quot;Unknown Value&quot;</span>
@@ -114,7 +113,7 @@
                     <span class="nb">setattr</span><span class="p">(</span><span class="n">ws</span><span class="p">,</span> <span class="n">attr</span><span class="p">,</span> <span class="n">val</span><span class="p">)</span>
         <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
             <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span>
-                <span class="sa">f</span><span class="s2">&quot;Raised internal error:</span><span class="se">\n</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="se">\n\n</span><span class="s2">&quot;</span>
+                <span class="sa">f</span><span class="s2">&quot;The callback raised an error:</span><span class="se">\n</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="se">\n\n</span><span class="s2">&quot;</span>
                 <span class="s2">&quot;The original function (if known) reads:</span><span class="se">\n</span><span class="s2">&quot;</span>
                 <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">fnstr</span><span class="si">}</span><span class="s2">&quot;</span>
                 <span class="sa">f</span><span class="s2">&quot;</span><span class="se">\n\n</span><span class="s2">The callback is:</span><span class="se">\n</span><span class="s2">Input: </span><span class="si">{</span><span class="n">ins</span><span class="si">}</span><span class="se">\n</span><span class="s2">Output: </span><span class="si">{</span><span class="n">outs</span><span class="si">}</span><span class="s2">&quot;</span>
@@ -168,7 +167,7 @@
 <span class="k">def</span><span class="w"> </span><span class="nf">_callback_operator</span><span class="p">(</span><span class="n">func</span><span class="p">,</span> <span class="n">inputs</span><span class="p">,</span> <span class="n">outputs</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot; Internal source code parser</span>
 <span class="sd">    &quot;&quot;&quot;</span>
-    <span class="n">srccod</span> <span class="o">=</span> <span class="n">getsource</span><span class="p">(</span><span class="n">func</span><span class="p">)</span>
+    <span class="n">srccod</span> <span class="o">=</span> <span class="n">source_and_location</span><span class="p">(</span><span class="n">func</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
     <span class="n">srccod</span> <span class="o">=</span> <span class="n">unindent</span><span class="p">(</span><span class="n">srccod</span><span class="p">)</span>
     <span class="n">srcast</span> <span class="o">=</span> <span class="n">parse</span><span class="p">(</span><span class="n">srccod</span><span class="p">)</span>
 

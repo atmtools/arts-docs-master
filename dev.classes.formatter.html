@@ -66,6 +66,7 @@
 <li class="toctree-l3 current"><a class="current reference internal" href="#">Use of <code class="docutils literal notranslate"><span class="pre">std::formatter&lt;T&gt;</span></code></a><ul>
 <li class="toctree-l4"><a class="reference internal" href="#what-does-it-achieve">What does it achieve?</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#how-is-it-implemented">How is it implemented?</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#formatting-in-the-c-code">Formatting in the C++ code</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#what-formatter-options-are-available">What formatter options are available?</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#what-do-you-need-to-think-about-when-implementing-a-formatter">What do you need to think about when implementing a formatter?</a></li>
 </ul>
@@ -79,11 +80,15 @@
 <li class="toctree-l2"><a class="reference internal" href="dev.edit.html">Editor modules for GUI integration</a></li>
 <li class="toctree-l2"><a class="reference internal" href="dev.gui.html">Plot GUI architecture</a></li>
 <li class="toctree-l2"><a class="reference internal" href="dev.doc.html">Documentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dev.licenses.html">Licences of bundled code</a></li>
 <li class="toctree-l2"><a class="reference internal" href="dev.xml.html">XML IO</a></li>
 <li class="toctree-l2"><a class="reference internal" href="dev.species.html">Adding new species to ARTS</a></li>
-<li class="toctree-l2"><a class="reference internal" href="dev.arts2missing.html">ARTS 2 Feature-Port Status</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dev.arts2missing.html">ARTS 2 Capabilities Missing from ARTS 3</a></li>
 <li class="toctree-l2"><a class="reference internal" href="dev.arts2notintended.html">ARTS 2 Features Not Intended for ARTS 3</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dev.lbl.html">Line-by-line implementation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="dev.tmatrix.html">T-matrix implementation and validation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dev.rt4.html">RT4 reference solver</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dev.rt3.html">RT3 reference solver</a></li>
 <li class="toctree-l2"><a class="reference internal" href="dev.heating.html">Heating-rate reference tests</a></li>
 <li class="toctree-l2"><a class="reference internal" href="dev.disort.html">DISORT implementation and validation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="dev.disort.html#implementation-array-layouts">Implementation array layouts</a></li>
@@ -137,17 +142,17 @@ Using formatters instead of stream operators is not just faster, but also
 more consistent.  And it allows us to specialize the formatting for each
 object using the python <code class="docutils literal notranslate"><span class="pre">__format__</span></code> interface to control some aspects of
 how the output looks.</p></li>
-<li><p>Calls to <code class="docutils literal notranslate"><span class="pre">std::format</span></code> inside the C++ code can be used to format strings
+<li><p>Calls to <code class="docutils literal notranslate"><span class="pre">arts::format</span></code> inside the C++ code can be used to format strings
 consistently.  This is especially useful for logging and debugging,
-and our experience using it in XML IO code with <code class="docutils literal notranslate"><span class="pre">std::print</span></code> shows
-that it is significantly faster than the old stream-based solution to
+and our experience using it in XML IO code shows that it is
+significantly faster than the old stream-based solution to
 text manipulation.</p></li>
 </ol>
 </section>
 <section id="how-is-it-implemented">
 <h2>How is it implemented?<a class="headerlink" href="#how-is-it-implemented" title="Link to this heading"></a></h2>
 <p>Most ARTS classes should provide a <code class="docutils literal notranslate"><span class="pre">std::formatter&lt;T&gt;</span></code> specialization to allow
-formatting of the class using <code class="docutils literal notranslate"><span class="pre">std::format</span></code> and its ilks.
+formatting of the class using <code class="docutils literal notranslate"><span class="pre">arts::format</span></code>, <code class="docutils literal notranslate"><span class="pre">std::format</span></code> and their ilks.
 The only exceptions are those groups that are marked as <code class="docutils literal notranslate"><span class="pre">value_type</span></code> in the
 workspace groups definition.</p>
 <p>This is done by
@@ -223,6 +228,34 @@ Only these two options are discussed here.</p>
 <p>The above ensures that there exists at most one <code class="docutils literal notranslate"><span class="pre">tags</span></code> object for each class, and that
 the <code class="docutils literal notranslate"><span class="pre">tags</span></code> object is the only object that needs to be passed around to ensure compatibility.</p>
 </section>
+<section id="formatting-in-the-c-code">
+<h2>Formatting in the C++ code<a class="headerlink" href="#formatting-in-the-c-code" title="Link to this heading"></a></h2>
+<p>Use <code class="docutils literal notranslate"><span class="pre">arts::format</span></code> instead of <code class="docutils literal notranslate"><span class="pre">std::format</span></code> to create strings in the C++
+code, and <code class="docutils literal notranslate"><span class="pre">arts::print</span></code> and <code class="docutils literal notranslate"><span class="pre">arts::println</span></code> instead of <code class="docutils literal notranslate"><span class="pre">std::print</span></code> and
+<code class="docutils literal notranslate"><span class="pre">std::println</span></code> to write them to <code class="docutils literal notranslate"><span class="pre">stdout</span></code>, a <code class="docutils literal notranslate"><span class="pre">std::FILE*</span></code> or a
+<code class="docutils literal notranslate"><span class="pre">std::ostream</span></code>.  They take the same arguments and check the format string at
+compile time in the same way:</p>
+<div class="literal-block-wrapper docutils container" id="id4">
+<div class="code-block-caption"><span class="caption-number">Listing 10 </span><span class="caption-text">Formatting in the C++ code</span><a class="headerlink" href="#id4" title="Link to this code"></a></div>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="n">s</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">arts</span><span class="o">::</span><span class="n">format</span><span class="p">(</span><span class="s">&quot;{} has {} elements&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="n">v</span><span class="p">.</span><span class="n">size</span><span class="p">());</span>
+<span class="n">arts</span><span class="o">::</span><span class="n">println</span><span class="p">(</span><span class="n">os</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;{:IO}&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">v</span><span class="p">);</span>
+</pre></div>
+</div>
+</div>
+<p>These format with <code class="docutils literal notranslate"><span class="pre">arts::vformat</span></code> and <code class="docutils literal notranslate"><span class="pre">arts::vprint</span></code>, and
+<code class="docutils literal notranslate"><span class="pre">arts::vformat_to</span></code> writes to a <code class="docutils literal notranslate"><span class="pre">std::format_context</span></code>.  All are compiled
+once, in <code class="docutils literal notranslate"><span class="pre">format_tags.cpp</span></code>.  <code class="docutils literal notranslate"><span class="pre">std::format</span></code>, <code class="docutils literal notranslate"><span class="pre">std::vformat</span></code>,
+<code class="docutils literal notranslate"><span class="pre">std::format_to</span></code>, <code class="docutils literal notranslate"><span class="pre">std::print</span></code> and <code class="docutils literal notranslate"><span class="pre">std::println</span></code> instead compile the
+whole formatting machinery of the standard library in every file that calls
+them, which makes the build considerably slower.</p>
+<p>Write formatted text to a stream with <code class="docutils literal notranslate"><span class="pre">arts::print(os,</span> <span class="pre">...)</span></code> or
+<code class="docutils literal notranslate"><span class="pre">arts::println(os,</span> <span class="pre">...)</span></code>, not with <code class="docutils literal notranslate"><span class="pre">os</span> <span class="pre">&lt;&lt;</span> <span class="pre">arts::format(...)</span></code>.</p>
+<p>Inside a formatter, <code class="docutils literal notranslate"><span class="pre">tags.format</span></code> writes builtin values, such as <code class="docutils literal notranslate"><span class="pre">Numeric</span></code>
+and <code class="docutils literal notranslate"><span class="pre">Index</span></code>, with <code class="docutils literal notranslate"><span class="pre">format_tags::single_format</span></code>.  These have specializations
+for <code class="docutils literal notranslate"><span class="pre">std::format_context</span></code> in <code class="docutils literal notranslate"><span class="pre">format_tags.h</span></code> that are also compiled once.
+A formatter that writes another builtin type, such as <code class="docutils literal notranslate"><span class="pre">float</span></code>, should add a
+specialization for it next to the others.</p>
+</section>
 <section id="what-formatter-options-are-available">
 <h2>What formatter options are available?<a class="headerlink" href="#what-formatter-options-are-available" title="Link to this heading"></a></h2>
 <p>The following options are available for the <code class="docutils literal notranslate"><span class="pre">format_tags</span></code> object:</p>
@@ -265,8 +298,8 @@ the objects.</p>
 to chain formatting calls together</p></li>
 </ol>
 <blockquote>
-<div><div class="literal-block-wrapper docutils container" id="id4">
-<div class="code-block-caption"><span class="caption-number">Listing 10 </span><span class="caption-text">Example of chaining formatting calls</span><a class="headerlink" href="#id4" title="Link to this code"></a></div>
+<div><div class="literal-block-wrapper docutils container" id="id5">
+<div class="code-block-caption"><span class="caption-number">Listing 11 </span><span class="caption-text">Example of chaining formatting calls</span><a class="headerlink" href="#id5" title="Link to this code"></a></div>
 <div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="k">template</span><span class="w"> </span><span class="o">&lt;</span><span class="k">class</span><span class="w"> </span><span class="nc">FmtContext</span><span class="o">&gt;</span>
 <span class="linenos">2</span><span class="n">FmtContext</span><span class="o">::</span><span class="n">iterator</span><span class="w"> </span><span class="n">format</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">ARTSTYPE</span><span class="o">&amp;</span><span class="w"> </span><span class="n">v</span><span class="p">,</span><span class="w"> </span><span class="n">FmtContext</span><span class="o">&amp;</span><span class="w"> </span><span class="n">ctx</span><span class="p">)</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="p">{</span>
 <span class="linenos">3</span><span class="w">  </span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string_view</span><span class="w"> </span><span class="n">sep</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">tags</span><span class="p">.</span><span class="n">sep</span><span class="p">();</span>

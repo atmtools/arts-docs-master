@@ -86,11 +86,15 @@
 <li class="toctree-l2"><a class="reference internal" href="dev.edit.html">Editor modules for GUI integration</a></li>
 <li class="toctree-l2"><a class="reference internal" href="dev.gui.html">Plot GUI architecture</a></li>
 <li class="toctree-l2"><a class="reference internal" href="dev.doc.html">Documentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dev.licenses.html">Licences of bundled code</a></li>
 <li class="toctree-l2"><a class="reference internal" href="dev.xml.html">XML IO</a></li>
 <li class="toctree-l2"><a class="reference internal" href="dev.species.html">Adding new species to ARTS</a></li>
-<li class="toctree-l2"><a class="reference internal" href="dev.arts2missing.html">ARTS 2 Feature-Port Status</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dev.arts2missing.html">ARTS 2 Capabilities Missing from ARTS 3</a></li>
 <li class="toctree-l2"><a class="reference internal" href="dev.arts2notintended.html">ARTS 2 Features Not Intended for ARTS 3</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dev.lbl.html">Line-by-line implementation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="dev.tmatrix.html">T-matrix implementation and validation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dev.rt4.html">RT4 reference solver</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dev.rt3.html">RT3 reference solver</a></li>
 <li class="toctree-l2"><a class="reference internal" href="dev.heating.html">Heating-rate reference tests</a></li>
 <li class="toctree-l2"><a class="reference internal" href="dev.disort.html">DISORT implementation and validation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="dev.disort.html#implementation-array-layouts">Implementation array layouts</a></li>
@@ -352,14 +356,8 @@ by mimicying of the sphinx linking system.</p>
 <span class="s">See :doc:`concept.absorption.lbl` for details.</span>
 <span class="dl">)--</span><span class="s">&quot;</span><span class="p">,</span>
 <span class="w">    </span><span class="p">.</span><span class="n">author</span><span class="w">    </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="s">&quot;Richard Larsson&quot;</span><span class="p">},</span>
-<span class="w">    </span><span class="p">.</span><span class="n">out</span><span class="w">       </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="s">&quot;spectral_propmat&quot;</span><span class="p">,</span>
-<span class="w">                  </span><span class="s">&quot;spectral_nlte_srcvec&quot;</span><span class="p">,</span>
-<span class="w">                  </span><span class="s">&quot;spectral_propmat_jac&quot;</span><span class="p">,</span>
-<span class="w">                  </span><span class="s">&quot;spectral_nlte_srcvec_jac&quot;</span><span class="p">},</span>
+<span class="w">    </span><span class="p">.</span><span class="n">out</span><span class="w">       </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="s">&quot;spectral_propmat&quot;</span><span class="p">},</span>
 <span class="w">    </span><span class="p">.</span><span class="n">in</span><span class="w">        </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="s">&quot;spectral_propmat&quot;</span><span class="p">,</span>
-<span class="w">                  </span><span class="s">&quot;spectral_nlte_srcvec&quot;</span><span class="p">,</span>
-<span class="w">                  </span><span class="s">&quot;spectral_propmat_jac&quot;</span><span class="p">,</span>
-<span class="w">                  </span><span class="s">&quot;spectral_nlte_srcvec_jac&quot;</span><span class="p">,</span>
 <span class="w">                  </span><span class="s">&quot;freq_grid&quot;</span><span class="p">,</span>
 <span class="w">                  </span><span class="s">&quot;jac_targets&quot;</span><span class="p">,</span>
 <span class="w">                  </span><span class="s">&quot;select_species&quot;</span><span class="p">,</span>
@@ -376,10 +374,7 @@ by mimicying of the sphinx linking system.</p>
 </pre></div>
 </div>
 <p>The signature of the method is:</p>
-<div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="kt">void</span><span class="w"> </span><span class="nf">spectral_propmatAddLines</span><span class="p">(</span><span class="n">PropmatVector</span><span class="o">&amp;</span><span class="w"> </span><span class="n">spectral_propmat</span><span class="p">,</span>
-<span class="w">                              </span><span class="n">StokvecVector</span><span class="o">&amp;</span><span class="w"> </span><span class="n">spectral_nlte_srcvec</span><span class="p">,</span>
-<span class="w">                              </span><span class="n">PropmatMatrix</span><span class="o">&amp;</span><span class="w"> </span><span class="n">spectral_propmat_jac</span><span class="p">,</span>
-<span class="w">                              </span><span class="n">StokvecMatrix</span><span class="o">&amp;</span><span class="w"> </span><span class="n">spectral_nlte_srcvec_jac</span><span class="p">,</span>
+<div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="kt">void</span><span class="w"> </span><span class="nf">spectral_propmatAddLines</span><span class="p">(</span><span class="n">SpectralPropmat</span><span class="o">&amp;</span><span class="w"> </span><span class="n">spectral_propmat</span><span class="p">,</span>
 <span class="w">                              </span><span class="k">const</span><span class="w"> </span><span class="n">AscendingGrid</span><span class="o">&amp;</span><span class="w"> </span><span class="n">freq_grid</span><span class="p">,</span>
 <span class="w">                              </span><span class="k">const</span><span class="w"> </span><span class="n">JacobianTargets</span><span class="o">&amp;</span><span class="w"> </span><span class="n">jac_targets</span><span class="p">,</span>
 <span class="w">                              </span><span class="k">const</span><span class="w"> </span><span class="n">SpeciesEnum</span><span class="o">&amp;</span><span class="w"> </span><span class="n">select_species</span><span class="p">,</span>
@@ -391,13 +386,10 @@ by mimicying of the sphinx linking system.</p>
 </pre></div>
 </div>
 <p>The signature of the method returns <code class="docutils literal notranslate"><span class="pre">void</span></code>.  This is the same for all ARTS methods.</p>
-<p>The first four arguments of the method are references to
+<p>The first argument of the method is a reference to
 <a class="reference internal" href="pyarts3.workspace.Workspace.spectral_propmat.html#pyarts3.workspace.Workspace.spectral_propmat" title="pyarts3.workspace.Workspace.spectral_propmat"><code class="xref py py-attr docutils literal notranslate"><span class="pre">spectral_propmat</span></code></a>.
-<a class="reference internal" href="pyarts3.workspace.Workspace.spectral_nlte_srcvec.html#pyarts3.workspace.Workspace.spectral_nlte_srcvec" title="pyarts3.workspace.Workspace.spectral_nlte_srcvec"><code class="xref py py-attr docutils literal notranslate"><span class="pre">spectral_nlte_srcvec</span></code></a>,
-<a class="reference internal" href="pyarts3.workspace.Workspace.spectral_propmat_jac.html#pyarts3.workspace.Workspace.spectral_propmat_jac" title="pyarts3.workspace.Workspace.spectral_propmat_jac"><code class="xref py py-attr docutils literal notranslate"><span class="pre">spectral_propmat_jac</span></code></a>, and
-<a class="reference internal" href="pyarts3.workspace.Workspace.spectral_nlte_srcvec_jac.html#pyarts3.workspace.Workspace.spectral_nlte_srcvec_jac" title="pyarts3.workspace.Workspace.spectral_nlte_srcvec_jac"><code class="xref py py-attr docutils literal notranslate"><span class="pre">spectral_nlte_srcvec_jac</span></code></a>
-are both output (<code class="docutils literal notranslate"><span class="pre">out</span></code>) and input (<code class="docutils literal notranslate"><span class="pre">in</span></code>).  The method is expected to modify the existing values
-of these workspace variables instead of creating new ones.</p>
+It is both output (<code class="docutils literal notranslate"><span class="pre">out</span></code>) and input (<code class="docutils literal notranslate"><span class="pre">in</span></code>).  The method is expected to modify the existing value
+of this workspace variable instead of creating a new one.</p>
 <p>The arguments
 <a class="reference internal" href="pyarts3.workspace.Workspace.freq_grid.html#pyarts3.workspace.Workspace.freq_grid" title="pyarts3.workspace.Workspace.freq_grid"><code class="xref py py-attr docutils literal notranslate"><span class="pre">freq_grid</span></code></a>,
 <a class="reference internal" href="pyarts3.workspace.Workspace.jac_targets.html#pyarts3.workspace.Workspace.jac_targets" title="pyarts3.workspace.Workspace.jac_targets"><code class="xref py py-attr docutils literal notranslate"><span class="pre">jac_targets</span></code></a>,
@@ -440,7 +432,7 @@ automatically turned into links to ARTS-related variables and methods.</p>
 <span class="dl">)--</span><span class="s">&quot;</span><span class="p">,</span>
 <span class="w">      </span><span class="p">.</span><span class="n">author</span><span class="w">         </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="s">&quot;Richard Larsson&quot;</span><span class="p">},</span>
 <span class="w">      </span><span class="p">.</span><span class="n">out</span><span class="w">            </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="s">&quot;measurement_vec&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;measurement_jac&quot;</span><span class="p">},</span>
-<span class="w">      </span><span class="p">.</span><span class="n">in</span><span class="w">             </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="s">&quot;measurement_sensor&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="p">.</span><span class="n">in</span><span class="w">             </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="s">&quot;measurement_sensors&quot;</span><span class="p">,</span>
 <span class="w">                         </span><span class="s">&quot;jac_targets&quot;</span><span class="p">,</span>
 <span class="w">                         </span><span class="s">&quot;atm_field&quot;</span><span class="p">,</span>
 <span class="w">                         </span><span class="s">&quot;surf_field&quot;</span><span class="p">,</span>
@@ -454,7 +446,7 @@ automatically turned into links to ARTS-related variables and methods.</p>
 <div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="kt">void</span><span class="w"> </span><span class="nf">measurement_vecFromSensor</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">Workspace</span><span class="o">&amp;</span><span class="w"> </span><span class="n">ws</span><span class="p">,</span>
 <span class="w">                               </span><span class="n">Vector</span><span class="o">&amp;</span><span class="w"> </span><span class="n">measurement_vec</span><span class="p">,</span>
 <span class="w">                               </span><span class="n">Matrix</span><span class="o">&amp;</span><span class="w"> </span><span class="n">measurement_jac</span><span class="p">,</span>
-<span class="w">                               </span><span class="k">const</span><span class="w"> </span><span class="n">ArrayOfSensorObsel</span><span class="o">&amp;</span><span class="w"> </span><span class="n">measurement_sensor</span><span class="p">,</span>
+<span class="w">                               </span><span class="k">const</span><span class="w"> </span><span class="n">ArrayOfSensor</span><span class="o">&amp;</span><span class="w"> </span><span class="n">measurement_sensors</span><span class="p">,</span>
 <span class="w">                               </span><span class="k">const</span><span class="w"> </span><span class="n">JacobianTargets</span><span class="o">&amp;</span><span class="w"> </span><span class="n">jac_targets</span><span class="p">,</span>
 <span class="w">                               </span><span class="k">const</span><span class="w"> </span><span class="n">AtmField</span><span class="o">&amp;</span><span class="w"> </span><span class="n">atm_field</span><span class="p">,</span>
 <span class="w">                               </span><span class="k">const</span><span class="w"> </span><span class="n">SurfaceField</span><span class="o">&amp;</span><span class="w"> </span><span class="n">surf_field</span><span class="p">,</span>
@@ -473,7 +465,7 @@ Note that the workspace object is passed as a <code class="docutils literal notr
 Since <a class="reference internal" href="pyarts3.workspace.Workspace.measurement_vec.html#pyarts3.workspace.Workspace.measurement_vec" title="pyarts3.workspace.Workspace.measurement_vec"><code class="xref py py-attr docutils literal notranslate"><span class="pre">measurement_vec</span></code></a> and
 <a class="reference internal" href="pyarts3.workspace.Workspace.measurement_jac.html#pyarts3.workspace.Workspace.measurement_jac" title="pyarts3.workspace.Workspace.measurement_jac"><code class="xref py py-attr docutils literal notranslate"><span class="pre">measurement_jac</span></code></a> are in <code class="docutils literal notranslate"><span class="pre">out</span></code> but not in <code class="docutils literal notranslate"><span class="pre">in</span></code>,
 it is expected that the method overwrite any existing values they might hold.</p>
-<p>The arguments <a class="reference internal" href="pyarts3.workspace.Workspace.measurement_sensor.html#pyarts3.workspace.Workspace.measurement_sensor" title="pyarts3.workspace.Workspace.measurement_sensor"><code class="xref py py-attr docutils literal notranslate"><span class="pre">measurement_sensor</span></code></a>,
+<p>The arguments <a class="reference internal" href="pyarts3.workspace.Workspace.measurement_sensors.html#pyarts3.workspace.Workspace.measurement_sensors" title="pyarts3.workspace.Workspace.measurement_sensors"><code class="xref py py-attr docutils literal notranslate"><span class="pre">measurement_sensors</span></code></a>,
 <a class="reference internal" href="pyarts3.workspace.Workspace.jac_targets.html#pyarts3.workspace.Workspace.jac_targets" title="pyarts3.workspace.Workspace.jac_targets"><code class="xref py py-attr docutils literal notranslate"><span class="pre">jac_targets</span></code></a>,
 <a class="reference internal" href="pyarts3.workspace.Workspace.atm_field.html#pyarts3.workspace.Workspace.atm_field" title="pyarts3.workspace.Workspace.atm_field"><code class="xref py py-attr docutils literal notranslate"><span class="pre">atm_field</span></code></a>,
 <a class="reference internal" href="pyarts3.workspace.Workspace.surf_field.html#pyarts3.workspace.Workspace.surf_field" title="pyarts3.workspace.Workspace.surf_field"><code class="xref py py-attr docutils literal notranslate"><span class="pre">surf_field</span></code></a>,

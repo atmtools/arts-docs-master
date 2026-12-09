@@ -64,8 +64,11 @@
 <li class="toctree-l2"><a class="reference internal" href="user.atm_field.html">The atmosphere</a></li>
 <li class="toctree-l2"><a class="reference internal" href="user.surf_field.html">The surface and planet</a></li>
 <li class="toctree-l2"><a class="reference internal" href="user.subsurf_field.html">The subsurface</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user.scattering_species.html">Scattering species</a></li>
 <li class="toctree-l2"><a class="reference internal" href="user.sensors.html">Sensor description</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user.sensor_builder.html">Building a sensor</a></li>
 <li class="toctree-l2"><a class="reference internal" href="user.oem.html">Configuring an optimal-estimation retrieval</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user.lbl.html">Line-by-line interfaces</a></li>
 <li class="toctree-l2"><a class="reference internal" href="user.tmatrix.html">T-matrix interface</a></li>
 <li class="toctree-l2"><a class="reference internal" href="user.heating.html">Radiative heating rates</a></li>
 <li class="toctree-l2"><a class="reference internal" href="user.physical_grids.html">Physical grids</a></li>
@@ -75,8 +78,11 @@
 <li class="toctree-l2 current"><a class="reference internal" href="concepts.html">Mathematics and physical concepts</a><ul class="current">
 <li class="toctree-l3"><a class="reference internal" href="concept.absorption.html">Absorption</a></li>
 <li class="toctree-l3"><a class="reference internal" href="concept.radiative_transfer.html">Radiative Transfer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="concept.polarization.html">Polarization geometry</a></li>
 <li class="toctree-l3"><a class="reference internal" href="concept.tmatrix.html">T-matrix particle scattering</a></li>
 <li class="toctree-l3"><a class="reference internal" href="concept.disort.html">DISORT and VDISORT core solvers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="concept.rt3.html">RT3 polarized doubling-adding solver</a></li>
+<li class="toctree-l3"><a class="reference internal" href="concept.rt4.html">RT4 polarized doubling-adding solver</a></li>
 <li class="toctree-l3"><a class="reference internal" href="concept.heating.html">Radiative heating rates</a></li>
 <li class="toctree-l3 current"><a class="current reference internal" href="#">Optimal estimation</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="#linearization">Linearization</a></li>
@@ -133,7 +139,7 @@
 <p>For configuration and interpretation of retrieval outputs, see
 <a class="reference internal" href="user.oem.html#sec-user-oem"><span class="std std-ref">Configuring an optimal-estimation retrieval</span></a>.</p>
 <p>The core expression of optimal estimation in ARTS
-follows from <span id="id1">Rodgers [<a class="reference internal" href="bibliography.html#id143" title="C.D. Rodgers. Inverse methods for atmospheric sounding: Theory and practise. World Scientific Publishing, 1 edition, 2000.">31</a>]</span>.
+follows from <span id="id1">Rodgers [<a class="reference internal" href="bibliography.html#id146" title="C.D. Rodgers. Inverse methods for atmospheric sounding: Theory and practise. World Scientific Publishing, 1 edition, 2000.">37</a>]</span>.
 He formulates the core expression of a measurement as</p>
 <div class="math notranslate nohighlight">
 \[\vec{y} = F\left(\vec{x}\right) + \epsilon,\]</div>
@@ -355,7 +361,7 @@ variances are <span class="math notranslate nohighlight">\(1/(1+s_i^2)\)</span>,
 \[a_i=\frac{s_i^2}{1+s_i^2}.\]</div>
 <p>These are the eigenvalues of the averaging kernel expressed in prior
 coordinates.  Their use as an information spectrum is described by
-<span id="id2">Nesser <em>et al.</em> [<a class="reference internal" href="bibliography.html#id217" title="Hannah Nesser, Daniel J. Jacob, Joannes D. Maasakkers, Tia R. Scarpelli, Melissa P. Sulprizio, Yuzhong Zhang, and Chris H. Rycroft. Reduced-cost construction of Jacobian matrices for high-resolution inversions of satellite observations of atmospheric composition. Atmospheric Measurement Techniques, 14(8):5521–5534, 2021. URL: https://amt.copernicus.org/articles/14/5521/2021/, doi:10.5194/amt-14-5521-2021.">25</a>]</span>.  A mode with <span class="math notranslate nohighlight">\(s_i=1\)</span> loses half its prior
+<span id="id2">Nesser <em>et al.</em> [<a class="reference internal" href="bibliography.html#id221" title="Hannah Nesser, Daniel J. Jacob, Joannes D. Maasakkers, Tia R. Scarpelli, Melissa P. Sulprizio, Yuzhong Zhang, and Chris H. Rycroft. Reduced-cost construction of Jacobian matrices for high-resolution inversions of satellite observations of atmospheric composition. Atmospheric Measurement Techniques, 14(8):5521–5534, 2021. URL: https://amt.copernicus.org/articles/14/5521/2021/, doi:10.5194/amt-14-5521-2021.">33</a>]</span>.  A mode with <span class="math notranslate nohighlight">\(s_i=1\)</span> loses half its prior
 variance; an unobserved mode with <span class="math notranslate nohighlight">\(s_i=0\)</span> retains its prior variance.</p>
 <p>The physical state modes are the columns of
 <span class="math notranslate nohighlight">\(\mathbf{P}=\mathbf{L}_a\mathbf{V}\)</span>.  They satisfy

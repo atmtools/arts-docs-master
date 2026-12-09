@@ -72,11 +72,15 @@
 <li class="toctree-l2"><a class="reference internal" href="dev.edit.html">Editor modules for GUI integration</a></li>
 <li class="toctree-l2"><a class="reference internal" href="dev.gui.html">Plot GUI architecture</a></li>
 <li class="toctree-l2"><a class="reference internal" href="dev.doc.html">Documentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dev.licenses.html">Licences of bundled code</a></li>
 <li class="toctree-l2"><a class="reference internal" href="dev.xml.html">XML IO</a></li>
 <li class="toctree-l2"><a class="reference internal" href="dev.species.html">Adding new species to ARTS</a></li>
-<li class="toctree-l2"><a class="reference internal" href="dev.arts2missing.html">ARTS 2 Feature-Port Status</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dev.arts2missing.html">ARTS 2 Capabilities Missing from ARTS 3</a></li>
 <li class="toctree-l2"><a class="reference internal" href="dev.arts2notintended.html">ARTS 2 Features Not Intended for ARTS 3</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dev.lbl.html">Line-by-line implementation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="dev.tmatrix.html">T-matrix implementation and validation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dev.rt4.html">RT4 reference solver</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dev.rt3.html">RT3 reference solver</a></li>
 <li class="toctree-l2"><a class="reference internal" href="dev.heating.html">Heating-rate reference tests</a></li>
 <li class="toctree-l2"><a class="reference internal" href="dev.disort.html">DISORT implementation and validation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="dev.disort.html#implementation-array-layouts">Implementation array layouts</a></li>
@@ -98,6 +102,7 @@
 <li class="toctree-l3"><a class="reference internal" href="#measurement-space-noise-scaling">Measurement-space noise scaling</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#direct-measurement-space-assembly">Direct measurement-space assembly</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#fused-covariance-addition-and-gemm">Fused covariance addition and GEMM</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#gain-computation-and-dense-path-regressions">Gain computation and dense-path regressions</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#diagonal-covariance-regressions">Diagonal covariance regressions</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#exact-diagonal-covariance-operations">Exact diagonal covariance operations</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#diagnostics-interface">Diagnostics interface</a></li>
@@ -149,19 +154,28 @@ unless a change is explicitly documented and tested.</p>
 <section id="responsibilities-and-regression-baseline">
 <h2>Responsibilities and regression baseline<a class="headerlink" href="#responsibilities-and-regression-baseline" title="Link to this heading"></a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">src/m_oem.cc</span></code> validates inputs and connects workspace inputs and outputs
-to the inverse problem.  <code class="docutils literal notranslate"><span class="pre">src/oem.h</span></code> contains the agenda adapter, solver
-wrappers, and logging.  <code class="docutils literal notranslate"><span class="pre">3rdparty/invlib/src/invlib/map.cpp</span></code> drives
-the optimization and computes costs and convergence measures.  The LM
-step and linear solvers live below that layer.  Covariance storage and
+to the inverse problem.  <code class="docutils literal notranslate"><span class="pre">src/oem.h</span></code> contains the agenda adapters.
+<code class="docutils literal notranslate"><span class="pre">src/core/jacobian/oem_solver.h</span></code> holds the solver: <code class="docutils literal notranslate"><span class="pre">oem::MAP</span></code> drives
+the optimization and computes costs and convergence measures; the
+Gauss–Newton and LM optimizers and the linear step systems live below
+that layer.  The solver uses ARTS matrix and covariance types throughout
+and is ported from invlib, whose license remains in
+<code class="docutils literal notranslate"><span class="pre">3rdparty/invlib/LICENSE.txt</span></code>.  Covariance storage and
 inverse operations are implemented in
 <code class="docutils literal notranslate"><span class="pre">src/core/jacobian/covariance_matrix.cc</span></code>; retrieval covariance setup
 also involves <code class="docutils literal notranslate"><span class="pre">src/m_covmat.cc</span></code>.</p>
 <p>The first cleanup centralizes method selection and LM configuration while
 retaining the public defaults.  Direct and CG LM methods now use all six
 settings, the supplied <code class="docutils literal notranslate"><span class="pre">stop_dx</span></code>, and the same diagonal of prior precision
-for damping. Direct measurement-space <code class="docutils literal notranslate"><span class="pre">li_m</span></code> and <code class="docutils literal notranslate"><span class="pre">gn_m</span></code> reuse MFORM
-with <code class="docutils literal notranslate"><span class="pre">DirectMeasurementSolver</span></code>. State normalization is rejected for measurement-space
-methods instead of applying state scales to a measurement-space system.</p>
+for damping. Direct measurement-space <code class="docutils literal notranslate"><span class="pre">li_m</span></code> and <code class="docutils literal notranslate"><span class="pre">gn_m</span></code> use the
+measurement formulation with a direct solve. State normalization is rejected for measurement-space
+methods instead of applying state scales to a measurement-space system.
+State normalization scales only the CG iteration; direct state-space
+solves factorize the unscaled normal equations.  Direct solves use Cholesky
+factorizations of their symmetric positive-definite systems, so a
+numerically indefinite system is reported as an error instead of being
+solved.  With a diagonal measurement covariance, the normal-equation matrix
+is formed by a symmetric rank-k update of one triangle.</p>
 <p>Measurement-space convergence uses the state-space Hessian metric
 (Rodgers 5.30), so it remains well-defined when the numbers of measurements
 and states differ.  Diagnostics come from the formulation that actually
@@ -174,8 +188,7 @@ otherwise retain an earlier run’s gain or errors are cleared, and the
 small deterministic forward models.  CTest registers the individual cases
 as <code class="docutils literal notranslate"><span class="pre">cpp.fast.oem.&lt;method&gt;</span></code>, plus settings and validation cases.  Each
 supported spelling, including <code class="docutils literal notranslate"><span class="pre">ml</span></code> and <code class="docutils literal notranslate"><span class="pre">ml_cg</span></code>, is part of the contract.
-These tests run without the optional MATLAB integration required by the
-legacy invlib-level tests in <code class="docutils literal notranslate"><span class="pre">src/tests/test_oem.cc</span></code>.  They complement
+These tests run without any optional external dependencies.  They complement
 the atmospheric retrieval examples under <code class="docutils literal notranslate"><span class="pre">tests/core/vmr</span></code>.  Exact initial
 solutions and underdetermined problems are covered; a zero right-hand side
 now returns a zero CG solution directly.</p>
@@ -201,12 +214,11 @@ but changes the physical model fields.  Returning to that Jacobian’s state
 therefore still requires a value-only evaluation to restore the fields.
 Invalidate cache entries before executing an agenda and publish new state
 tags only after successful execution and dimension checks.</p>
-<p>The <code class="docutils literal notranslate"><span class="pre">criterion_needs_measurement</span></code> trait identifies the built-in
-<code class="docutils literal notranslate"><span class="pre">Rodgers530</span></code> and <code class="docutils literal notranslate"><span class="pre">Rodgers531</span></code> types.  Their state-step tests allow a continuing Gauss–Newton iteration to obtain
-its fit and Jacobian together, without a preceding value-only evaluation.
-Unknown convergence criteria, including overrides derived from these
-classes, default to requiring the new measurement.  Retain that conservative
-behavior when extending the trait.  At the final
+<p>The state formulation uses convergence criterion Rodgers 5.31 and the
+measurement formulation 5.30.  Both are state-step tests, which allows a
+continuing iteration to obtain its fit and Jacobian together, without a
+preceding value-only evaluation.  A criterion that depends on the new fit
+would need a value-only evaluation before its test.  At the final
 iteration, obtain the fit for costs and diagnostics, then refresh a nonlinear
 Jacobian only if it is needed for retained matrix outputs.
 <code class="docutils literal notranslate"><span class="pre">clear_matrices=1</span></code> skips that final derivative refresh as well as gain
@@ -259,23 +271,21 @@ Exhausting the existing LM damping range retains its status <code class="docutil
 Gauss–Newton must propagate linear-solver exceptions with their nested
 cause.  Returning an empty step after catching an error hides the failure
 and can cause invalid vector operations in the measurement-space formulation.</p>
-<p>The native <code class="docutils literal notranslate"><span class="pre">ConjugateGradient</span></code> constructor and both preconditioned
-variants accept <code class="docutils literal notranslate"><span class="pre">max_iterations</span></code> after verbosity. Zero selects
+<p><code class="docutils literal notranslate"><span class="pre">oem::ConjugateGradient</span></code> takes an iteration limit after its tolerance.
+Zero selects
 <span class="math notranslate nohighlight">\(\max(1000,2d)\)</span> for a system of dimension <span class="math notranslate nohighlight">\(d\)</span>; a positive value
-sets an explicit bound. Custom convergence predicates cannot disable it.
+sets an explicit bound.
 <code class="docutils literal notranslate"><span class="pre">cg_tolerance</span></code> and <code class="docutils literal notranslate"><span class="pre">cg_max_iter</span></code> are validated at the OEM boundary.
 Static native solver preconditions remain assertions. Nonpositive curvature
-or a nonpositive preconditioned residual inner product is a runtime numerical
-breakdown, reported through the OEM error diagnostics.</p>
+is a runtime numerical breakdown, reported through the OEM error diagnostics.</p>
 <p>CG records its stop reason on every solve, including a zero right-hand side.
 GN refuses a truncated step, preserving the last state and reporting
 <code class="docutils literal notranslate"><span class="pre">LinearSolverLimit</span></code>. LM rejects it and retries with increased damping;
 if the final attempt is still truncated, it reports the same status.
 Do not let the measurement-space mapping apply its prior offset when a step
 was rejected. Regressions cover all formulations and final-state Jacobian reuse.</p>
-<p>The native LM optimizer provides <code class="docutils literal notranslate"><span class="pre">get_maximum_trials()</span></code> and
-<code class="docutils literal notranslate"><span class="pre">set_maximum_trials()</span></code>; the positive trial limit defaults to 100 per
-outer iteration.  A local counter bounds rejected-step retries, and a
+<p>The native LM optimizer takes its positive trial limit per outer
+iteration from the LM settings.  A local counter bounds rejected-step retries, and a
 damping update must make progress before another trial is attempted.
 This catches multiplication that rounds back to the current damping.
 The trial budget counts linear solves, including any additional undamped
@@ -303,18 +313,11 @@ large finite maximum, that addition can round back to the maximum itself.
 The ordinary convergence gate returns a zero tolerance while damping
 exceeds its limit, so the strict comparison also rejects a rounded-zero
 state change.</p>
-<p>The generic helper in <code class="docutils literal notranslate"><span class="pre">optimization/minimize.h</span></code> also honors optional
-<code class="docutils literal notranslate"><span class="pre">stop_iteration()</span></code> and <code class="docutils literal notranslate"><span class="pre">converged()</span></code> hooks.  A reported optimizer
-failure returns before testing the criterion or updating the state.  A
-stationary optimizer’s verified step is applied, but success still requires
-<code class="docutils literal notranslate"><span class="pre">J.criterion</span></code> to meet the helper’s own tolerance.  Iteration exhaustion
-returns one.  Retain native regressions for these outcomes and for custom
-minimizers without either hook.</p>
-<p><code class="docutils literal notranslate"><span class="pre">MAPBase::model_cost_scale()</span></code> returns two: MAP reports the full quadratic
+<p><code class="docutils literal notranslate"><span class="pre">MAP::model_cost_scale()</span></code> returns two: MAP reports the full quadratic
 cost, while its normal equations use the half-gradient and half-Hessian.
 The LM prediction includes this scale; an exact affine model therefore
-has an actual-to-predicted reduction ratio of one.  Generic objectives
-without this optional method retain scale one and must provide mutually
+has an actual-to-predicted reduction ratio of one.  Other objectives
+keep the default scale one and must provide mutually
 consistent cost, gradient, and Hessian definitions.  Keep regressions for
 both conventions when changing the reduction formula or acceptance
 thresholds.</p>
@@ -355,13 +358,12 @@ status mapping; native LM stop reasons are not a separate workspace
 output.  A future result could expose the precise stop reason and
 distinguish successful completion of a one-step linear solve from
 exhaustion of an iterative convergence budget.</p></li>
-<li><p><strong>Replace dense normalization and explicit gain inversion.</strong>  Store
-state scales as a vector and apply diagonal products without allocating
-an <span class="math notranslate nohighlight">\(n\times n\)</span> dense scaling matrix.  Compute the gain by solving
-the posterior precision system for its right-hand sides.  Measure peak
-memory as well as runtime, and retain the option to skip gain production.
-Consider factorization reuse and a preconditioner appropriate to each
-formulation only after correctness is established.</p></li>
+<li><p><strong>Decide on direct-solver normalization and measure memory.</strong>  Direct
+state-space solves ignore the state scales; applying them would change
+results and needs representative cases.  Measure peak memory as well as
+runtime, and retain the option to skip gain production.  Consider a
+preconditioner appropriate to each formulation only after correctness is
+established.</p></li>
 <li><p><strong>Make agenda state and failure behavior explicit.</strong>  Validation,
 covariance inversion, and the initial agenda evaluation can still throw
 directly; status <code class="docutils literal notranslate"><span class="pre">Error</span></code> covers errors caught during inversion.  Trial forward
@@ -477,7 +479,7 @@ settings representation provides shared validation for the Python object
 and the optimizers used by <code class="docutils literal notranslate"><span class="pre">oemCalc</span></code>. Both direct and CG optimizers must
 continue to use the same named controls.
 The type lives in <code class="docutils literal notranslate"><span class="pre">src/core/jacobian/oem_settings.h</span></code> and
-<code class="docutils literal notranslate"><span class="pre">src/core/jacobian/oem_settings.cc</span></code> without an invlib dependency;
+<code class="docutils literal notranslate"><span class="pre">src/core/jacobian/oem_settings.cc</span></code> without a solver dependency;
 <code class="docutils literal notranslate"><span class="pre">src/python_interface/py_retrieval.cpp</span></code> binds the Python interface.</p>
 <p><code class="docutils literal notranslate"><span class="pre">OptimalEstimationSettings</span></code> owns the method enum, outer iteration controls,
 CG limits, nested LM controls and output flags. Both workspace calculations
@@ -572,8 +574,9 @@ direct and CG paths solve</p>
 <p>Here <span class="math notranslate nohighlight">\(\mathbf{J}\)</span> is the measurement Jacobian and <span class="math notranslate nohighlight">\(D_{ii}\)</span> are
 the supplied scales. Empty scales disable the transformation. The helper
 computes the suggested noise scales <span class="math notranslate nohighlight">\(\sqrt{S_{\epsilon,ii}}\)</span>;
-OEM does not select them automatically. <code class="docutils literal notranslate"><span class="pre">NoiseScaledSystem</span></code> applies this
-operation without materializing <span class="math notranslate nohighlight">\(\mathbf{M}\)</span> or <span class="math notranslate nohighlight">\(\mathbf{D}\)</span>.
+OEM does not select them automatically. The CG path of
+<code class="docutils literal notranslate"><span class="pre">oem::MeasurementSystem</span></code> applies this operation without materializing
+<span class="math notranslate nohighlight">\(\mathbf{M}\)</span> or <span class="math notranslate nohighlight">\(\mathbf{D}\)</span>.
 The existing state-sized normalization remains exclusive to state-space
 solvers. The relative CG tolerance is measured in the scaled system.
 <code class="docutils literal notranslate"><span class="pre">oemMeasurementCovmatNormalization</span></code> exposes the same standard
@@ -583,9 +586,7 @@ and cost invariance under independent measurement-unit changes.</p>
 </section>
 <section id="direct-measurement-space-assembly">
 <h2>Direct measurement-space assembly<a class="headerlink" href="#direct-measurement-space-assembly" title="Link to this heading"></a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">DirectMeasurementSolver</span></code> opts into <code class="docutils literal notranslate"><span class="pre">dense_measurement_system</span></code>. GaussNewton
-forwards this compile-time policy to MFORM; other optimizers/solvers default
-to lazy evaluation. MFORM materializes <span class="math notranslate nohighlight">\(\mathbf{J}^{\top}\)</span> and computes</p>
+<p>The direct solve of <code class="docutils literal notranslate"><span class="pre">oem::MeasurementSystem</span></code> computes</p>
 <div class="math notranslate nohighlight">
 \[\mathbf{B}=\mathbf{S}_a\mathbf{J}^{\top},
 \qquad
@@ -594,26 +595,45 @@ to lazy evaluation. MFORM materializes <span class="math notranslate nohighlight
 the measurement-space system, not the state-space half-Hessian.
 The direct solver copies <span class="math notranslate nohighlight">\(\mathbf{H}\)</span> for optional scaling and
 factorization. This uses additional <span class="math notranslate nohighlight">\(n\times m\)</span> temporary
-storage but avoids repeated covariance applications. CG remains lazy.
-The ARTS adapters expose <code class="docutils literal notranslate"><span class="pre">transpose_view()</span></code> as a non-owning const strided
-view. Dense MFORM passes this view directly to covariance multiplication,
-avoiding an additional <span class="math notranslate nohighlight">\(n\times m\)</span> Jacobian copy. The source Jacobian
-must remain alive and its storage stable until multiplication finishes.
-Owning <code class="docutils literal notranslate"><span class="pre">transpose()</span></code> remains available for invlib expression materialization;
-other backends retain that fallback. Gain postprocessing remains state-space and must be included
-in performance comparisons. New methods share the affine, nonlinear,
+storage but avoids repeated covariance applications. CG remains matrix-free.
+The covariance multiplication takes the Jacobian’s strided transposed
+view directly, avoiding an additional <span class="math notranslate nohighlight">\(n\times m\)</span> Jacobian copy.
+The gain form is chosen by operation count, independently of the method
+(see the gain section below). New methods share the affine, nonlinear,
 underdetermined, normalization and failure regression fixtures.</p>
 </section>
 <section id="fused-covariance-addition-and-gemm">
 <h2>Fused covariance addition and GEMM<a class="headerlink" href="#fused-covariance-addition-and-gemm" title="Link to this heading"></a></h2>
-<p>The ARTS reference-matrix adapter provides <code class="docutils literal notranslate"><span class="pre">multiply_add(B,</span> <span class="pre">Se)</span></code> for the
-dense MFORM path. It initializes the result to zero, adds the covariance
-blocks directly (including off-diagonal blocks), and calls <code class="docutils literal notranslate"><span class="pre">mult</span></code> with
+<p>The direct measurement-space assembly initializes the result to zero,
+adds the covariance blocks directly (including off-diagonal blocks), and
+calls <code class="docutils literal notranslate"><span class="pre">mult</span></code> with
 <span class="math notranslate nohighlight">\(\alpha=1\)</span> and <span class="math notranslate nohighlight">\(\beta=1\)</span>. Thus
 <span class="math notranslate nohighlight">\(\mathbf{H}=\mathbf{J}\mathbf{B}+\mathbf{S}_\epsilon\)</span> needs one GEMM and no separate dense
-covariance temporary or post-GEMM addition pass. Other invlib backends keep
-the multiplication-plus-addition fallback. The transpose-view path removes the explicit Jacobian transpose copy.
-The direct solver’s scaling copy remains.</p>
+covariance temporary or post-GEMM addition pass.</p>
+</section>
+<section id="gain-computation-and-dense-path-regressions">
+<h2>Gain computation and dense-path regressions<a class="headerlink" href="#gain-computation-and-dense-path-regressions" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">oem::gain</span></code> takes whichever of <code class="docutils literal notranslate"><span class="pre">oem::state_gain</span></code> (one Cholesky solve
+for all measurement right-hand sides) and <code class="docutils literal notranslate"><span class="pre">oem::measurement_gain</span></code>
+(<span class="math notranslate nohighlight">\(\mathbf{S}_a\mathbf{K}^{\top}\)</span> times the inverse measurement-space
+system) needs fewer operations; both give the same matrix.  The choice
+depends only on the dimensions and on whether a factor is reused, so OEM
+knows before iterating whether the prior needs explicit precision.  A linear
+direct retrieval keeps its Jacobian and reuses the posterior-precision factor
+of its solve.  Nonlinear methods refresh the Jacobian at the returned state
+and factor again.</p>
+<p><code class="docutils literal notranslate"><span class="pre">src/tests/test_oem_solver.cc</span></code> guards the dense paths without the
+workspace.  <code class="docutils literal notranslate"><span class="pre">cpp.fast.oem.solver_accuracy</span></code> compares each optimized result
+with an independent formulation: both gain forms against each other and
+against the explicitly inverted normal equations, the selected form, the
+Cholesky step solves against LU solves of the explicitly formed systems, and
+covariance additions against the dense covariance.  It covers
+correlated and diagonal covariances with more, fewer and equally many
+measurements as states, and its tolerances scale with the condition numbers
+of the solved systems.  <code class="docutils literal notranslate"><span class="pre">cpp.fast.oem.solver_speed</span></code> times each optimized
+path against the algorithm it replaced in the same process and fails when
+a conservative share of the expected advantage is lost.  When changing these
+paths, keep the replaced algorithm as the reference and extend both modes.</p>
 </section>
 <section id="diagonal-covariance-regressions">
 <h2>Diagonal covariance regressions<a class="headerlink" href="#diagonal-covariance-regressions" title="Link to this heading"></a></h2>
@@ -635,7 +655,8 @@ inverse cache. Sparse diagonals are inspected in <span class="math notranslate n
 an exact off-diagonal scan. Structure is not cached because callers can hold
 mutable/shared block storage. Detection uses no threshold and never discards
 small correlations. These paths use <span class="math notranslate nohighlight">\(\mathcal{O}(n)\)</span> scratch space rather than a full
-matrix-result temporary.</p>
+matrix-result temporary. Adding a covariance, or its inverse with <code class="docutils literal notranslate"><span class="pre">add_inv</span></code>,
+to a dense matrix touches only the stored entries of sparse blocks.</p>
 <p>Component solves now use an internal variant of diagonal values and dense
 Cholesky factors, grouped by exact block connectivity. Ordinary covariance
 <code class="docutils literal notranslate"><span class="pre">mult_inv</span></code> and <code class="docutils literal notranslate"><span class="pre">solve</span></code> calls prepare/reuse this representation without
@@ -667,7 +688,8 @@ Moved-from matrices remain valid empty objects and can be reused. New or
 changed supplied inverses still receive the full deterministic consistency
 check; only identical previously validated contents skip that cubic work.</p>
 <p><code class="docutils literal notranslate"><span class="pre">prepared(true)</span></code> requests explicit precision for consumers that need it.
-OEM requests this for state-space methods and gain output. Measurement error
+OEM requests this for state-space methods and when the gain is formed in
+state space. Measurement error
 covariance stays diagonal or factorized unless inverse blocks were supplied.
 Any supplied inverse currently selects inverse application for the entire
 covariance, with missing component inverses materialized; mixed inverse/factor
@@ -688,8 +710,8 @@ remain applicable.</p>
 <h2>Diagnostics interface<a class="headerlink" href="#diagnostics-interface" title="Link to this heading"></a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">OptimalEstimationDiagnostics</span></code> owns the LM history and error/warning list.
 Reset the complete object for each OEM call. <code class="docutils literal notranslate"><span class="pre">iterations</span></code> is an <code class="docutils literal notranslate"><span class="pre">Index</span></code>
-starting at zero; only unavailable costs use NaN. Translate invlib’s return
-code at the OEM boundary to <code class="docutils literal notranslate"><span class="pre">OptimalEstimationStatus</span></code>, defined in
+starting at zero; only unavailable costs use NaN. Translate the solver’s
+outcome and stop reasons at the OEM boundary to <code class="docutils literal notranslate"><span class="pre">OptimalEstimationStatus</span></code>, defined in
 <code class="docutils literal notranslate"><span class="pre">src/core/options/arts_options.cc</span></code>. Its formatting, XML, and Python support
 come from the standard options machinery. Both diagnostics
 and LM settings use their aggregate XML representation; status is serialized
@@ -793,8 +815,8 @@ diagonal of the reduced prior precision for an arbitrary basis.</p>
 the noise is <span class="math notranslate nohighlight">\(\mathbf{C}\mathbf{S}_\epsilon\mathbf{C}^{\top}\)</span>.
 Reduced covariance matrices can be dense even if the original covariances are sparse.
 Preparation applies the full covariance’s structured solve/multiply paths.
-Only reduced state matrices are inverted to construct the reduced covariance
-and gain; the full prior is never densified for the reduction.
+Only reduced state matrices are inverted or factorized to construct the
+reduced covariance and gain; the full prior is never densified for the reduction.
 The ordinary LM inverse-diagonal preparation is still needed for damping.</p>
 <p>Final outputs are restored to the accepted full state, including after LI
 or a rejected trial. Existing state tags avoid redundant full agenda calls.

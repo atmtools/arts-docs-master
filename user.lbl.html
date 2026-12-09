@@ -1,0 +1,322 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link href="_static/favicon-16x16.png" sizes="16x16" rel="icon" type="image/png">
+    <link href="_static/favicon-32x32.png" sizes="32x32" rel="icon" type="image/png">
+    <link rel="apple-touch-icon" sizes="180x180" href="_static/apple-touch-icon.png" type="image/png">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Line-by-line interfaces &mdash; ARTS 3.0.0dev11 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="_static/plot_directive.css" />
+      <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=73457b95" />
+
+  
+    <link rel="canonical" href="https://atmtools.github.io/arts-docs-master/user.lbl.html" />
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=0f9bcd94"></script>
+      <script src="_static/doctools.js?v=9bcbadda"></script>
+      <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="_static/copybutton.js?v=f281be69"></script>
+      <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="author" title="About these documents" href="about.html" />
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="T-matrix interface" href="user.tmatrix.html" />
+    <link rel="prev" title="Configuring an optimal-estimation retrieval" href="user.oem.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html">
+            
+              <img src="_static/arts-logo-light-bg.svg" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="about.html">About</a></li>
+<li class="toctree-l1"><a class="reference internal" href="installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples.html">Examples</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="users.html">Guide</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="user.atm_field.html">The atmosphere</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user.surf_field.html">The surface and planet</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user.subsurf_field.html">The subsurface</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user.scattering_species.html">Scattering species</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user.sensors.html">Sensor description</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user.sensor_builder.html">Building a sensor</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user.oem.html">Configuring an optimal-estimation retrieval</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Line-by-line interfaces</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#co2-and-o2-ecs-models">CO2 and O2 ECS models</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#rosenkranz-adaptation">Rosenkranz adaptation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#nh3-prepared-core-interface">NH3 prepared-core interface</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#prepared-matrix-spectra">Prepared-matrix spectra</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#plotted-nu2-example">Plotted nu2 example</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="user.tmatrix.html">T-matrix interface</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user.heating.html">Radiative heating rates</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user.physical_grids.html">Physical grids</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user.surface_emissivity.html">Empirical microwave surface emissivity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user.disort.html">DISORT input and output conventions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user.radiative_transfer.html">Radiative-transfer layer options</a></li>
+<li class="toctree-l2"><a class="reference internal" href="concepts.html">Mathematics and physical concepts</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="workspace.html">The Workspace</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pyarts3.html">API Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="devs.html">For Developers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="indices.html">Indices</a></li>
+<li class="toctree-l1"><a class="reference internal" href="bibliography.html">Bibliography</a></li>
+<li class="toctree-l1"><a class="reference internal" href="contact.html">Contact</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">ARTS</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="users.html">Guide</a></li>
+      <li class="breadcrumb-item active">Line-by-line interfaces</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/user.lbl.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="line-by-line-interfaces">
+<h1>Line-by-line interfaces<a class="headerlink" href="#line-by-line-interfaces" title="Link to this heading"></a></h1>
+<p>See <a class="reference internal" href="concept.absorption.lbl.html"><span class="doc">Line-by-line Absorption</span></a> for line-shape and line-mixing physics.
+Implementation and derivative conventions are in <a class="reference internal" href="dev.lbl.html"><span class="doc">Line-by-line implementation</span></a>.</p>
+<section id="co2-and-o2-ecs-models">
+<h2>CO2 and O2 ECS models<a class="headerlink" href="#co2-and-o2-ecs-models" title="Link to this heading"></a></h2>
+<p>Set a band’s <code class="docutils literal notranslate"><span class="pre">lineshape</span></code> to <code class="docutils literal notranslate"><span class="pre">VP_ECS_HARTMANN</span></code> for the supported CO2 band
+model or <code class="docutils literal notranslate"><span class="pre">VP_ECS_MAKAROV</span></code> for the O2 microwave model. Initialize Wigner tables
+with <code class="docutils literal notranslate"><span class="pre">ws.WignerInit()</span></code>. ECS line mixing currently does not support Zeeman
+splitting within a band.</p>
+<p>The Hartmann rotational energy model currently covers CO2-626. Its collision
+parameter presets also contain CO2-628 and CO2-636, but those entries alone do
+not provide the missing rotational energy models. Makarov covers O2-66.</p>
+<p>For each collision partner, provide a line-shape model with its diagonal
+widths, its ECS parameters in <code class="docutils literal notranslate"><span class="pre">abs_ecs_data</span></code>, and its atmospheric volume
+mixing ratio. ARTS constructs and combines the partner matrices before
+calculating the spectrum. A Bath partner takes the atmospheric fraction left
+after the explicit partners. Without Bath, the listed partners’ VMRs are
+normalised to sum to one. If all are absent, the collision contribution is zero.</p>
+<p>If the catalogue supplies only Bath/air widths,
+<code class="docutils literal notranslate"><span class="pre">ws.abs_ecs_dataAddMeanAir(vmrs=...,</span> <span class="pre">species=...)</span></code> can form a Bath ECS
+parameter set by averaging the specified partners’ temperature-model
+coefficients. This approximation retains the available Bath widths; it does
+not infer separate partner widths. Its nonlinear collision matrix generally
+differs from a weighted sum of separately constructed partner matrices.</p>
+<p>Mean-air weights must be finite, nonnegative, and sum to one within
+<code class="docutils literal notranslate"><span class="pre">1e-4</span></code>; accepted weights are normalised. Zero-weight species may lack data.
+Each positive-weight species must have ECS data for every processed
+isotopologue, with matching temperature-model types and coefficient counts.
+The input species must be explicit partners, not Bath. These weights define
+the parameter set; the runtime Bath fraction follows the atmospheric VMR rule.</p>
+<p>The supported workspace Jacobians include temperature, pressure, composition,
+isotopologue ratios, line frequencies, lower-state energies, Einstein
+coefficients, and <code class="docutils literal notranslate"><span class="pre">G0</span></code>/<code class="docutils literal notranslate"><span class="pre">D0</span></code> model coefficients. Spectroscopic lower-state
+energy targets change optical populations, not the rotational collision-energy
+model. Perturbations that require derivatives of unresolved eigenmodes or an
+ill-conditioned eigenbasis raise an error.</p>
+</section>
+<section id="rosenkranz-adaptation">
+<h2>Rosenkranz adaptation<a class="headerlink" href="#rosenkranz-adaptation" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">abs_bandsLineMixingAdaptation</span></code> obtains per-partner Rosenkranz coefficients
+from equivalent lines and fits their temperature dependence with the <code class="docutils literal notranslate"><span class="pre">POLY</span></code>
+model. <code class="docutils literal notranslate"><span class="pre">rosenkranz_fit_order=1</span></code> retains the first-order strength correction;
+<code class="docutils literal notranslate"><span class="pre">rosenkranz_fit_order=2</span></code> also fits the quadratic strength and frequency
+corrections. The reference pressure is <code class="docutils literal notranslate"><span class="pre">atm_point.pressure</span></code>, in pascals.
+Evaluation restores the corresponding powers of pressure.</p>
+<p>Check the fit over the intended pressure and temperature range. Per-partner
+fits cannot generally reproduce the cross terms of a fully mixed second-order
+calculation; see <a class="reference internal" href="concept.absorption.lbl.html#lbl-ecs-rosenkranz-fitting"><span class="std std-ref">Fitting from Equivalent Lines</span></a> for the equations and limits.</p>
+</section>
+<section id="nh3-prepared-core-interface">
+<h2>NH3 prepared-core interface<a class="headerlink" href="#nh3-prepared-core-interface" title="Link to this heading"></a></h2>
+<p>The NH3 parallel-band model is available through flat helpers in
+<code class="docutils literal notranslate"><span class="pre">pyarts3.arts.lbl</span></code>. These accept prepared collision data and line states;
+there is no NH3 workspace line-shape option or calibrated H2/He preset.
+The physical domain and angular expression are in <a class="reference internal" href="concept.absorption.lbl.html#lbl-ecs-nh3"><span class="std std-ref">Symmetric Tops with Inversion — Hadded (NH3)</span></a>.</p>
+<p>The helpers are available after:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pyarts3</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pyarts</span>
+
+<span class="n">arts</span> <span class="o">=</span> <span class="n">pyarts</span><span class="o">.</span><span class="n">arts</span>
+<span class="n">lbl</span> <span class="o">=</span> <span class="n">arts</span><span class="o">.</span><span class="n">lbl</span>
+<span class="n">c</span><span class="p">,</span> <span class="n">h</span><span class="p">,</span> <span class="n">k</span> <span class="o">=</span> <span class="n">arts</span><span class="o">.</span><span class="n">constants</span><span class="o">.</span><span class="n">c</span><span class="p">,</span> <span class="n">arts</span><span class="o">.</span><span class="n">constants</span><span class="o">.</span><span class="n">h</span><span class="p">,</span> <span class="n">arts</span><span class="o">.</span><span class="n">constants</span><span class="o">.</span><span class="n">k</span>
+</pre></div>
+</div>
+<table class="docutils align-default" id="id2">
+<caption><span class="caption-number">Table 1 </span><span class="caption-text">NH3 helpers in <code class="docutils literal notranslate"><span class="pre">lbl</span></code></span><a class="headerlink" href="#id2" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 47.0%" />
+<col style="width: 53.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Helper</p></th>
+<th class="head"><p>Purpose</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">hadded_rotational_line(Ju,</span> <span class="pre">Jl,</span> <span class="pre">K,</span> <span class="pre">lower_antisymmetric=False)</span></code></p></td>
+<td><p>Parallel-band line with equal upper/lower K and opposite inversion symmetry.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">hadded_collision_channel(L,</span> <span class="pre">Mi,</span> <span class="pre">Mf)</span></code></p></td>
+<td><p>Signed angular channel; Mi and Mf are multiples of 3.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">hadded_basis_data(channels,</span> <span class="pre">Q,</span> <span class="pre">Omega)</span></code></p></td>
+<td><p>Collision rates and adiabatic factors in channel order.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">hadded_rotational_energy(J,</span> <span class="pre">K,</span> <span class="pre">B,</span> <span class="pre">C)</span></code></p></td>
+<td><p>Rigid symmetric-top energy; B, C, and the result are in joules.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">hadded_reduced_dipole(line)</span></code></p></td>
+<td><p>Signed angular dipole in the lower-state population convention.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">hadded_adiabatic_factors(gap,</span> <span class="pre">duration)</span></code></p></td>
+<td><p>Factors from energy gaps in joules and collision duration in seconds.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">hadded_relaxation_matrix_offdiagonal(lines,</span> <span class="pre">basis,</span> <span class="pre">e0,</span> <span class="pre">Omega_line,</span> <span class="pre">T,</span> <span class="pre">widths)</span></code></p></td>
+<td><p>Relaxation matrix with supplied diagonal widths and calculated couplings.</p></td>
+</tr>
+</tbody>
+</table>
+<p>Call <code class="docutils literal notranslate"><span class="pre">ws.WignerInit()</span></code> before evaluating the angular kernel. Arrays describing
+lines must all use the same order. <code class="docutils literal notranslate"><span class="pre">e0</span></code> and <code class="docutils literal notranslate"><span class="pre">Omega_line</span></code> describe original
+lower states; temperature is in kelvin. All adiabatic factors use the paper’s
+convention, greater than or equal to one. Setting them to one gives IOS with
+detailed balance.</p>
+<p>For spectra, use Hz for <code class="docutils literal notranslate"><span class="pre">Q</span></code>, <code class="docutils literal notranslate"><span class="pre">widths</span></code>, and the returned matrix. Convert
+collision cross sections in square metres using
+<code class="docutils literal notranslate"><span class="pre">Q</span> <span class="pre">=</span> <span class="pre">number_density</span> <span class="pre">*</span> <span class="pre">mean_relative_speed</span> <span class="pre">*</span> <span class="pre">cross_section</span> <span class="pre">/</span> <span class="pre">(2*pi)</span></code>.
+Convert widths from cm^-1 by multiplying by <code class="docutils literal notranslate"><span class="pre">100*c</span></code>. Supply every signed
+collision channel explicitly; omitted channels have zero rates. Energies and
+adiabatic gaps must come from one consistent molecular model.</p>
+<section id="prepared-matrix-spectra">
+<h3>Prepared-matrix spectra<a class="headerlink" href="#prepared-matrix-spectra" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">lbl.relaxation_matrix_profile(frequency,</span> <span class="pre">f0,</span> <span class="pre">W,</span> <span class="pre">population,</span> <span class="pre">dipole,</span> <span class="pre">gd_fac)</span></code>
+evaluates a prepared real relaxation matrix. <code class="docutils literal notranslate"><span class="pre">frequency</span></code> and <code class="docutils literal notranslate"><span class="pre">f0</span></code> are in Hz;
+<code class="docutils literal notranslate"><span class="pre">W[to,</span> <span class="pre">from]</span></code> is the coupling into line <code class="docutils literal notranslate"><span class="pre">to</span></code> from line <code class="docutils literal notranslate"><span class="pre">from</span></code>, is in Hz,
+and includes nonnegative diagonal half-widths. Pressure shifts may be included
+in <code class="docutils literal notranslate"><span class="pre">f0</span></code>. <code class="docutils literal notranslate"><span class="pre">gd_fac</span></code> is the Gaussian 1/e half-width divided by frequency.
+The returned complex shape does not contain absorber density, isotopic
+abundance, or the stimulated-emission factor.</p>
+<p>For the NH3 lower-state convention, prepare the dimensionless populations and
+signed dipoles as follows, where <code class="docutils literal notranslate"><span class="pre">gl</span></code> and <code class="docutils literal notranslate"><span class="pre">gu</span></code> are the catalogue statistical
+weights, <code class="docutils literal notranslate"><span class="pre">A</span></code> is the Einstein coefficient, and <code class="docutils literal notranslate"><span class="pre">Qpart</span></code> the partition function:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="n">population</span> <span class="o">=</span> <span class="n">gl</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="n">e0</span> <span class="o">/</span> <span class="p">(</span><span class="n">k</span><span class="o">*</span><span class="n">T</span><span class="p">))</span> <span class="o">/</span> <span class="n">Qpart</span>
+<span class="n">dipole</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sign</span><span class="p">(</span><span class="n">dipr</span><span class="p">)</span> <span class="o">*</span> <span class="n">c</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">A</span> <span class="o">*</span> <span class="n">gu</span> <span class="o">/</span> <span class="p">(</span><span class="mi">8</span><span class="o">*</span><span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="o">*</span><span class="n">f0</span><span class="o">**</span><span class="mi">3</span><span class="o">*</span><span class="n">gl</span><span class="p">))</span>
+<span class="n">gd_fac</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">arts</span><span class="o">.</span><span class="n">constants</span><span class="o">.</span><span class="n">doppler_broadening_const_squared</span> <span class="o">*</span> <span class="n">T</span> <span class="o">/</span> <span class="n">mass</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Here <code class="docutils literal notranslate"><span class="pre">dipr</span></code> comes from <code class="docutils literal notranslate"><span class="pre">hadded_reduced_dipole</span></code> and <code class="docutils literal notranslate"><span class="pre">mass</span></code> is the ARTS
+isotopologue mass in atomic mass units. With the returned <code class="docutils literal notranslate"><span class="pre">shape</span></code>, absorption
+in inverse metres is:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="n">absorption</span> <span class="o">=</span> <span class="p">(</span><span class="n">n_abs</span> <span class="o">*</span> <span class="n">frequency</span> <span class="o">*</span> <span class="p">(</span><span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">expm1</span><span class="p">(</span><span class="o">-</span><span class="n">h</span><span class="o">*</span><span class="n">frequency</span><span class="o">/</span><span class="p">(</span><span class="n">k</span><span class="o">*</span><span class="n">T</span><span class="p">)))</span>
+              <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">shape</span><span class="p">)</span><span class="o">.</span><span class="n">real</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="p">))</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">n_abs</span></code> is the number density of the absorbing isotopologue in inverse cubic
+metres, including abundance and isotopic ratio. Populations, signed dipoles,
+and the matrix must use the same normalization. The equivalent-line Doppler
+approximation and its limits are described in <a class="reference internal" href="concept.absorption.lbl.html#lbl-ecs-lineshape"><span class="std std-ref">ECS Line Shape</span></a>.</p>
+</section>
+<section id="plotted-nu2-example">
+<h3>Plotted nu2 example<a class="headerlink" href="#plotted-nu2-example" title="Link to this heading"></a></h3>
+<p>From the repository root, with the current <code class="docutils literal notranslate"><span class="pre">pyarts3</span></code> build, its catalogue
+data, NumPy, SciPy, and Matplotlib available, run:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="n">python</span> <span class="n">tests</span><span class="o">/</span><span class="n">core</span><span class="o">/</span><span class="n">lbl</span><span class="o">/</span><span class="n">ecs_nh3</span><span class="o">.</span><span class="n">py</span>
+</pre></div>
+</div>
+<p>For a run without a display window:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="n">ARTS_HEADLESS</span><span class="o">=</span><span class="mi">1</span> <span class="n">python</span> <span class="n">tests</span><span class="o">/</span><span class="n">core</span><span class="o">/</span><span class="n">lbl</span><span class="o">/</span><span class="n">ecs_nh3</span><span class="o">.</span><span class="n">py</span>
+</pre></div>
+</div>
+<p>The script opens a Matplotlib window unless <code class="docutils literal notranslate"><span class="pre">ARTS_HEADLESS</span></code> is set. It
+gathers twelve catalogue nu2 Q lines with J &lt;= 3 across both inversion
+subbranches and plots
+mixed and independent-line absorption, plus their differences. Conditions are
+296 K, an 85% H2 / 15% He bath, 1 ppm NH3-4111, and densities of 1, 10, and
+30 amagat; the plot labels show the corresponding ideal-gas pressures.</p>
+<p>The example uses the diagonal collision factors in Table I of
+<span id="id1">Hadded <em>et al.</em> [<a class="reference internal" href="bibliography.html#id223" title="S. Hadded, F. Thibault, P.-M. Flaud, H. Aroui, and J.-M. Hartmann. Experimental and theoretical study of line mixing in nh$_3$ spectra. ii. effect of the perturber in infrared parallel bands. The Journal of Chemical Physics, 120(1):217–223, 2004. URL: https://doi.org/10.1063/1.1630306, doi:10.1063/1.1630306.">14</a>]</span>, including the equality of positive and negative diagonal
+projections. It sets all adiabatic factors to one and uses representative
+constant widths: 0.03 cm^-1/amagat for He and 2.7 times that for H2. It is a
+core-use demonstration, not a calibrated full-band planetary model. Coupling
+to lines outside the low-J subset and NH3 self broadening are omitted.</p>
+<p>The test checks detailed balance, separation of the ortho and para blocks,
+finite nonnegative spectra, and visible mixing. Its no-mixing result must agree
+with an independent sum of Voigt profiles.</p>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="user.oem.html" class="btn btn-neutral float-left" title="Configuring an optimal-estimation retrieval" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="user.tmatrix.html" class="btn btn-neutral float-right" title="T-matrix interface" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright The ARTS Developers.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

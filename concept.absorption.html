@@ -64,8 +64,11 @@
 <li class="toctree-l2"><a class="reference internal" href="user.atm_field.html">The atmosphere</a></li>
 <li class="toctree-l2"><a class="reference internal" href="user.surf_field.html">The surface and planet</a></li>
 <li class="toctree-l2"><a class="reference internal" href="user.subsurf_field.html">The subsurface</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user.scattering_species.html">Scattering species</a></li>
 <li class="toctree-l2"><a class="reference internal" href="user.sensors.html">Sensor description</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user.sensor_builder.html">Building a sensor</a></li>
 <li class="toctree-l2"><a class="reference internal" href="user.oem.html">Configuring an optimal-estimation retrieval</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user.lbl.html">Line-by-line interfaces</a></li>
 <li class="toctree-l2"><a class="reference internal" href="user.tmatrix.html">T-matrix interface</a></li>
 <li class="toctree-l2"><a class="reference internal" href="user.heating.html">Radiative heating rates</a></li>
 <li class="toctree-l2"><a class="reference internal" href="user.physical_grids.html">Physical grids</a></li>
@@ -80,8 +83,11 @@
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="concept.radiative_transfer.html">Radiative Transfer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="concept.polarization.html">Polarization geometry</a></li>
 <li class="toctree-l3"><a class="reference internal" href="concept.tmatrix.html">T-matrix particle scattering</a></li>
 <li class="toctree-l3"><a class="reference internal" href="concept.disort.html">DISORT and VDISORT core solvers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="concept.rt3.html">RT3 polarized doubling-adding solver</a></li>
+<li class="toctree-l3"><a class="reference internal" href="concept.rt4.html">RT4 polarized doubling-adding solver</a></li>
 <li class="toctree-l3"><a class="reference internal" href="concept.heating.html">Radiative heating rates</a></li>
 <li class="toctree-l3"><a class="reference internal" href="concept.oem.html">Optimal estimation</a></li>
 </ul>
@@ -139,7 +145,7 @@ It can be described by Beer’s law:</p>
 \[\begin{split}\vec{I} = \left[ \begin{array}{c} I_I \\ I_Q \\ I_U \\ I_V \end{array} \right],\end{split}\]</div>
 <p>where
 <span class="math notranslate nohighlight">\(I_I\)</span> is the total spectral radiance,
-<span class="math notranslate nohighlight">\(I_Q\)</span> is the difference in spectral radiance between horizontal and vertical linear polarizations,
+<span class="math notranslate nohighlight">\(I_Q\)</span> is the difference in spectral radiance between vertical and horizontal linear polarizations,
 <span class="math notranslate nohighlight">\(I_U\)</span> is the difference in spectral radiance between plus 45° and minus 45° linear polarizations, and
 <span class="math notranslate nohighlight">\(I_V\)</span> is the difference in spectral radiance between left and right circular polarizations.
 The unit of all of these is W sr <span class="math notranslate nohighlight">\(^{-1}\)</span> m <span class="math notranslate nohighlight">\(^{-2}\)</span> Hz <span class="math notranslate nohighlight">\(^{-1}\)</span>.</p>
@@ -147,7 +153,20 @@ The unit of all of these is W sr <span class="math notranslate nohighlight">\(^{
 In particular, positive <span class="math notranslate nohighlight">\(I_Q\)</span> indicate vertical linear polarization and negative horizontal polarization.
 Positive <span class="math notranslate nohighlight">\(I_U\)</span> indicate 45° linear polarization and negative -45° polarization.
 Positive <span class="math notranslate nohighlight">\(I_V\)</span> indicate left circular polarization and negative right circular polarization.</p>
-<p>This is the same definition as, e.g., <span id="id1">Mishchenko <em>et al.</em> [<a class="reference internal" href="bibliography.html#id121" title="Michael I. Mishchenko, Larry D. Travis, and Andrew A. Lacis. Scattering, Absorption and Emission of Light by Small Particles. Cambridge University Press, 2002. ISBN 0-521-78252.">21</a>]</span> pp. 22-24.</p>
+<p>This is the same definition as, e.g., <span id="id1">Mishchenko <em>et al.</em> [<a class="reference internal" href="bibliography.html#id121" title="Michael I. Mishchenko, Larry D. Travis, and Andrew A. Lacis. Scattering, Absorption and Emission of Light by Small Particles. Cambridge University Press, 2002. ISBN 0-521-78252.">29</a>]</span> pp. 22-24.
+The handedness of circular polarization is that of the rotation of the
+electric field seen by an observer looking in the direction of propagation,
+along the beam: counterclockwise is left and clockwise is right.  In the
+polarization basis of the ray (<a class="reference internal" href="concept.polarization.html"><span class="doc">Polarization geometry</span></a>), with the field
+<span class="math notranslate nohighlight">\(\vec E(t) = \Re\left[(E_v\hat v + E_h\hat h)e^{-i\omega t}\right]\)</span>,</p>
+<div class="math notranslate nohighlight">
+\[I_V = 2\,\Im\left(E_vE_h^*\right),\]</div>
+<p>which is positive when the field rotates counterclockwise in that view.
+Optics texts that name the handedness as seen facing the source, or that use
+the time dependence <span class="math notranslate nohighlight">\(e^{+i\omega t}\)</span>, swap the names.</p>
+<p>The reference directions of a ray, its polarization basis, are defined in
+<a class="reference internal" href="concept.polarization.html"><span class="doc">Polarization geometry</span></a>, together with how scattering and surface
+reflection change them.</p>
 <div class="admonition tip">
 <p class="admonition-title">Tip</p>
 <p>Because of the nature of circular polarization, it is not uncommon to see different <span class="math notranslate nohighlight">\(I_V\)</span> definitions
@@ -211,12 +230,12 @@ with strict symmetries, and it has the form</p>
  \end{array} \right],\end{split}\]</div>
 <p>where
 <span class="math notranslate nohighlight">\(K_A\)</span> describes the total power reduction,
-<span class="math notranslate nohighlight">\(K_B\)</span> describes the difference in power reduction between horizontal and vertical linear polarizations,
+<span class="math notranslate nohighlight">\(K_B\)</span> describes the difference in power reduction between vertical and horizontal linear polarizations,
 <span class="math notranslate nohighlight">\(K_C\)</span> describes the difference in power reduction between plus 45° and minus 45° linear polarizations,
 <span class="math notranslate nohighlight">\(K_D\)</span> describes the difference in power reduction between right and left circular polarizations,
 <span class="math notranslate nohighlight">\(K_U\)</span> describes the phase delay between right and left circular polarizations,
 <span class="math notranslate nohighlight">\(K_V\)</span> describes the phase delay between plus 45° and minus 45° linear polarizations, and
-<span class="math notranslate nohighlight">\(K_W\)</span> describes the phase delay between horizontal and vertical linear polarizations.
+<span class="math notranslate nohighlight">\(K_W\)</span> describes the phase delay between vertical and horizontal linear polarizations.
 The unit of all of these is m <span class="math notranslate nohighlight">\(^{-1}\)</span>.</p>
 <p>In practice, the propagation matrix is a sum of multiple physical processes:</p>
 <div class="math notranslate nohighlight" id="eq-prop-mat-sumup">
@@ -234,7 +253,7 @@ Think of this sum as if each contribtion the the propagation matrix is completel
 <li class="toctree-l1"><a class="reference internal" href="concept.absorption.faraday.html">Faraday Rotation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="concept.absorption.lbl.html">Line-by-line Absorption</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="concept.absorption.lbl.html#line-by-line-absorption-overview">Line-by-line Absorption Overview</a></li>
-<li class="toctree-l2"><a class="reference internal" href="concept.absorption.lbl.html#line-mixing-using-error-corrected-sudden">Line-mixing using Error-corrected Sudden</a></li>
+<li class="toctree-l2"><a class="reference internal" href="concept.absorption.lbl.html#line-mixing-using-energy-corrected-sudden">Line-mixing using Energy-Corrected Sudden</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="concept.absorption.lookup.html">Lookup-table Absorption</a></li>

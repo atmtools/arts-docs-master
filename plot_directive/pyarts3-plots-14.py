@@ -1,7 +1,7 @@
 import pyarts3 as pyarts
 import numpy as np
 
-# Create a longitude grid
-lons = pyarts.arts.LonGrid(np.linspace(-180, 175, 36))
+# Create a latitude grid
+lats = pyarts.arts.LatGrid(np.linspace(-90, 90, 19))
 
-pyarts.plots.LonGrid.plot(lons, polar=True)
+pyarts.plots.LatGrid.plot(lats, polar=True)

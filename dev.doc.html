@@ -30,7 +30,7 @@
     <link rel="author" title="About these documents" href="about.html" />
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="XML IO" href="dev.xml.html" />
+    <link rel="next" title="Licences of bundled code" href="dev.licenses.html" />
     <link rel="prev" title="Plot GUI architecture" href="dev.gui.html" /> 
 </head>
 
@@ -71,15 +71,26 @@
 <li class="toctree-l2"><a class="reference internal" href="dev.gui.html">Plot GUI architecture</a></li>
 <li class="toctree-l2 current"><a class="current reference internal" href="#">Documentation</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="#choosing-a-documentation-section">Choosing a documentation section</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#describing-the-current-code">Describing the current code</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#developer-pages-that-cannot-drift">Developer pages that cannot drift</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#examples-folder">Examples folder</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#the-workspace-documentation">The Workspace documentation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#links-and-type-information-in-the-builtin-documentation">Links and type information in the builtin documentation</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#links-in-the-workspace-registry">Links in the workspace registry</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#type-information-of-python-attributes">Type information of Python attributes</a></li>
 </ul>
 </li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="dev.licenses.html">Licences of bundled code</a></li>
 <li class="toctree-l2"><a class="reference internal" href="dev.xml.html">XML IO</a></li>
 <li class="toctree-l2"><a class="reference internal" href="dev.species.html">Adding new species to ARTS</a></li>
-<li class="toctree-l2"><a class="reference internal" href="dev.arts2missing.html">ARTS 2 Feature-Port Status</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dev.arts2missing.html">ARTS 2 Capabilities Missing from ARTS 3</a></li>
 <li class="toctree-l2"><a class="reference internal" href="dev.arts2notintended.html">ARTS 2 Features Not Intended for ARTS 3</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dev.lbl.html">Line-by-line implementation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="dev.tmatrix.html">T-matrix implementation and validation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dev.rt4.html">RT4 reference solver</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dev.rt3.html">RT3 reference solver</a></li>
 <li class="toctree-l2"><a class="reference internal" href="dev.heating.html">Heating-rate reference tests</a></li>
 <li class="toctree-l2"><a class="reference internal" href="dev.disort.html">DISORT implementation and validation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="dev.disort.html#implementation-array-layouts">Implementation array layouts</a></li>
@@ -144,6 +155,47 @@ physical radius conventions, and a developer page explains the implementation
 and build options.  A short reference to an interface name can connect an
 equation to ARTS without turning a concept page into an API tutorial.</p>
 <p>Register pages in <code class="docutils literal notranslate"><span class="pre">users.rst</span></code>, <code class="docutils literal notranslate"><span class="pre">devs.rst</span></code>, or <code class="docutils literal notranslate"><span class="pre">concepts.rst</span></code> accordingly.</p>
+</section>
+<section id="describing-the-current-code">
+<h2>Describing the current code<a class="headerlink" href="#describing-the-current-code" title="Link to this heading"></a></h2>
+<p>Documentation describes what the code does now.  It is not a change log:</p>
+<ul class="simple">
+<li><p>Do not add notes such as “has since been ported”, “now supports”, “was
+fixed”, “used to”, or “reconnected”.  The git history and the commit
+messages record changes.</p></li>
+<li><p>When a change makes a statement false, rewrite or delete that statement in
+the same change, wherever it is.</p></li>
+</ul>
+<p>This matters most for the two ARTS 2 status pages, which list only what is
+absent from ARTS 3:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="dev.arts2missing.html"><span class="doc">ARTS 2 Capabilities Missing from ARTS 3</span></a> lists ARTS 2 capabilities that ARTS 3 lacks.</p></li>
+<li><p><a class="reference internal" href="dev.arts2notintended.html"><span class="doc">ARTS 2 Features Not Intended for ARTS 3</span></a> lists ARTS 2 features that ARTS 3 deliberately
+does not port.</p></li>
+</ul>
+<p>Anything that exists in ARTS 3 belongs on neither page, however it was ported.
+When a change provides a listed capability, delete its entry in that change.</p>
+</section>
+<section id="developer-pages-that-cannot-drift">
+<h2>Developer pages that cannot drift<a class="headerlink" href="#developer-pages-that-cannot-drift" title="Link to this heading"></a></h2>
+<p>No test reads the documentation, so anything a page copies from the code goes
+stale without anyone noticing.  A developer page describes the design: the
+paradigms, the conventions, and where to look.  The code is the reference for
+the details.</p>
+<ul class="simple">
+<li><p>Do not copy signatures, structure fields, default values, argument lists or
+enumerators into a page.  Describe what the interface holds, for example
+what a problem description contains and what a result returns, and name the
+header or Python module that documents it.</p></li>
+<li><p>Do not quote measured values, such as the agreement with a reference, case
+counts or timings.  State what is compared with what, and where the
+reference comes from.  The tests enforce the tolerances and print the
+measured values.</p></li>
+<li><p>Do not paste examples that nothing runs.  Point to the tests that use the
+interface: they run with every build and serve as the usage examples.</p></li>
+<li><p>Conventions are the paradigm and belong on the page: Stokes bases, signs,
+hemispheres, normalisations, units, and what each array index means.</p></li>
+</ul>
 </section>
 <section id="examples-folder">
 <h2>Examples folder<a class="headerlink" href="#examples-folder" title="Link to this heading"></a></h2>
@@ -275,7 +327,8 @@ except those at <code class="docutils literal notranslate"><span class="pre">src
 character is reserved.  It can only be used to generate
 <code class="docutils literal notranslate"><span class="pre">**bold**</span></code> text, or to create a <code class="docutils literal notranslate"><span class="pre">*link*</span></code> to an existing
 workspace item.  You cannot generate <code class="docutils literal notranslate"><span class="pre">*italics*</span></code> text in
-these files.  If you need italics, use <code class="docutils literal notranslate"><span class="pre">emphasis:</span></code>.</p>
+these files.  If you need italics, use <code class="docutils literal notranslate"><span class="pre">emphasis:</span></code>.
+See <a class="reference internal" href="#dev-doc-links-and-types"><span class="std std-ref">Links and type information in the builtin documentation</span></a> for what a link may name.</p>
 </div>
 </li>
 <li><p>Only workspace groups document any information beyond
@@ -321,6 +374,55 @@ are defined in the
 </li>
 </ol>
 </section>
+<section id="links-and-type-information-in-the-builtin-documentation">
+<span id="dev-doc-links-and-types"></span><h2>Links and type information in the builtin documentation<a class="headerlink" href="#links-and-type-information-in-the-builtin-documentation" title="Link to this heading"></a></h2>
+<p>Two rules about the builtin documentation are not visible from the text
+itself.  Breaking either of them stops the build or the <code class="docutils literal notranslate"><span class="pre">check</span></code> target, not
+the documentation build only.</p>
+<section id="links-in-the-workspace-registry">
+<h3>Links in the workspace registry<a class="headerlink" href="#links-in-the-workspace-registry" title="Link to this heading"></a></h3>
+<p>In the raw strings of the workspace registry, <code class="docutils literal notranslate"><span class="pre">*Name*</span></code> must name an existing
+workspace group, group friend, variable, method or agenda.  The registry is
+<code class="docutils literal notranslate"><span class="pre">src/workspace_groups.cpp</span></code>, <code class="docutils literal notranslate"><span class="pre">src/workspace_group_friends.cpp</span></code>,
+<code class="docutils literal notranslate"><span class="pre">src/workspace_variables.cpp</span></code>, <code class="docutils literal notranslate"><span class="pre">src/workspace_methods.cpp</span></code>,
+<code class="docutils literal notranslate"><span class="pre">src/workspace_agendas.cpp</span></code> and alike.  The Python binding generator turns
+each link into a reference to the named item and stops the build with
+“Could not unwrap stars” when no item has that name.</p>
+<ul class="simple">
+<li><p>To refer to a type that is none of these, add it as a workspace group friend
+in <code class="docutils literal notranslate"><span class="pre">src/workspace_group_friends.cpp</span></code>.  Do not write around the reference.</p></li>
+<li><p>The <code class="docutils literal notranslate"><span class="pre">desc</span></code> of a group or a group friend becomes the docstring of its Python
+class.  Do not also set <code class="docutils literal notranslate"><span class="pre">.doc()</span></code> in the Python binding, as that replaces
+the <code class="docutils literal notranslate"><span class="pre">desc</span></code>.</p></li>
+</ul>
+<p>The raw strings in <code class="docutils literal notranslate"><span class="pre">src/python_interface/py_*.cpp</span></code> are not part of the
+registry.  There, <code class="docutils literal notranslate"><span class="pre">*</span></code> is plain reStructuredText, and a type is referred to
+as <code class="docutils literal notranslate"><span class="pre">:class:`~pyarts3.arts.Name`</span></code>.</p>
+</section>
+<section id="type-information-of-python-attributes">
+<h3>Type information of Python attributes<a class="headerlink" href="#type-information-of-python-attributes" title="Link to this heading"></a></h3>
+<p>The docstring of every attribute bound in <code class="docutils literal notranslate"><span class="pre">src/python_interface/py_*.cpp</span></code>,
+whether through <code class="docutils literal notranslate"><span class="pre">def_rw</span></code>, <code class="docutils literal notranslate"><span class="pre">def_ro</span></code>, <code class="docutils literal notranslate"><span class="pre">def_prop_rw</span></code> or <code class="docutils literal notranslate"><span class="pre">def_prop_ro</span></code>,
+starts with a short description.  Then follows one line per type that the
+attribute can hold, each its own paragraph:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>The data.
+
+.. :class:`~pyarts3.arts.GeodeticField3`
+
+.. :class:`~pyarts3.arts.Numeric`
+</pre></div>
+</div>
+<p>An attribute that holds a variant lists every alternative of the variant.
+When a type is added to the variant, its line is added to the docstring of
+every attribute that holds the variant.</p>
+<p><code class="docutils literal notranslate"><span class="pre">python/doc/gen_pyarts_arts_autoclass_rst.py</span></code> reads these lines to build
+the attribute tables of the generated class pages.  It reports an attribute
+without them as lacking type-info, and a class, method or attribute without a
+docstring as lacking a short doc.  When CMake finds Sphinx, the <code class="docutils literal notranslate"><span class="pre">check</span></code>
+target runs this generator before the tests.  Running <code class="docutils literal notranslate"><span class="pre">ctest</span></code> alone does
+not, so run the <code class="docutils literal notranslate"><span class="pre">check</span></code> target after changing a Python binding.</p>
+</section>
+</section>
 </section>
 
 
@@ -328,7 +430,7 @@ are defined in the
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
         <a href="dev.gui.html" class="btn btn-neutral float-left" title="Plot GUI architecture" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="dev.xml.html" class="btn btn-neutral float-right" title="XML IO" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="dev.licenses.html" class="btn btn-neutral float-right" title="Licences of bundled code" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

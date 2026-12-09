@@ -1,9 +1,8 @@
 import pyarts3 as pyarts
-import numpy as np
 
-# Create a simple matrix
-x, y = np.meshgrid(np.linspace(-2, 2, 30), np.linspace(-2, 2, 30))
-mat = pyarts.arts.Matrix(np.exp(-(x**2 + y**2)))
-
-fig, ax = pyarts.plots.Matrix.plot(mat)
-ax.set_title("2D Gaussian Matrix")
+mag_angles = pyarts.arts.zeeman.MagneticAngles([0, 1, 2], [3, 4])
+fig, ax = pyarts.plots.MagneticAngles.plot(mag_angles)
+ax.set_xlabel('X')
+ax.set_ylabel('Y')
+ax.set_zlabel('Z')
+ax.legend()

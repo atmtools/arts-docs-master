@@ -4,10 +4,13 @@ pyarts3.arts.tmatrix
 .. toctree::
   :hidden:
 
+  pyarts3.arts.tmatrix.AzimuthallyRandomResult
   pyarts3.arts.tmatrix.FixedResult
+  pyarts3.arts.tmatrix.Geometry
   pyarts3.arts.tmatrix.RandomResult
+  pyarts3.arts.tmatrix.Shape
   pyarts3.arts.tmatrix.available
-  pyarts3.arts.tmatrix.extended_precision
+  pyarts3.arts.tmatrix.azimuthally_random
   pyarts3.arts.tmatrix.fixed
   pyarts3.arts.tmatrix.fixed_batch
   pyarts3.arts.tmatrix.random
@@ -20,10 +23,16 @@ pyarts3.arts.tmatrix
 
 .. list-table::
 
+  * - :class:`~pyarts3.arts.tmatrix.AzimuthallyRandomResult`
+    - Results of azimuthally random orientation on the grids of the call
   * - :class:`~pyarts3.arts.tmatrix.FixedResult`
     - Fixed form results of T-matrix evaluation for one geometry
+  * - :class:`~pyarts3.arts.tmatrix.Geometry`
+    - A fixed-orientation geometry: incident and scattered directions and the particle's Euler angles
   * - :class:`~pyarts3.arts.tmatrix.RandomResult`
     - Random form results of T-matrix evaluation for one distribution
+  * - :class:`~pyarts3.arts.tmatrix.Shape`
+    - The shape of a rotationally symmetric particle.
 
 .. rubric:: Functions
 
@@ -31,11 +40,11 @@ pyarts3.arts.tmatrix
 .. list-table:: 
 
   * - :func:`~pyarts3.arts.tmatrix.available`
-    - Whether the Fortran backend is enabled.
-  * - :func:`~pyarts3.arts.tmatrix.extended_precision`
-    - Whether the selected backend uses extended-precision internals.
+    - Whether the T-matrix solver is built (ENABLE_TMATRIX).
+  * - :func:`~pyarts3.arts.tmatrix.azimuthally_random`
+    - Compute particles of a tilt distribution with random azimuth (ARO).
   * - :func:`~pyarts3.arts.tmatrix.fixed`
-    - Compute a T-matrix and evaluate one geometry. radius_ratio=1 selects equal-volume radius; any other positive value selects equal-surface-area radius for spheroids/cylinders. shape=-1 selects a spheroid, -2 a cylinder. aspect_ratio is horizontal/rotational axis for spheroids, diameter/length for cylinders. alpha and beta specify the particle Euler angles.
+    - Compute a T-matrix and evaluate one geometry. shape is a Shape. equivalent_radius is an EquivalentRadius: the radius is that of the sphere of the same volume or of the same surface area. alpha and beta specify the particle Euler angles. surface_quadrature is the number of surface quadrature points per degree, which highly aspherical particles may need more of. The convergence fails, with an error, once the T-matrix is no longer finite.
   * - :func:`~pyarts3.arts.tmatrix.fixed_batch`
     - Compute one T-matrix and evaluate multiple geometries.
   * - :func:`~pyarts3.arts.tmatrix.random`

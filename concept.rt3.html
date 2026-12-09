@@ -1,0 +1,669 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link href="_static/favicon-16x16.png" sizes="16x16" rel="icon" type="image/png">
+    <link href="_static/favicon-32x32.png" sizes="32x32" rel="icon" type="image/png">
+    <link rel="apple-touch-icon" sizes="180x180" href="_static/apple-touch-icon.png" type="image/png">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RT3 polarized doubling-adding solver &mdash; ARTS 3.0.0dev11 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="_static/plot_directive.css" />
+      <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=73457b95" />
+
+  
+    <link rel="canonical" href="https://atmtools.github.io/arts-docs-master/concept.rt3.html" />
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=0f9bcd94"></script>
+      <script src="_static/doctools.js?v=9bcbadda"></script>
+      <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="_static/copybutton.js?v=f281be69"></script>
+      <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+      <script>window.MathJax = {"loader": {"load": ["[tex]/boldsymbol"]}, "tex": {"inlineMath": [["$", "$"], ["\\(", "\\)"]], "processEscapes": true, "packages": {"[+]": ["boldsymbol"]}}, "options": {"ignoreHtmlClass": "tex2jax_ignore|mathjax_ignore|document", "processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="author" title="About these documents" href="about.html" />
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="RT4 polarized doubling-adding solver" href="concept.rt4.html" />
+    <link rel="prev" title="DISORT and VDISORT core solvers" href="concept.disort.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html">
+            
+              <img src="_static/arts-logo-light-bg.svg" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="about.html">About</a></li>
+<li class="toctree-l1"><a class="reference internal" href="installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples.html">Examples</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="users.html">Guide</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="user.atm_field.html">The atmosphere</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user.surf_field.html">The surface and planet</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user.subsurf_field.html">The subsurface</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user.scattering_species.html">Scattering species</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user.sensors.html">Sensor description</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user.sensor_builder.html">Building a sensor</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user.oem.html">Configuring an optimal-estimation retrieval</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user.lbl.html">Line-by-line interfaces</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user.tmatrix.html">T-matrix interface</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user.heating.html">Radiative heating rates</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user.physical_grids.html">Physical grids</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user.surface_emissivity.html">Empirical microwave surface emissivity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user.disort.html">DISORT input and output conventions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user.radiative_transfer.html">Radiative-transfer layer options</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="concepts.html">Mathematics and physical concepts</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="concept.absorption.html">Absorption</a></li>
+<li class="toctree-l3"><a class="reference internal" href="concept.radiative_transfer.html">Radiative Transfer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="concept.polarization.html">Polarization geometry</a></li>
+<li class="toctree-l3"><a class="reference internal" href="concept.tmatrix.html">T-matrix particle scattering</a></li>
+<li class="toctree-l3"><a class="reference internal" href="concept.disort.html">DISORT and VDISORT core solvers</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">RT3 polarized doubling-adding solver</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#geometry-and-sign-conventions">Geometry and sign conventions</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#single-scattering-properties">Single-scattering properties</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#polarized-radiative-transfer">Polarized radiative transfer</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#doubling-and-adding">Doubling and adding</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#sources-and-boundary-conditions">Sources and boundary conditions</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#surface-reflection">Surface reflection</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#radiances-at-the-levels">Radiances at the levels</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#delta-m-scaling">Delta-M scaling</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#arbitrary-angle-radiances">Arbitrary-angle radiances</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#fluxes">Fluxes</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#mathematical-limitations">Mathematical limitations</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="concept.rt4.html">RT4 polarized doubling-adding solver</a></li>
+<li class="toctree-l3"><a class="reference internal" href="concept.heating.html">Radiative heating rates</a></li>
+<li class="toctree-l3"><a class="reference internal" href="concept.oem.html">Optimal estimation</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="workspace.html">The Workspace</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pyarts3.html">API Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="devs.html">For Developers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="indices.html">Indices</a></li>
+<li class="toctree-l1"><a class="reference internal" href="bibliography.html">Bibliography</a></li>
+<li class="toctree-l1"><a class="reference internal" href="contact.html">Contact</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">ARTS</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="users.html">Guide</a></li>
+          <li class="breadcrumb-item"><a href="concepts.html">Mathematics and physical concepts</a></li>
+      <li class="breadcrumb-item active">RT3 polarized doubling-adding solver</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/concept.rt3.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="rt3-polarized-doubling-adding-solver">
+<span id="sec-rt3"></span><h1>RT3 polarized doubling-adding solver<a class="headerlink" href="#rt3-polarized-doubling-adding-solver" title="Link to this heading"></a></h1>
+<p>RT3 solves the polarized plane-parallel radiative-transfer equation with a
+solar beam and thermal sources for randomly oriented particles with a plane
+of symmetry.  It separates the field into azimuthal Fourier modes, and for
+every mode it builds the reflection, transmission and source operators of
+each layer by doubling a thin initial layer, then combines the layers by
+adding.  The method is that of <span id="id1">Evans and Stephens [<a class="reference internal" href="bibliography.html#id224" title="K.F. Evans and G.L. Stephens. A new polarized atmospheric radiative transfer model. Journal of Quantitative Spectroscopy and Radiative Transfer, 46(5):413-423, 1991. URL: https://www.sciencedirect.com/science/article/pii/002240739190043P, doi:https://doi.org/10.1016/0022-4073(91)90043-P.">11</a>]</span>.  ARTS keeps RT3 as an
+independent reference for VDISORT (<a class="reference internal" href="concept.disort.html"><span class="doc">DISORT and VDISORT core solvers</span></a>); its RT4 sibling,
+restricted to azimuthally symmetric problems, is described in
+<a class="reference internal" href="concept.rt4.html"><span class="doc">RT4 polarized doubling-adding solver</span></a>.</p>
+<p>This page states the equations in the conventions used for DISORT and VDISORT
+in ARTS.  The implementation, interface and validation are documented in
+<a class="reference internal" href="dev.rt3.html"><span class="doc">RT3 reference solver</span></a>.</p>
+<section id="geometry-and-sign-conventions">
+<span id="sec-rt3-geometry"></span><h2>Geometry and sign conventions<a class="headerlink" href="#geometry-and-sign-conventions" title="Link to this heading"></a></h2>
+<p>The atmosphere consists of homogeneous plane-parallel layers.  Optical depth
+<span class="math notranslate nohighlight">\(\tau\)</span> is zero at the top and increases downwards.  Direction cosines
+are defined by</p>
+<div class="math notranslate nohighlight">
+\[\mu = \cos\theta,\]</div>
+<p>with <span class="math notranslate nohighlight">\(\mu&gt;0\)</span> directed upwards and <span class="math notranslate nohighlight">\(\mu&lt;0\)</span> directed downwards, as
+in <a class="reference internal" href="concept.disort.html"><span class="doc">DISORT and VDISORT core solvers</span></a>.  The direct beam propagates downwards with direction
+cosine <span class="math notranslate nohighlight">\(-\mu_0\)</span>, <span class="math notranslate nohighlight">\(\mu_0&gt;0\)</span>, towards the azimuth <span class="math notranslate nohighlight">\(\phi=0\)</span>.
+The azimuth <span class="math notranslate nohighlight">\(\phi\)</span> of a ray is that of its propagation direction,
+counted counterclockwise seen from above.  ARTS’s propagation directions
+<span class="math notranslate nohighlight">\((\theta_z,\alpha)\)</span>, with the azimuth <span class="math notranslate nohighlight">\(\alpha\)</span> clockwise seen from
+above, are therefore</p>
+<div class="math notranslate nohighlight">
+\[\mu = \cos\theta_z,\qquad \phi = -\alpha,\]</div>
+<p>and VDISORT’s radiance at the azimuth <span class="math notranslate nohighlight">\(\phi_0+\phi\)</span> is RT3’s at
+<span class="math notranslate nohighlight">\(\phi\)</span>.</p>
+<p>RT3 transports the ARTS Stokes vector</p>
+<div class="math notranslate nohighlight">
+\[\boldsymbol I = [I,Q,U,V]^{\mathsf T},\qquad Q = I_v - I_h,\]</div>
+<p>in the meridional basis of each ray (the vertical polarization lies in the
+plane of the ray and the zenith), the same in both hemispheres
+(<a class="reference internal" href="concept.polarization.html#sec-polarization-basis"><span class="std std-ref">The polarization basis of a ray</span></a>).  The leading
+<span class="math notranslate nohighlight">\(n_s\)</span> components are transported, <span class="math notranslate nohighlight">\(n_s=1,\ldots,4\)</span>.</p>
+<p>The streams are <span class="math notranslate nohighlight">\(N\)</span> quadrature nodes <span class="math notranslate nohighlight">\(\mu_1,\ldots,\mu_N\)</span> in
+<span class="math notranslate nohighlight">\((0,1]\)</span> with weights <span class="math notranslate nohighlight">\(w_j\)</span>, used in both hemispheres.  The weights
+integrate over <span class="math notranslate nohighlight">\([0,1]\)</span>,</p>
+<div class="math notranslate nohighlight">
+\[\sum_{j=1}^N w_j g(\mu_j) \approx \int_0^1 g(\mu)\,\mathrm d\mu,\qquad
+\sum_{j=1}^N w_j = 1.\]</div>
+<p>The rules are the positive half of a <span class="math notranslate nohighlight">\(2N\)</span>-point Gauss–Legendre rule
+(Gauss), an <span class="math notranslate nohighlight">\(N\)</span>-point Gauss–Legendre rule on <span class="math notranslate nohighlight">\([0,1]\)</span> (double
+Gauss), or the positive half of a <span class="math notranslate nohighlight">\(2N\)</span>-point Lobatto rule (Lobatto).
+Extra directions with zero weight may follow the nodes; see
+<a class="reference internal" href="#arbitrary-angle-radiances">Arbitrary-angle radiances</a>.</p>
+<p>Below, a superscript <span class="math notranslate nohighlight">\(+\)</span> marks the upward hemisphere and <span class="math notranslate nohighlight">\(-\)</span> the
+downward one, and an operator with two superscripts maps its second
+(incident) hemisphere to its first (outgoing) one.</p>
+</section>
+<section id="single-scattering-properties">
+<h2>Single-scattering properties<a class="headerlink" href="#single-scattering-properties" title="Link to this heading"></a></h2>
+<p>A layer has the particle extinction <span class="math notranslate nohighlight">\(k_p\)</span> and scattering coefficient
+<span class="math notranslate nohighlight">\(\sigma\)</span> of its scattering set, and the scalar, unpolarized gas
+extinction <span class="math notranslate nohighlight">\(k_g\ge0\)</span>.  With the layer thickness <span class="math notranslate nohighlight">\(\Delta z\)</span>,</p>
+<div class="math notranslate nohighlight">
+\[k = k_p + k_g,\qquad
+\omega = \frac{\sigma}{k},\qquad
+\Delta\tau = k\,\Delta z.\]</div>
+<p>The extinction is scalar: RT3 has no polarized extinction or dichroism.</p>
+<p>The scattering-plane phase matrix of randomly oriented particles with a plane
+of symmetry is that of <a class="reference internal" href="concept.tmatrix.html"><span class="doc">T-matrix particle scattering</span></a>,</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\boldsymbol F(\Theta) =
+\begin{pmatrix}
+F_{11} &amp; F_{12} &amp; 0 &amp; 0 \\
+F_{12} &amp; F_{22} &amp; 0 &amp; 0 \\
+0 &amp; 0 &amp; F_{33} &amp; F_{34} \\
+0 &amp; 0 &amp; -F_{34} &amp; F_{44}
+\end{pmatrix},\qquad
+\frac{1}{4\pi}\int_{4\pi} F_{11}\,\mathrm d\Omega = 1,\end{split}\]</div>
+<p>six elements.  RT3 takes it as a Legendre series in <span class="math notranslate nohighlight">\(\cos\Theta\)</span> of
+such matrices,</p>
+<div class="math notranslate nohighlight">
+\[\boldsymbol F(\Theta) = \sum_{l=0}^{L}\boldsymbol c_l\,P_l(\cos\Theta),
+\qquad (\boldsymbol c_0)_{11} = 1,\]</div>
+<p>each coefficient again of six elements.  The coefficients include the factor
+<span class="math notranslate nohighlight">\(2l+1\)</span>: in DISORT’s moments, <span class="math notranslate nohighlight">\((\boldsymbol c_l)_{11}=(2l+1)\chi_l\)</span>.
+Rayleigh scattering is <span class="math notranslate nohighlight">\(\boldsymbol c_0=(F_{11},F_{12},F_{22})=(1,-\tfrac12,1)\)</span>,
+<span class="math notranslate nohighlight">\(\boldsymbol c_1=(F_{33},F_{44})=(\tfrac32,\tfrac32)\)</span> and
+<span class="math notranslate nohighlight">\(\boldsymbol c_2=(F_{11},F_{12},F_{22})=(\tfrac12,\tfrac12,\tfrac12)\)</span>,
+the other elements zero.</p>
+<p>The phase matrix between the meridional bases of an incident direction
+<span class="math notranslate nohighlight">\((\mu_i,\phi_i)\)</span> and a scattered direction <span class="math notranslate nohighlight">\((\mu_o,\phi_o)\)</span> is</p>
+<div class="math notranslate nohighlight">
+\[ \begin{align}\begin{aligned}\boldsymbol Z(\mu_o,\mu_i,u)
+= \boldsymbol L(\psi_o)\,\boldsymbol F(\Theta)\,\boldsymbol L(\psi_i),
+\qquad u = \phi_i - \phi_o,\\\cos\Theta = \mu_o\mu_i + \sqrt{(1-\mu_o^2)(1-\mu_i^2)}\cos u,\end{aligned}\end{align} \]</div>
+<p>with the Stokes rotation</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\boldsymbol L(\psi) =
+\begin{pmatrix}
+1 &amp; 0 &amp; 0 &amp; 0\\
+0 &amp; \cos2\psi &amp; \sin2\psi &amp; 0\\
+0 &amp; -\sin2\psi &amp; \cos2\psi &amp; 0\\
+0 &amp; 0 &amp; 0 &amp; 1
+\end{pmatrix}\end{split}\]</div>
+<p><span class="math notranslate nohighlight">\(\psi_i\)</span> and <span class="math notranslate nohighlight">\(\psi_o\)</span> are the
+angles between the scattering plane and the meridional planes of the two
+directions.  Exactly forward and backward (<span class="math notranslate nohighlight">\(\sin\Theta=0\)</span>) the
+scattering plane is undefined and both rotations are the identity.  With
+<span class="math notranslate nohighlight">\(c_k=\cos2\psi_k\)</span> and <span class="math notranslate nohighlight">\(s_k=\sin2\psi_k\)</span>, the product is</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\boldsymbol Z =
+\begin{pmatrix}
+F_{11} &amp; c_iF_{12} &amp; s_iF_{12} &amp; 0\\
+c_oF_{12} &amp; c_ic_oF_{22}-s_is_oF_{33} &amp; s_ic_oF_{22}+c_is_oF_{33} &amp; s_oF_{34}\\
+-s_oF_{12} &amp; -c_is_oF_{22}-s_ic_oF_{33} &amp; -s_is_oF_{22}+c_ic_oF_{33} &amp; c_oF_{34}\\
+0 &amp; s_iF_{34} &amp; -c_iF_{34} &amp; F_{44}
+\end{pmatrix},\end{split}\]</div>
+<p>which is ARTS’s laboratory-frame phase matrix of the same
+<span class="math notranslate nohighlight">\(\boldsymbol F\)</span> with the directions mapped as above.</p>
+<p>Partition Stokes space into <span class="math notranslate nohighlight">\(A=(I,Q)\)</span> and <span class="math notranslate nohighlight">\(B=(U,V)\)</span> and let</p>
+<div class="math notranslate nohighlight">
+\[\boldsymbol D = \operatorname{diag}(1,1,-1,-1),\]</div>
+<p>the Mueller matrix of a mirror reflection, which changes the signs of
+<span class="math notranslate nohighlight">\(U\)</span> and <span class="math notranslate nohighlight">\(V\)</span>.  Reversing the azimuth and
+negating both direction cosines are both mirror reflections of the geometry:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\boldsymbol Z(\mu_o,\mu_i,-u)
+&amp;= \boldsymbol D\,\boldsymbol Z(\mu_o,\mu_i,u)\,\boldsymbol D,\\
+\boldsymbol Z(-\mu_o,-\mu_i,u)
+&amp;= \boldsymbol D\,\boldsymbol Z(\mu_o,\mu_i,u)\,\boldsymbol D.\end{split}\]</div>
+<p>So the diagonal <span class="math notranslate nohighlight">\(2\times2\)</span> blocks <span class="math notranslate nohighlight">\(\boldsymbol Z_{AA}\)</span> and
+<span class="math notranslate nohighlight">\(\boldsymbol Z_{BB}\)</span> are even in <span class="math notranslate nohighlight">\(u\)</span> and the off-diagonal blocks
+<span class="math notranslate nohighlight">\(\boldsymbol Z_{AB}\)</span> and <span class="math notranslate nohighlight">\(\boldsymbol Z_{BA}\)</span> odd.</p>
+</section>
+<section id="polarized-radiative-transfer">
+<h2>Polarized radiative transfer<a class="headerlink" href="#polarized-radiative-transfer" title="Link to this heading"></a></h2>
+<p>The equation solved in a layer is</p>
+<div class="math notranslate nohighlight">
+\[\mu\frac{\partial\boldsymbol I}{\partial\tau}
+= \boldsymbol I
+- \frac{\omega}{4\pi}\int_{4\pi}
+    \boldsymbol Z(\Omega,\Omega')\boldsymbol I(\Omega')
+    \,\mathrm{d}\Omega'
+- \boldsymbol S_{\mathrm{dir}}
+- (1-\omega)B(\tau)\,\boldsymbol e_I,\]</div>
+<p>with <span class="math notranslate nohighlight">\(\boldsymbol e_I=[1,0,0,0]^{\mathsf T}\)</span>, the Planck function
+<span class="math notranslate nohighlight">\(B\)</span> of the layer temperature (linear in <span class="math notranslate nohighlight">\(\tau\)</span> within a layer, see
+<a class="reference internal" href="#sources-and-boundary-conditions">Sources and boundary conditions</a>), and the direct-beam pseudo-source</p>
+<div class="math notranslate nohighlight">
+\[\boldsymbol S_{\mathrm{dir}}(\tau,\Omega)
+= \frac{\omega}{4\pi}\,\frac{F_0}{\mu_0}\,e^{-\tau/\mu_0}\,
+  \boldsymbol Z(\Omega,\Omega_0)\,\boldsymbol e_I,
+\qquad \Omega_0=(-\mu_0,0),\]</div>
+<p>where <span class="math notranslate nohighlight">\(F_0\)</span> is the direct flux on the horizontal at the top, so that
+<span class="math notranslate nohighlight">\(F_0/\mu_0\)</span> is the irradiance normal to the beam.</p>
+<section id="azimuthal-fourier-modes">
+<h3>Azimuthal Fourier modes<a class="headerlink" href="#azimuthal-fourier-modes" title="Link to this heading"></a></h3>
+<p>The beam lies in the plane <span class="math notranslate nohighlight">\(\phi=0\)</span> and the medium has the mirror
+symmetry above.  The field is therefore symmetric under
+<span class="math notranslate nohighlight">\(\phi\to-\phi\)</span> with <span class="math notranslate nohighlight">\(U\)</span> and <span class="math notranslate nohighlight">\(V\)</span> odd, and RT3 expands</p>
+<div class="math notranslate nohighlight">
+\[\boldsymbol I_A(\tau,\mu,\phi) = \sum_{m=0}^{M}\boldsymbol I^m_A(\tau,\mu)\cos m\phi,
+\qquad
+\boldsymbol I_B(\tau,\mu,\phi) = \sum_{m=0}^{M}\boldsymbol I^m_B(\tau,\mu)\sin m\phi,\]</div>
+<p>with <span class="math notranslate nohighlight">\(\boldsymbol I^0_B=0\)</span> and <span class="math notranslate nohighlight">\(M\)</span> the azimuth order.  In the
+terms of <a class="reference internal" href="concept.disort.html"><span class="doc">DISORT and VDISORT core solvers</span></a>, this is the one combined system that the beam
+excites; the other has no source and vanishes.  Without the beam, only
+<span class="math notranslate nohighlight">\(m=0\)</span> has a source, and every <span class="math notranslate nohighlight">\(m&gt;0\)</span> mode and <span class="math notranslate nohighlight">\(U\)</span> and
+<span class="math notranslate nohighlight">\(V\)</span> are zero.</p>
+<p>Inserting the expansion, the scattering integral of mode <span class="math notranslate nohighlight">\(m\)</span> couples
+only mode <span class="math notranslate nohighlight">\(m\)</span>.  With the azimuthal projections</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\boldsymbol P^m_{AA} &amp;= \frac{1}{2\pi}\int_0^{2\pi}\boldsymbol Z_{AA}(u)\cos mu\,\mathrm du,\\
+\boldsymbol P^m_{AB} &amp;= \frac{1}{2\pi}\int_0^{2\pi}\boldsymbol Z_{AB}(u)\sin mu\,\mathrm du,\\
+\boldsymbol P^m_{BA} &amp;= -\frac{1}{2\pi}\int_0^{2\pi}\boldsymbol Z_{BA}(u)\sin mu\,\mathrm du,\\
+\boldsymbol P^m_{BB} &amp;= \frac{1}{2\pi}\int_0^{2\pi}\boldsymbol Z_{BB}(u)\cos mu\,\mathrm du,\end{split}\]</div>
+<p>(<span class="math notranslate nohighlight">\(\boldsymbol P^0_{AB}=\boldsymbol P^0_{BA}=0\)</span> by the parity of the
+blocks), the scattering term of mode <span class="math notranslate nohighlight">\(m\)</span> is</p>
+<div class="math notranslate nohighlight">
+\[\frac{\omega}{4\pi}\int_{4\pi}\boldsymbol Z\boldsymbol I\,\mathrm d\Omega'
+\;\to\;
+\frac{\omega}{2}\int_{-1}^{1}\boldsymbol P^m(\mu,\mu')\,
+  \boldsymbol I^m(\mu')\,\mathrm d\mu'.\]</div>
+<p>The direct beam gives the mode</p>
+<div class="math notranslate nohighlight">
+\[\boldsymbol S^m_{\mathrm{dir}}(\tau,\mu)
+= \frac{\omega}{4\pi}\,\frac{F_0}{\mu_0}\,e^{-\tau/\mu_0}\,
+  \boldsymbol z^m(\mu),\]</div>
+<p>where <span class="math notranslate nohighlight">\(\boldsymbol z^m\)</span> holds the azimuthal Fourier coefficients of the
+first column <span class="math notranslate nohighlight">\(\boldsymbol z(\mu,\phi)=\boldsymbol Z(\mu,\phi;-\mu_0,0)\boldsymbol e_I\)</span>:
+the mean for <span class="math notranslate nohighlight">\(m=0\)</span> (<span class="math notranslate nohighlight">\(U\)</span> and <span class="math notranslate nohighlight">\(V\)</span> zero), and for <span class="math notranslate nohighlight">\(m&gt;0\)</span></p>
+<div class="math notranslate nohighlight">
+\[\boldsymbol z^m_A = \frac1\pi\int_0^{2\pi}\boldsymbol z_A(\mu,\phi)\cos m\phi\,\mathrm d\phi,
+\qquad
+\boldsymbol z^m_B = \frac1\pi\int_0^{2\pi}\boldsymbol z_B(\mu,\phi)\sin m\phi\,\mathrm d\phi.\]</div>
+<p>The mirror symmetries carry over to the modes,</p>
+<div class="math notranslate nohighlight">
+\[\boldsymbol P^m(-\mu_o,-\mu_i) = \boldsymbol D\,\boldsymbol P^m(\mu_o,\mu_i)\,\boldsymbol D.\]</div>
+</section>
+<section id="discrete-azimuth-integrals">
+<h3>Discrete azimuth integrals<a class="headerlink" href="#discrete-azimuth-integrals" title="Link to this heading"></a></h3>
+<p>RT3 evaluates <span class="math notranslate nohighlight">\(\boldsymbol Z\)</span> at <span class="math notranslate nohighlight">\(N_\phi\)</span> azimuths
+<span class="math notranslate nohighlight">\(u_k=2\pi k/N_\phi\)</span>, of which it computes <span class="math notranslate nohighlight">\(k\le N_\phi/2\)</span> and
+takes the others from <span class="math notranslate nohighlight">\(\boldsymbol Z(-u)=\boldsymbol D\boldsymbol Z(u)\boldsymbol D\)</span>,
+and obtains the projections by a real FFT.  For a series of degree
+<span class="math notranslate nohighlight">\(L\)</span>,</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}N_\phi =
+\begin{cases}
+  2\cdot2^{\lfloor\log_2(L+4)\rfloor+1}, &amp; M&gt;0,\\[2pt]
+  2\lfloor(L+1)/2\rfloor+4, &amp; M=0,
+\end{cases}\end{split}\]</div>
+<p>and for <span class="math notranslate nohighlight">\(M=0\)</span> the mean is the plain average of the samples.
+<span class="math notranslate nohighlight">\(Z_{11}=F_{11}(\Theta)\)</span> is a polynomial of degree <span class="math notranslate nohighlight">\(L\)</span> in
+<span class="math notranslate nohighlight">\(\cos u\)</span>, so its modes are sampled without aliasing.  The other elements
+also depend on the rotation angles, which are not band-limited in <span class="math notranslate nohighlight">\(u\)</span>;
+their modes carry the aliasing of the sampling.</p>
+</section>
+<section id="stream-equations">
+<h3>Stream equations<a class="headerlink" href="#stream-equations" title="Link to this heading"></a></h3>
+<p>On the quadrature, with the signed streams <span class="math notranslate nohighlight">\(\mu_i\)</span> of both hemispheres
+and the repeated weights <span class="math notranslate nohighlight">\(\overline w_j\)</span>, mode <span class="math notranslate nohighlight">\(m\)</span> is the system</p>
+<div class="math notranslate nohighlight">
+\[\mu_i\frac{\mathrm d\boldsymbol I^m_i}{\mathrm d\tau}
+= \boldsymbol I^m_i
+- \omega\sum_j \boldsymbol Z^m_{ij}\boldsymbol I^m_j
+- \boldsymbol S^m_{\mathrm{dir}}(\tau,\mu_i)
+- \delta_{m0}(1-\omega)B(\tau)\,\boldsymbol e_I,
+\qquad
+\boldsymbol Z^m_{ij} = \frac{\overline w_j}{2}\,\boldsymbol P^m(\mu_i,\mu_j),\]</div>
+<p>in which a Mueller block maps the incident Stokes components (columns) to the
+outgoing ones (rows).  Split by hemispheres, <span class="math notranslate nohighlight">\(\boldsymbol Z^{m,++}\)</span>,
+<span class="math notranslate nohighlight">\(\boldsymbol Z^{m,+-}\)</span>, <span class="math notranslate nohighlight">\(\boldsymbol Z^{m,-+}\)</span> and
+<span class="math notranslate nohighlight">\(\boldsymbol Z^{m,--}\)</span>, of which RT3 forms the first two and takes the
+others from <span class="math notranslate nohighlight">\(\boldsymbol Z^{m,--}=\boldsymbol D\boldsymbol Z^{m,++}\boldsymbol D\)</span>
+and <span class="math notranslate nohighlight">\(\boldsymbol Z^{m,-+}=\boldsymbol D\boldsymbol Z^{m,+-}\boldsymbol D\)</span>.</p>
+<p>The discrete phase function must be normalized on the streams:</p>
+<div class="math notranslate nohighlight">
+\[\frac12\sum_{i=1}^{N} w_i
+\left[\boldsymbol P^0(\mu_i,\mu_j)+\boldsymbol P^0(-\mu_i,\mu_j)\right]_{II} = 1\]</div>
+<p>for every incident quadrature stream <span class="math notranslate nohighlight">\(\pm\mu_j\)</span>, to <span class="math notranslate nohighlight">\(10^{-7}\)</span> in
+RT3.  The series must therefore not exceed the degree the quadrature
+integrates,</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}L_{\max} =
+\begin{cases}
+  4N-3, &amp; \text{Gauss},\\
+  2N-3, &amp; \text{double Gauss},\\
+  4N-5, &amp; \text{Lobatto},
+\end{cases}
+\qquad L_{\max}\ge1,\end{split}\]</div>
+<p>to which RT3 truncates longer series; ARTS rejects a problem in which that
+would drop a non-zero coefficient.</p>
+</section>
+</section>
+<section id="doubling-and-adding">
+<span id="sec-rt3-doubling-adding"></span><h2>Doubling and adding<a class="headerlink" href="#doubling-and-adding" title="Link to this heading"></a></h2>
+<p>Instead of an eigen-decomposition, RT3 represents a slab by the operators that
+map the radiance incident on it to the radiance leaving it.  For a slab with
+the downward radiance <span class="math notranslate nohighlight">\(\boldsymbol I^-_{\mathrm t}\)</span> incident at its top
+and the upward radiance <span class="math notranslate nohighlight">\(\boldsymbol I^+_{\mathrm b}\)</span> incident at its
+bottom, the radiances leaving it are</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\boldsymbol I^+_{\mathrm t}
+&amp;= \boldsymbol R^{+-}\boldsymbol I^-_{\mathrm t}
+ + \boldsymbol T^{++}\boldsymbol I^+_{\mathrm b} + \boldsymbol S^+,\\
+\boldsymbol I^-_{\mathrm b}
+&amp;= \boldsymbol T^{--}\boldsymbol I^-_{\mathrm t}
+ + \boldsymbol R^{-+}\boldsymbol I^+_{\mathrm b} + \boldsymbol S^-.\end{split}\]</div>
+<p>The operators are <span class="math notranslate nohighlight">\(n\times n\)</span> matrices over the streams and Stokes
+components, with <span class="math notranslate nohighlight">\(n\)</span> the number of streams per hemisphere times
+<span class="math notranslate nohighlight">\(n_s\)</span>, and the sources are vectors of length <span class="math notranslate nohighlight">\(n\)</span>, all per Fourier
+mode.</p>
+<section id="initial-layer">
+<h3>Initial layer<a class="headerlink" href="#initial-layer" title="Link to this heading"></a></h3>
+<p>A scattering layer of optical thickness <span class="math notranslate nohighlight">\(\Delta\tau\)</span> is halved
+<span class="math notranslate nohighlight">\(n_d\)</span> times to an initial sublayer of <span class="math notranslate nohighlight">\(\delta\tau\)</span> at most
+<span class="math notranslate nohighlight">\(\delta\tau_{\max}\)</span>,</p>
+<div class="math notranslate nohighlight">
+\[n_d = \max\!\left(0,\;
+  \left\lfloor\log_2\frac{\max(\Delta\tau,10^{-7})}{\delta\tau_{\max}}\right\rfloor+1\right),
+\qquad
+\delta\tau = \Delta\tau\,2^{-n_d}.\]</div>
+<p><span class="math notranslate nohighlight">\(\delta\tau\)</span> is a vertical optical thickness; along a stream the
+sublayer is <span class="math notranslate nohighlight">\(\delta\tau/\mu_i\)</span> thick.  To first order in
+<span class="math notranslate nohighlight">\(\delta\tau\)</span>, the sublayer transmits, reflects and emits</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\boldsymbol T^{\pm\pm}_{ij}
+&amp;= \delta_{ij}\boldsymbol 1
+ - \frac{\delta\tau}{\mu_i}\left(\delta_{ij}\boldsymbol 1
+ - \omega\,\boldsymbol Z^{m,\pm\pm}_{ij}\right),\\
+\boldsymbol R^{\pm\mp}_{ij}
+&amp;= \frac{\delta\tau}{\mu_i}\,\omega\,\boldsymbol Z^{m,\pm\mp}_{ij},\\
+\boldsymbol S^{\pm}_i
+&amp;= \frac{\delta\tau}{\mu_i}\,\boldsymbol J^m(\pm\mu_i),\end{split}\]</div>
+<p>with <span class="math notranslate nohighlight">\(\mu_i&gt;0\)</span> the cosine of the outgoing stream and
+<span class="math notranslate nohighlight">\(\boldsymbol J^m\)</span> the source of the sublayer: the direct-beam
+pseudo-source at its top, or <span class="math notranslate nohighlight">\((1-\omega)B\,\boldsymbol e_I\)</span> in mode 0.</p>
+</section>
+<section id="adding">
+<h3>Adding<a class="headerlink" href="#adding" title="Link to this heading"></a></h3>
+<p>Slab 1 on top of slab 2 combine to a slab with</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\boldsymbol\Gamma_+ &amp;= \left(\boldsymbol 1 - \boldsymbol R_2^{+-}\boldsymbol R_1^{-+}\right)^{-1},\\
+\boldsymbol\Gamma_- &amp;= \left(\boldsymbol 1 - \boldsymbol R_1^{-+}\boldsymbol R_2^{+-}\right)^{-1},\\
+\boldsymbol R^{+-} &amp;= \boldsymbol R_1^{+-}
+  + \boldsymbol T_1^{++}\boldsymbol\Gamma_+\boldsymbol R_2^{+-}\boldsymbol T_1^{--},\\
+\boldsymbol R^{-+} &amp;= \boldsymbol R_2^{-+}
+  + \boldsymbol T_2^{--}\boldsymbol\Gamma_-\boldsymbol R_1^{-+}\boldsymbol T_2^{++},\\
+\boldsymbol T^{++} &amp;= \boldsymbol T_1^{++}\boldsymbol\Gamma_+\boldsymbol T_2^{++},\\
+\boldsymbol T^{--} &amp;= \boldsymbol T_2^{--}\boldsymbol\Gamma_-\boldsymbol T_1^{--},\\
+\boldsymbol S^{+} &amp;= \boldsymbol S_1^{+}
+  + \boldsymbol T_1^{++}\boldsymbol\Gamma_+\left(\boldsymbol S_2^{+}+\boldsymbol R_2^{+-}\boldsymbol S_1^{-}\right),\\
+\boldsymbol S^{-} &amp;= \boldsymbol S_2^{-}
+  + \boldsymbol T_2^{--}\boldsymbol\Gamma_-\left(\boldsymbol S_1^{-}+\boldsymbol R_1^{-+}\boldsymbol S_2^{+}\right).\end{split}\]</div>
+<p><span class="math notranslate nohighlight">\(\boldsymbol\Gamma_+\)</span> and <span class="math notranslate nohighlight">\(\boldsymbol\Gamma_-\)</span> sum the reflections
+back and forth between the two slabs of the upward and the downward radiance
+at their interface.</p>
+</section>
+<section id="doubling">
+<h3>Doubling<a class="headerlink" href="#doubling" title="Link to this heading"></a></h3>
+<p>Doubling adds a slab to an identical copy of itself, <span class="math notranslate nohighlight">\(n_d\)</span> times, from
+the initial sublayer to the layer.  The operators follow from the adding
+formulas with both slabs equal.  The sources of the lower copy differ:</p>
+<ul>
+<li><p>the direct beam is attenuated across the upper copy, so its sources are
+<span class="math notranslate nohighlight">\(e\boldsymbol S^\pm\)</span> with <span class="math notranslate nohighlight">\(e=\exp(-\delta\tau'/\mu_0)\)</span> for the
+current slab thickness <span class="math notranslate nohighlight">\(\delta\tau'\)</span>, and <span class="math notranslate nohighlight">\(e\to e^2\)</span> at every
+doubling;</p></li>
+<li><p>the Planck function increases across the upper copy.  A second pair of
+vectors <span class="math notranslate nohighlight">\(\boldsymbol C^\pm\)</span>, the source of the slab for a constant
+Planck function equal to that at its top (initially
+<span class="math notranslate nohighlight">\(\boldsymbol C^\pm=\boldsymbol S^\pm\)</span>), gives the sources of the
+lower copy as <span class="math notranslate nohighlight">\(\boldsymbol S^\pm+f\boldsymbol C^\pm\)</span>, where
+<span class="math notranslate nohighlight">\(f\)</span> is the relative increase of the Planck function across the
+current slab, initially</p>
+<div class="math notranslate nohighlight">
+\[f = \frac{B_{\mathrm b}/B_{\mathrm t}-1}{2^{n_d}},\]</div>
+<p>for the Planck function <span class="math notranslate nohighlight">\(B_{\mathrm t}\)</span> at the top and
+<span class="math notranslate nohighlight">\(B_{\mathrm b}\)</span> at the bottom of the layer.  <span class="math notranslate nohighlight">\(\boldsymbol C^\pm\)</span>
+is doubled as a source of its own, and <span class="math notranslate nohighlight">\(f\to2f\)</span> at every doubling.</p>
+</li>
+</ul>
+<p>The thermal source of the layer is thereby that of a staircase: each initial
+sublayer emits with the Planck function at its top, and the steps follow the
+linear profile.</p>
+<p>With <span class="math notranslate nohighlight">\(\boldsymbol Z^{m,--}=\boldsymbol D\boldsymbol Z^{m,++}\boldsymbol D\)</span>
+and <span class="math notranslate nohighlight">\(\boldsymbol Z^{m,-+}=\boldsymbol D\boldsymbol Z^{m,+-}\boldsymbol D\)</span>,
+every slab satisfies <span class="math notranslate nohighlight">\(\boldsymbol T^{--}=\boldsymbol D\boldsymbol T^{++}\boldsymbol D\)</span>
+and <span class="math notranslate nohighlight">\(\boldsymbol R^{-+}=\boldsymbol D\boldsymbol R^{+-}\boldsymbol D\)</span>
+(with <span class="math notranslate nohighlight">\(\boldsymbol D\)</span> acting on every stream).  For <span class="math notranslate nohighlight">\(n_s\le2\)</span>,
+<span class="math notranslate nohighlight">\(\boldsymbol D\)</span> is the identity on the transported components, the two
+directions coincide, and RT3 computes them once.</p>
+</section>
+<section id="absorbing-layers">
+<span id="sec-rt3-absorbing-layers"></span><h3>Absorbing layers<a class="headerlink" href="#absorbing-layers" title="Link to this heading"></a></h3>
+<p>A layer without scattering is integrated exactly.  With the slant optical
+thickness <span class="math notranslate nohighlight">\(p=\Delta\tau/\mu_i\)</span> and the Planck function <span class="math notranslate nohighlight">\(B_{\mathrm t}\)</span>
+at the top and <span class="math notranslate nohighlight">\(B_{\mathrm b}\)</span> at the bottom, linear in <span class="math notranslate nohighlight">\(\tau\)</span>,
+<span class="math notranslate nohighlight">\(s=(B_{\mathrm b}-B_{\mathrm t})/p\)</span>, in mode 0 and for <span class="math notranslate nohighlight">\(I\)</span>,</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\boldsymbol T^{\pm\pm} &amp;= e^{-p}\,\boldsymbol 1,\qquad \boldsymbol R^{\pm\mp}=0,\\
+S^+_i &amp;= B_{\mathrm t} + s - \left(B_{\mathrm t} + s(1+p)\right)e^{-p},\\
+S^-_i &amp;= B_{\mathrm b} - s - \left(B_{\mathrm b} - s(1+p)\right)e^{-p}.\end{split}\]</div>
+</section>
+</section>
+<section id="sources-and-boundary-conditions">
+<h2>Sources and boundary conditions<a class="headerlink" href="#sources-and-boundary-conditions" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>The thermal source is unpolarized and enters mode 0 only: the Planck
+function (in W m<sup>-2</sup> Hz<sup>-1</sup> sr<sup>-1</sup>)
+of the temperatures at the layer boundaries, linear in <span class="math notranslate nohighlight">\(\tau\)</span> within
+the layer (see <a class="reference internal" href="#doubling">Doubling</a>), times <span class="math notranslate nohighlight">\(1-\omega\)</span>.</p></li>
+<li><p>The direct flux at level <span class="math notranslate nohighlight">\(k\)</span> is
+<span class="math notranslate nohighlight">\(F_0\exp(-\tau_k/\mu_0)\)</span>, with <span class="math notranslate nohighlight">\(\tau_k\)</span> the total optical depth
+of the layers above it (delta-M scaled with delta-M).  Each initial sublayer
+takes the beam at its own top.</p></li>
+<li><p>The radiance incident at the top is isotropic, unpolarized blackbody
+radiation of the sky temperature, <span class="math notranslate nohighlight">\(\boldsymbol I^-_{\mathrm{top}}=B(T_{\mathrm{sky}})\boldsymbol e_I\)</span>,
+in mode 0.</p></li>
+</ul>
+</section>
+<section id="surface-reflection">
+<h2>Surface reflection<a class="headerlink" href="#surface-reflection" title="Link to this heading"></a></h2>
+<p>The surface is a slab of its own below the atmosphere, with
+<span class="math notranslate nohighlight">\(\boldsymbol R^{+-}=\boldsymbol R_{\mathrm s}\)</span>,
+<span class="math notranslate nohighlight">\(\boldsymbol T^{++}=\boldsymbol T^{--}=\boldsymbol 1\)</span>,
+<span class="math notranslate nohighlight">\(\boldsymbol R^{-+}=0\)</span> and no source, under which the surface radiance
+<span class="math notranslate nohighlight">\(\boldsymbol I_{\mathrm g}\)</span> is incident from below.  So at the surface</p>
+<div class="math notranslate nohighlight">
+\[\boldsymbol I^+ = \boldsymbol R_{\mathrm s}\boldsymbol I^- + \boldsymbol I_{\mathrm g},\]</div>
+<p>in every mode.</p>
+<p><strong>Lambertian</strong> (albedo <span class="math notranslate nohighlight">\(A\)</span>), mode 0 only,</p>
+<div class="math notranslate nohighlight">
+\[(\boldsymbol R_{\mathrm s})_{ij} = 2A\,\mu_jw_j\,\boldsymbol e_I\boldsymbol e_I^{\mathsf T},
+\qquad
+\boldsymbol I_{\mathrm g} =
+  \left[(1-A)B(T_{\mathrm s}) + \frac{A}{\pi}F_0e^{-\tau_L/\mu_0}\right]\boldsymbol e_I,\]</div>
+<p>the emission with the thermal source and the reflected beam with the solar
+one.  It conserves energy on the streams when <span class="math notranslate nohighlight">\(2\sum_j\mu_jw_j=1\)</span>, which
+holds for the double-Gauss rule.</p>
+<p><strong>Fresnel</strong> (a plane interface to a medium of refractive index <span class="math notranslate nohighlight">\(n\)</span>),
+specular, in every mode,</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}(\boldsymbol R_{\mathrm s})_{ij} = \delta_{ij}\boldsymbol R_F(\mu_i),
+\qquad
+\boldsymbol R_F =
+\begin{pmatrix}
+R_1 &amp; R_2 &amp; 0 &amp; 0\\
+R_2 &amp; R_1 &amp; 0 &amp; 0\\
+0 &amp; 0 &amp; R_3 &amp; -R_4\\
+0 &amp; 0 &amp; R_4 &amp; R_3
+\end{pmatrix},\end{split}\]</div>
+<p>with the amplitude reflection coefficients <span class="math notranslate nohighlight">\(r_v\)</span> and <span class="math notranslate nohighlight">\(r_h\)</span>,
+<span class="math notranslate nohighlight">\(R_1=(|r_v|^2+|r_h|^2)/2\)</span>, <span class="math notranslate nohighlight">\(R_2=(|r_v|^2-|r_h|^2)/2\)</span>,
+<span class="math notranslate nohighlight">\(R_3=\Re(r_vr_h^*)\)</span> and <span class="math notranslate nohighlight">\(R_4=\Im(r_vr_h^*)\)</span>
+and the emission, in mode 0,</p>
+<div class="math notranslate nohighlight">
+\[\boldsymbol I_{\mathrm g} = (\boldsymbol 1-\boldsymbol R_F)B(T_{\mathrm s})\boldsymbol e_I
+= [(1-R_1)B,\,-R_2B,\,0,\,0]^{\mathsf T}.\]</div>
+<p>The reflected direct beam would leave at <span class="math notranslate nohighlight">\(\mu_0\)</span>, generally not a
+stream, so a Fresnel surface is not allowed with the beam.</p>
+</section>
+<section id="radiances-at-the-levels">
+<span id="sec-rt3-levels"></span><h2>Radiances at the levels<a class="headerlink" href="#radiances-at-the-levels" title="Link to this heading"></a></h2>
+<p>For the radiance at a level, the slabs above it are added into one slab
+<span class="math notranslate nohighlight">\(a\)</span>, and those below it, with the surface, into one slab <span class="math notranslate nohighlight">\(b\)</span>.
+The radiances at the level then follow from the two slabs and the radiances
+incident on the whole,</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\boldsymbol I^- &amp;= \left(\boldsymbol 1-\boldsymbol R_a^{-+}\boldsymbol R_b^{+-}\right)^{-1}
+  \left[\boldsymbol T_a^{--}\boldsymbol I^-_{\mathrm{top}} + \boldsymbol S_a^-
+  + \boldsymbol R_a^{-+}\left(\boldsymbol T_b^{++}\boldsymbol I_{\mathrm g}+\boldsymbol S_b^+\right)\right],\\
+\boldsymbol I^+ &amp;= \left(\boldsymbol 1-\boldsymbol R_b^{+-}\boldsymbol R_a^{-+}\right)^{-1}
+  \left[\boldsymbol T_b^{++}\boldsymbol I_{\mathrm g} + \boldsymbol S_b^+
+  + \boldsymbol R_b^{+-}\left(\boldsymbol T_a^{--}\boldsymbol I^-_{\mathrm{top}}+\boldsymbol S_a^-\right)\right].\end{split}\]</div>
+<p>The radiance at the azimuth <span class="math notranslate nohighlight">\(\phi\)</span> is the sum of the modes,
+<span class="math notranslate nohighlight">\(\sum_m\boldsymbol I^m_A\cos m\phi\)</span> for <span class="math notranslate nohighlight">\(I\)</span> and <span class="math notranslate nohighlight">\(Q\)</span> and
+<span class="math notranslate nohighlight">\(\sum_m\boldsymbol I^m_B\sin m\phi\)</span> for <span class="math notranslate nohighlight">\(U\)</span> and <span class="math notranslate nohighlight">\(V\)</span>.</p>
+</section>
+<section id="delta-m-scaling">
+<h2>Delta-M scaling<a class="headerlink" href="#delta-m-scaling" title="Link to this heading"></a></h2>
+<p>With delta-M, every scattering set is scaled before the transport with the
+classical delta-M of <a class="reference internal" href="concept.disort.html"><span class="doc">DISORT and VDISORT core solvers</span></a> (<span class="math notranslate nohighlight">\(r_l=1\)</span>), applied to the
+whole matrix.  The truncation order is <span class="math notranslate nohighlight">\(2N_{\mathrm{tot}}\)</span>, with
+<span class="math notranslate nohighlight">\(N_{\mathrm{tot}}\)</span> the number of streams per hemisphere including the
+extra directions, and</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}f &amp;= \frac{(\boldsymbol c_{2N_{\mathrm{tot}}})_{11}}{4N_{\mathrm{tot}}+1},\qquad
+s = 1-\omega f,\\
+k' &amp;= s\,k,\qquad
+\omega' = \frac{\omega(1-f)}{1-\omega f},\\
+\boldsymbol c'_l &amp;= (2l+1)\,\frac{\boldsymbol c_l/(2l+1) - f\,\boldsymbol 1}{1-f},
+\qquad l&lt;2N_{\mathrm{tot}},\end{split}\]</div>
+<p>where <span class="math notranslate nohighlight">\(\boldsymbol 1\)</span> is the identity in compact form
+(<span class="math notranslate nohighlight">\(F_{11}=F_{22}=F_{33}=F_{44}=1\)</span>): the forward peak removed is
+<span class="math notranslate nohighlight">\(f\)</span> times the identity, so the diagonal elements lose <span class="math notranslate nohighlight">\(f\)</span> and
+<span class="math notranslate nohighlight">\(F_{12}\)</span> and <span class="math notranslate nohighlight">\(F_{34}\)</span> are only renormalized.  The series is then truncated to
+<span class="math notranslate nohighlight">\(L_{\max}\)</span>.  The scaled extinction attenuates the beam; the thermal
+emission of a layer is unchanged, as
+<span class="math notranslate nohighlight">\((1-\omega')\,\Delta\tau'=(1-\omega)\,\Delta\tau\)</span>.  RT3 applies no
+correction for the removed peak (no IMS or TMS).</p>
+</section>
+<section id="arbitrary-angle-radiances">
+<h2>Arbitrary-angle radiances<a class="headerlink" href="#arbitrary-angle-radiances" title="Link to this heading"></a></h2>
+<p>Directions other than the quadrature nodes are added as streams of weight
+zero.  They receive scattering from the quadrature streams and are reflected
+by the surface, but scatter nothing back, so the radiances on the nodes do
+not change.  Their radiances are the solution along those directions of the
+same discrete source function, to the accuracy of the doubling.</p>
+</section>
+<section id="fluxes">
+<h2>Fluxes<a class="headerlink" href="#fluxes" title="Link to this heading"></a></h2>
+<p>Only mode 0 contributes to the hemispheric fluxes.  RT3 returns them for
+every Stokes component,</p>
+<div class="math notranslate nohighlight">
+\[\boldsymbol F^\uparrow = 2\pi\sum_{j=1}^N w_j\mu_j \boldsymbol I^{0,+}_j,\qquad
+\boldsymbol F^\downarrow = 2\pi\sum_{j=1}^N w_j\mu_j \boldsymbol I^{0,-}_j
+  + F_0e^{-\tau/\mu_0}\boldsymbol e_I,\]</div>
+<p>with the direct flux added to the downward <span class="math notranslate nohighlight">\(I\)</span>.</p>
+</section>
+<section id="mathematical-limitations">
+<h2>Mathematical limitations<a class="headerlink" href="#mathematical-limitations" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><strong>First-order initial layer.</strong>  The thin-layer operators are first order in
+<span class="math notranslate nohighlight">\(\delta\tau\)</span>, so the error of a scattering layer is first order in
+<span class="math notranslate nohighlight">\(\delta\tau_{\max}\)</span>, and larger at small <span class="math notranslate nohighlight">\(\mu_i\)</span>, where the
+slant thickness is larger.  Absorbing layers are exact.</p></li>
+<li><p><strong>Thermal staircase.</strong>  Within each initial sublayer the Planck function
+is that at its top, an error of first order in <span class="math notranslate nohighlight">\(\delta\tau\)</span>.</p></li>
+<li><p><strong>Azimuth sampling.</strong>  The modes of the polarized elements alias at the
+sampling of <a class="reference internal" href="#discrete-azimuth-integrals">Discrete azimuth integrals</a>.</p></li>
+<li><p><strong>Legendre degree.</strong>  The series is limited to <span class="math notranslate nohighlight">\(L_{\max}\)</span> of the
+quadrature; a sharply peaked phase function needs delta-M or more streams.</p></li>
+<li><p><strong>Plane-parallel.</strong>  There is no pseudo-spherical beam.</p></li>
+<li><p><strong>Surfaces.</strong>  A Fresnel surface cannot reflect the beam, and a Lambertian
+surface conserves energy on the streams only for the double-Gauss rule.</p></li>
+</ul>
+<p>See <a class="reference internal" href="dev.rt3.html"><span class="doc">RT3 reference solver</span></a> for the implementation and its validation.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="concept.disort.html" class="btn btn-neutral float-left" title="DISORT and VDISORT core solvers" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="concept.rt4.html" class="btn btn-neutral float-right" title="RT4 polarized doubling-adding solver" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright The ARTS Developers.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

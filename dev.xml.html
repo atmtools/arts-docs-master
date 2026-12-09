@@ -31,7 +31,7 @@
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
     <link rel="next" title="Adding new species to ARTS" href="dev.species.html" />
-    <link rel="prev" title="Documentation" href="dev.doc.html" /> 
+    <link rel="prev" title="Licences of bundled code" href="dev.licenses.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -70,6 +70,7 @@
 <li class="toctree-l2"><a class="reference internal" href="dev.edit.html">Editor modules for GUI integration</a></li>
 <li class="toctree-l2"><a class="reference internal" href="dev.gui.html">Plot GUI architecture</a></li>
 <li class="toctree-l2"><a class="reference internal" href="dev.doc.html">Documentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dev.licenses.html">Licences of bundled code</a></li>
 <li class="toctree-l2 current"><a class="current reference internal" href="#">XML IO</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="#the-xml-io-stream">The <code class="docutils literal notranslate"><span class="pre">xml_io_stream</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="#templated-overloads-of-xml-io-stream">Templated overloads of <code class="docutils literal notranslate"><span class="pre">xml_io_stream</span></code></a><ul>
@@ -93,9 +94,12 @@
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="dev.species.html">Adding new species to ARTS</a></li>
-<li class="toctree-l2"><a class="reference internal" href="dev.arts2missing.html">ARTS 2 Feature-Port Status</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dev.arts2missing.html">ARTS 2 Capabilities Missing from ARTS 3</a></li>
 <li class="toctree-l2"><a class="reference internal" href="dev.arts2notintended.html">ARTS 2 Features Not Intended for ARTS 3</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dev.lbl.html">Line-by-line implementation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="dev.tmatrix.html">T-matrix implementation and validation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dev.rt4.html">RT4 reference solver</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dev.rt3.html">RT3 reference solver</a></li>
 <li class="toctree-l2"><a class="reference internal" href="dev.heating.html">Heating-rate reference tests</a></li>
 <li class="toctree-l2"><a class="reference internal" href="dev.disort.html">DISORT implementation and validation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="dev.disort.html#implementation-array-layouts">Implementation array layouts</a></li>
@@ -150,7 +154,7 @@ is common to just chain several calls to other XML IO methods.</p>
 <h2>The <code class="docutils literal notranslate"><span class="pre">xml_io_stream</span></code><a class="headerlink" href="#the-xml-io-stream" title="Link to this heading"></a></h2>
 <p>There are two structs defined in <code class="docutils literal notranslate"><span class="pre">xml_io_struct.h</span></code>:</p>
 <div class="literal-block-wrapper docutils container" id="id1">
-<div class="code-block-caption"><span class="caption-number">Listing 11 </span><span class="caption-text">The original structs that should be overloaded</span><a class="headerlink" href="#id1" title="Link to this code"></a></div>
+<div class="code-block-caption"><span class="caption-number">Listing 12 </span><span class="caption-text">The original structs that should be overloaded</span><a class="headerlink" href="#id1" title="Link to this code"></a></div>
 <div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="c1">//! Name overloads</span>
 <span class="linenos"> 2</span><span class="k">template</span><span class="w"> </span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
 <span class="linenos"> 3</span><span class="k">struct</span><span class="w"> </span><span class="nc">xml_io_stream_name</span><span class="w"> </span><span class="p">{</span>
@@ -435,7 +439,7 @@ type a named XML tag.</p>
 is currently no standard way to easily turn an aggregate into a tuple.
 You activate it by modyfying the following piece of code for your type</p>
 <div class="literal-block-wrapper docutils container" id="id2">
-<div class="code-block-caption"><span class="caption-number">Listing 12 </span><span class="caption-text">The aggregate overload</span><a class="headerlink" href="#id2" title="Link to this code"></a></div>
+<div class="code-block-caption"><span class="caption-number">Listing 13 </span><span class="caption-text">The aggregate overload</span><a class="headerlink" href="#id2" title="Link to this code"></a></div>
 <div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="c1">// Example aggregate (do not copy)</span>
 <span class="linenos"> 2</span><span class="k">struct</span><span class="w"> </span><span class="nc">MyStruct</span><span class="w"> </span><span class="p">{</span>
 <span class="linenos"> 3</span><span class="w">  </span><span class="n">Index</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="p">;</span>
@@ -466,7 +470,7 @@ up with very complicated errors.  Ensure all subtypes are XML IO compatible.</p>
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="dev.doc.html" class="btn btn-neutral float-left" title="Documentation" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="dev.licenses.html" class="btn btn-neutral float-left" title="Licences of bundled code" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
         <a href="dev.species.html" class="btn btn-neutral float-right" title="Adding new species to ARTS" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 

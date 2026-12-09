@@ -39,7 +39,7 @@ ws.ray_path_observer_agendaSetGeometric()
 # %% Set up a sensor with Gaussian standard deviation channel widths on individual frequency ranges
 pos = [100e3, 0, 0]
 los = [180.0, 0.0]
-ws.measurement_sensorSimpleGaussian(std=1e5, pos=pos, los=los, pol="RC")
+ws.measurement_sensorsSimpleGaussian(std=1e5, pos=pos, los=los, pol="RC")
 
 # %% Core calculations
 ws.measurement_vecFromSensor()
@@ -60,8 +60,8 @@ if "ARTS_HEADLESS" not in os.environ:
 assert np.allclose(
     ws.measurement_vec[::100],
     np.array(
-        [227.72265120, 230.79931575, 234.76519053, 240.36674038,
-         249.92056686, 211.81135165, 249.37989662, 240.08548277,
-         234.57673412, 230.65637644, 227.60619667]
+        [227.72186010, 230.79833642, 234.76388914, 240.36478320,
+         249.91677138, 211.73454647, 249.38359286, 240.08740960,
+         234.57802260, 230.65734915, 227.60698399]
     ),
 )

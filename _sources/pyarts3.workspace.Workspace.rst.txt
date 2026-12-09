@@ -26,7 +26,7 @@ Workspace
       - Turns profile data into path data.
     * - Method
       - :func:`~pyarts3.workspace.Workspace.ProfileFromAltitude`
-      - Turns profile data into path data.
+      - Computes the propagation matrices of a profile, once per altitude of :attr:`~pyarts3.workspace.Workspace.alt_grid`.
     * - Method
       - :func:`~pyarts3.workspace.Workspace.ReadCatalogData`
       - The standard method to read absorption catalog data for ARTS.
@@ -57,6 +57,9 @@ Workspace
     * - Method
       - :func:`~pyarts3.workspace.Workspace.WriteXMLIndexed`
       - As :func:`~pyarts3.workspace.Workspace.WriteXML`, but creates indexed file names.
+    * - Method
+      - :func:`~pyarts3.workspace.Workspace.abs_bandsCheckEcs`
+      - Checks that every ECS band in :attr:`~pyarts3.workspace.Workspace.abs_bands` can be used.
     * - Method
       - :func:`~pyarts3.workspace.Workspace.abs_bandsFromModelState`
       - Sets :attr:`~pyarts3.workspace.Workspace.abs_bands` to the state of the model.
@@ -91,6 +94,9 @@ Workspace
       - :func:`~pyarts3.workspace.Workspace.abs_bandsSelectFrequencyByLine`
       - Remove all lines that strictly falls outside a frequency range
     * - Method
+      - :func:`~pyarts3.workspace.Workspace.abs_bandsSetCutoff`
+      - Set the line-by-line cutoff of all bands
+    * - Method
       - :func:`~pyarts3.workspace.Workspace.abs_bandsSetNonLTE`
       - Set all bands to use non-LTE calculations.
     * - Method
@@ -106,20 +112,11 @@ Workspace
       - :func:`~pyarts3.workspace.Workspace.abs_cia_dataReadSpeciesSplitCatalog`
       - Reads a species split CIA dataset.
     * - Method
-      - :func:`~pyarts3.workspace.Workspace.abs_ecs_dataAddCH4`
-      - Sets preliminary CH4-211 band data for ECS.
-    * - Method
       - :func:`~pyarts3.workspace.Workspace.abs_ecs_dataAddMakarov2020`
       - Sets the O2-66 microwave band data for ECS.
     * - Method
       - :func:`~pyarts3.workspace.Workspace.abs_ecs_dataAddMeanAir`
-      - Combines ECS data from specified species using VMR weights to create air (bath gas) broadening parameters.
-    * - Method
-      - :func:`~pyarts3.workspace.Workspace.abs_ecs_dataAddNH3`
-      - Sets preliminary NH3-4111 band data for ECS.
-    * - Method
-      - :func:`~pyarts3.workspace.Workspace.abs_ecs_dataAddPH3`
-      - Sets preliminary PH3-1111 band data for ECS.
+      - Creates approximate bath-gas ECS parameters by averaging collision-partner temperature-model coefficients.
     * - Method
       - :func:`~pyarts3.workspace.Workspace.abs_ecs_dataAddRodrigues1997`
       - Sets ECS broadening parameters for N2 and O2 collision partners for CO2 isotopologues CO2-626, CO2-628, and CO2-636.
@@ -238,14 +235,14 @@ Workspace
       - :func:`~pyarts3.workspace.Workspace.atm_fieldRead`
       - The standard method to read atmospheric data files from a directory
     * - Method
+      - :func:`~pyarts3.workspace.Workspace.atm_fieldRigidPlanetRotation`
+      - Sets the rotation of the planet, ``rot_u`` of :attr:`~pyarts3.workspace.Workspace.atm_field`, to that of a rigid body.
+    * - Method
       - :func:`~pyarts3.workspace.Workspace.atm_fieldSchmidthFieldFromIGRF`
-      - For forward calculations, this should be similar to :func:`~pyarts3.workspace.Workspace.atm_fieldIGRF`.
+      - For forward calculations, this gives the same magnetic field as :func:`~pyarts3.workspace.Workspace.atm_fieldIGRF`.
     * - Method
       - :func:`~pyarts3.workspace.Workspace.atm_fieldSetData`
       - Set the data of a single atmospheric key onto the grids of the workspace.
-    * - Method
-      - :func:`~pyarts3.workspace.Workspace.atm_fieldWindIncludePlanetRotation`
-      - Add planetary rotation to the wind field u-component.
     * - Method
       - :func:`~pyarts3.workspace.Workspace.atm_pathFromPath`
       - Gets the atmospheric points along the path.
@@ -267,6 +264,12 @@ Workspace
     * - Method
       - :func:`~pyarts3.workspace.Workspace.atm_profileFromGrid`
       - Extract an atmospheric profile and its grids.
+    * - Method
+      - :func:`~pyarts3.workspace.Workspace.atm_scat_speciesInit`
+      - Initialize scattering species.
+    * - Method
+      - :func:`~pyarts3.workspace.Workspace.atm_spectral_fieldFromModelState`
+      - Sets :attr:`~pyarts3.workspace.Workspace.atm_spectral_field` to the state of the model.
     * - Method
       - :func:`~pyarts3.workspace.Workspace.disort_settingsCosmicMicrowaveBackgroundRadiation`
       - Space radiation into Disort is isotropic cosmic background radiation.
@@ -341,7 +344,7 @@ Workspace
       - Sets a Cox-Munk ocean BRDF with a spectrally varying refractive index.
     * - Method
       - :func:`~pyarts3.workspace.Workspace.disort_settingsSurfaceEmissionByTemperature`
-      - Surface radiation into Disort is isotropic from surface temperature.
+      - Sets the upward boundary to the Planck radiance of the surface temperature.
     * - Method
       - :func:`~pyarts3.workspace.Workspace.disort_settingsSurfaceHapke`
       - Sets a Hapke surface BRDF and computes its DISORT cosine Fourier modes.
@@ -390,21 +393,6 @@ Workspace
     * - Method
       - :func:`~pyarts3.workspace.Workspace.disort_settings_downwelling_wrapper_agendaSetOperator`
       - Set :attr:`~pyarts3.workspace.Workspace.disort_settings_downwelling_wrapper_agenda` to exclusively use provided external operator.  See :class:`~pyarts3.arts.disort_settings_downwelling_wrapper_agendaOperator` for more details.
-    * - Method
-      - :func:`~pyarts3.workspace.Workspace.disort_spectral_flux_fieldCalc`
-      - Perform Disort calculations for spectral flux.
-    * - Method
-      - :func:`~pyarts3.workspace.Workspace.disort_spectral_flux_fieldCoupledCalc`
-      - Perform Disort calculations for spectral flux.
-    * - Method
-      - :func:`~pyarts3.workspace.Workspace.disort_spectral_flux_fieldCoupledProfiles`
-      - Use Disort for calculations of spectral flux field.
-    * - Method
-      - :func:`~pyarts3.workspace.Workspace.disort_spectral_flux_fieldFromAgenda`
-      - Use Disort for calculations of spectral flux field.
-    * - Method
-      - :func:`~pyarts3.workspace.Workspace.disort_spectral_flux_fieldProfile`
-      - Extract a 1D path through the atmosphere and calculate spectral flux using Disort.
     * - Method
       - :func:`~pyarts3.workspace.Workspace.disort_spectral_rad_fieldApplyUnit`
       - Convert units of the Disort spectral radiance field.
@@ -481,6 +469,9 @@ Workspace
       - :func:`~pyarts3.workspace.Workspace.jac_targetsAddAtmosphere`
       - Sets an atmospheric target.
     * - Method
+      - :func:`~pyarts3.workspace.Workspace.jac_targetsAddAtmosphereSpectral`
+      - Sets a spectral atmospheric target.
+    * - Method
       - :func:`~pyarts3.workspace.Workspace.jac_targetsAddErrorPolyFit`
       - Set a measurement error to polynomial fit.
     * - Method
@@ -514,8 +505,14 @@ Workspace
       - :func:`~pyarts3.workspace.Workspace.jac_targetsAddSubsurface`
       - Sets a subsurface target
     * - Method
+      - :func:`~pyarts3.workspace.Workspace.jac_targetsAddSubsurfaceSpectral`
+      - Sets a spectral subsurface target.
+    * - Method
       - :func:`~pyarts3.workspace.Workspace.jac_targetsAddSurface`
       - Sets a surface target
+    * - Method
+      - :func:`~pyarts3.workspace.Workspace.jac_targetsAddSurfaceSpectral`
+      - Sets a spectral surface target.
     * - Method
       - :func:`~pyarts3.workspace.Workspace.jac_targetsAddTemperature`
       - Set temperature derivative.
@@ -531,6 +528,24 @@ Workspace
     * - Method
       - :func:`~pyarts3.workspace.Workspace.jac_targetsOff`
       - Turns off :attr:`~pyarts3.workspace.Workspace.jac_targets`
+    * - Method
+      - :func:`~pyarts3.workspace.Workspace.jac_targetsSetManualAtmSpectralTarget`
+      - Sets a target of :attr:`~pyarts3.workspace.Workspace.atm_spectral_field` as manual.
+    * - Method
+      - :func:`~pyarts3.workspace.Workspace.jac_targetsSetManualAtmTarget`
+      - Sets a target of :attr:`~pyarts3.workspace.Workspace.atm_field` as manual.
+    * - Method
+      - :func:`~pyarts3.workspace.Workspace.jac_targetsSetManualSubsurfaceSpectralTarget`
+      - Sets a target of :attr:`~pyarts3.workspace.Workspace.subsurf_spectral_field` as manual.
+    * - Method
+      - :func:`~pyarts3.workspace.Workspace.jac_targetsSetManualSubsurfaceTarget`
+      - Sets a target of :attr:`~pyarts3.workspace.Workspace.subsurf_field` as manual.
+    * - Method
+      - :func:`~pyarts3.workspace.Workspace.jac_targetsSetManualSurfaceSpectralTarget`
+      - Sets a target of :attr:`~pyarts3.workspace.Workspace.surf_spectral_field` as manual.
+    * - Method
+      - :func:`~pyarts3.workspace.Workspace.jac_targetsSetManualSurfaceTarget`
+      - Sets a target of :attr:`~pyarts3.workspace.Workspace.surf_field` as manual.
     * - Method
       - :func:`~pyarts3.workspace.Workspace.jac_targetsToggleLogRelAtmTarget`
       - Toggles logarithmic/relative or absolute retrievals.
@@ -568,6 +583,9 @@ Workspace
       - :func:`~pyarts3.workspace.Workspace.legendre_degreeFromDisortSettingsDeltaMPlus`
       - Sets :attr:`~pyarts3.workspace.Workspace.legendre_degree` for DISORT delta-M-plus input.
     * - Method
+      - :func:`~pyarts3.workspace.Workspace.legendre_degreeFromVDisortSettings`
+      - Sets :attr:`~pyarts3.workspace.Workspace.legendre_degree` to :attr:`~pyarts3.workspace.Workspace.disort_settings` ``legendre_polynomial_dimension``
+    * - Method
       - :func:`~pyarts3.workspace.Workspace.measurement_inversion_agendaExecute`
       - Executes :attr:`~pyarts3.workspace.Workspace.measurement_inversion_agenda`, see it for more details
     * - Method
@@ -586,6 +604,12 @@ Workspace
       - :func:`~pyarts3.workspace.Workspace.measurement_jacBandTransformation`
       - Applies transformations to the line-by-line state Jacobian
     * - Method
+      - :func:`~pyarts3.workspace.Workspace.measurement_jacPerturbationFromRayPaths`
+      - As :func:`~pyarts3.workspace.Workspace.measurement_jacPerturbationFromSensor`, but simulated by :func:`~pyarts3.workspace.Workspace.measurement_vecFromRayPaths`.
+    * - Method
+      - :func:`~pyarts3.workspace.Workspace.measurement_jacPerturbationFromSensor`
+      - Overwrites the derivatives of the manual targets of :attr:`~pyarts3.workspace.Workspace.jac_targets` in :attr:`~pyarts3.workspace.Workspace.measurement_jac`.
+    * - Method
       - :func:`~pyarts3.workspace.Workspace.measurement_jacSensorTransformation`
       - Applies transformations to the measurement sensor state Jacobian
     * - Method
@@ -598,47 +622,50 @@ Workspace
       - :func:`~pyarts3.workspace.Workspace.measurement_jacTransformations`
       - Apply all transformations to the Jacobian related to states in :func:`~pyarts3.workspace.Workspace.model_state_vecFromData`
     * - Method
-      - :func:`~pyarts3.workspace.Workspace.measurement_sensorAddCamera`
+      - :func:`~pyarts3.workspace.Workspace.measurement_ray_pathsFromSensor`
+      - The propagation path of every geometry of :attr:`~pyarts3.workspace.Workspace.measurement_sensors`, by :attr:`~pyarts3.workspace.Workspace.ray_path_observer_agenda`.
+    * - Method
+      - :func:`~pyarts3.workspace.Workspace.measurement_ray_pathsGeometric`
+      - The geometric path of every geometry of :attr:`~pyarts3.workspace.Workspace.measurement_sensors`, as :func:`~pyarts3.workspace.Workspace.ray_pathGeometric` gives it.
+    * - Method
+      - :func:`~pyarts3.workspace.Workspace.measurement_sensorsAddCamera`
       - Adds a simple thin-lens camera model to the measurement sensor.
     * - Method
-      - :func:`~pyarts3.workspace.Workspace.measurement_sensorAddGaussianZenith`
-      - Add a sensor to :attr:`~pyarts3.workspace.Workspace.measurement_sensor` that has a Gaussian zenith response.
+      - :func:`~pyarts3.workspace.Workspace.measurement_sensorsAddGaussianZenith`
+      - Add a sensor to :attr:`~pyarts3.workspace.Workspace.measurement_sensors` that has a Gaussian zenith response.
     * - Method
-      - :func:`~pyarts3.workspace.Workspace.measurement_sensorAddRawSensor`
+      - :func:`~pyarts3.workspace.Workspace.measurement_sensorsAddRawSensor`
       - Adds sensor elements from a raw perturbation of the sensor
     * - Method
-      - :func:`~pyarts3.workspace.Workspace.measurement_sensorAddSimple`
+      - :func:`~pyarts3.workspace.Workspace.measurement_sensorsAddSensorBuilder`
+      - Adds the sensor that a :class:`~pyarts3.arts.SensorBuilder` builds at its placements.
+    * - Method
+      - :func:`~pyarts3.workspace.Workspace.measurement_sensorsAddSimple`
       - Adds a sensor with a dirac channel opening around the frequency grid.
     * - Method
-      - :func:`~pyarts3.workspace.Workspace.measurement_sensorAddSimpleGaussian`
+      - :func:`~pyarts3.workspace.Workspace.measurement_sensorsAddSimpleGaussian`
       - Adds a sensor with a Gaussian channel opening around the frequency grid.
     * - Method
-      - :func:`~pyarts3.workspace.Workspace.measurement_sensorAddSimpleRadar`
+      - :func:`~pyarts3.workspace.Workspace.measurement_sensorsAddSimpleRadar`
       - Adds range-resolved pencil-beam radar observation elements.
     * - Method
-      - :func:`~pyarts3.workspace.Workspace.measurement_sensorAddVectorGaussian`
+      - :func:`~pyarts3.workspace.Workspace.measurement_sensorsAddVectorGaussian`
       - Adds a sensor with a Gaussian channel opening around the frequency grid.
     * - Method
-      - :func:`~pyarts3.workspace.Workspace.measurement_sensorFromModelState`
-      - Update :attr:`~pyarts3.workspace.Workspace.measurement_sensor` from :attr:`~pyarts3.workspace.Workspace.model_state_vec`.
+      - :func:`~pyarts3.workspace.Workspace.measurement_sensorsFromModelState`
+      - Update :attr:`~pyarts3.workspace.Workspace.measurement_sensors` from :attr:`~pyarts3.workspace.Workspace.model_state_vec`.
     * - Method
-      - :func:`~pyarts3.workspace.Workspace.measurement_sensorFromPredefined`
-      - Create a code-defined, predefined instrument using the ARTS3 sensor builder.
+      - :func:`~pyarts3.workspace.Workspace.measurement_sensorsInit`
+      - Initialize :attr:`~pyarts3.workspace.Workspace.measurement_sensors` to empty.
     * - Method
-      - :func:`~pyarts3.workspace.Workspace.measurement_sensorInit`
-      - Initialize :attr:`~pyarts3.workspace.Workspace.measurement_sensor` and :attr:`~pyarts3.workspace.Workspace.measurement_sensor_meta` to empty.
-    * - Method
-      - :func:`~pyarts3.workspace.Workspace.measurement_sensorSimple`
+      - :func:`~pyarts3.workspace.Workspace.measurement_sensorsSimple`
       - Creates a single simple Dirac-opening sensor
     * - Method
-      - :func:`~pyarts3.workspace.Workspace.measurement_sensorSimpleGaussian`
+      - :func:`~pyarts3.workspace.Workspace.measurement_sensorsSimpleGaussian`
       - Creates a single simple Gaussian-opening sensor.
     * - Method
-      - :func:`~pyarts3.workspace.Workspace.measurement_sensorVectorGaussian`
+      - :func:`~pyarts3.workspace.Workspace.measurement_sensorsVectorGaussian`
       - Creates a single simple Gaussian-opening sensor.
-    * - Method
-      - :func:`~pyarts3.workspace.Workspace.measurement_sensor_metaFromMeasurementVec`
-      - Fill :attr:`~pyarts3.workspace.Workspace.measurement_sensor_meta` gridded field data from :attr:`~pyarts3.workspace.Workspace.measurement_vec`.
     * - Method
       - :func:`~pyarts3.workspace.Workspace.measurement_vecAddError`
       - Add the measurement error to the measurement.  Conditionally, also to the Jacobian.
@@ -648,6 +675,9 @@ Workspace
     * - Method
       - :func:`~pyarts3.workspace.Workspace.measurement_vecFromRadarSingleScattering`
       - Deterministic polarized single-scattering active-radar forward model.
+    * - Method
+      - :func:`~pyarts3.workspace.Workspace.measurement_vecFromRayPaths`
+      - As :func:`~pyarts3.workspace.Workspace.measurement_vecFromSensor`, but along the paths of :attr:`~pyarts3.workspace.Workspace.measurement_ray_paths`.
     * - Method
       - :func:`~pyarts3.workspace.Workspace.measurement_vecFromSensor`
       - Sets measurement vector by looping over all sensor elements
@@ -664,6 +694,9 @@ Workspace
       - :func:`~pyarts3.workspace.Workspace.model_state_vecFromAtmosphere`
       - Sets :attr:`~pyarts3.workspace.Workspace.model_state_vec`'s atmospheric part.
     * - Method
+      - :func:`~pyarts3.workspace.Workspace.model_state_vecFromAtmosphereSpectral`
+      - Sets :attr:`~pyarts3.workspace.Workspace.model_state_vec`'s part of :attr:`~pyarts3.workspace.Workspace.atm_spectral_field`.
+    * - Method
       - :func:`~pyarts3.workspace.Workspace.model_state_vecFromBands`
       - Sets :attr:`~pyarts3.workspace.Workspace.model_state_vec`'s absorption line part.
     * - Method
@@ -679,8 +712,14 @@ Workspace
       - :func:`~pyarts3.workspace.Workspace.model_state_vecFromSubsurface`
       - Sets :attr:`~pyarts3.workspace.Workspace.model_state_vec`'s subsurface part.
     * - Method
+      - :func:`~pyarts3.workspace.Workspace.model_state_vecFromSubsurfaceSpectral`
+      - Sets :attr:`~pyarts3.workspace.Workspace.model_state_vec`'s part of :attr:`~pyarts3.workspace.Workspace.subsurf_spectral_field`.
+    * - Method
       - :func:`~pyarts3.workspace.Workspace.model_state_vecFromSurface`
       - Sets :attr:`~pyarts3.workspace.Workspace.model_state_vec`'s surface part.
+    * - Method
+      - :func:`~pyarts3.workspace.Workspace.model_state_vecFromSurfaceSpectral`
+      - Sets :attr:`~pyarts3.workspace.Workspace.model_state_vec`'s part of :attr:`~pyarts3.workspace.Workspace.surf_spectral_field`.
     * - Method
       - :func:`~pyarts3.workspace.Workspace.model_state_vecInit`
       - Sets :attr:`~pyarts3.workspace.Workspace.model_state_vec` to the size :attr:`~pyarts3.workspace.Workspace.jac_targets` demand.
@@ -693,6 +732,9 @@ Workspace
     * - Method
       - :func:`~pyarts3.workspace.Workspace.oemAddAtmosphere`
       - Sets an atmospheric target.
+    * - Method
+      - :func:`~pyarts3.workspace.Workspace.oemAddAtmosphereSpectral`
+      - Sets a spectral atmospheric target.
     * - Method
       - :func:`~pyarts3.workspace.Workspace.oemAddErrorPolyFit`
       - Set a measurement error to polynomial fit.
@@ -721,8 +763,14 @@ Workspace
       - :func:`~pyarts3.workspace.Workspace.oemAddSubsurface`
       - Sets a subsurface target
     * - Method
+      - :func:`~pyarts3.workspace.Workspace.oemAddSubsurfaceSpectral`
+      - Sets a spectral subsurface target.
+    * - Method
       - :func:`~pyarts3.workspace.Workspace.oemAddSurface`
       - Sets a surface target
+    * - Method
+      - :func:`~pyarts3.workspace.Workspace.oemAddSurfaceSpectral`
+      - Sets a spectral surface target.
     * - Method
       - :func:`~pyarts3.workspace.Workspace.oemAddTemperature`
       - Set temperature derivative.
@@ -803,7 +851,7 @@ Workspace
       - Fill the path with with points that crosses the grid of the atmspheric field.
     * - Method
       - :func:`~pyarts3.workspace.Workspace.ray_pathAddLimbPoint`
-      - Add the limb point to the ray path
+      - Add the limb point to the ray path if the limb point exists and is not already in the ray path.
     * - Method
       - :func:`~pyarts3.workspace.Workspace.ray_pathFillGeometricHalfStep`
       - Fill the path with geometric step points.
@@ -837,6 +885,9 @@ Workspace
     * - Method
       - :func:`~pyarts3.workspace.Workspace.ray_pathRemoveNonGeometricGridCrossings`
       - Remove all non-geometric grid crossings from the ray path.
+    * - Method
+      - :func:`~pyarts3.workspace.Workspace.ray_pathRemoveOutsideAltitudeGrid`
+      - Remove the points of the ray path that are outside :attr:`~pyarts3.workspace.Workspace.alt_grid`.
     * - Method
       - :func:`~pyarts3.workspace.Workspace.ray_pathSetGeometricExtremes`
       - Add the geometric extremes to the ray path.
@@ -913,9 +964,6 @@ Workspace
       - :func:`~pyarts3.workspace.Workspace.savexml`
       - Saves variable to file.
     * - Method
-      - :func:`~pyarts3.workspace.Workspace.scat_speciesInit`
-      - Initialize scattering species.
-    * - Method
       - :func:`~pyarts3.workspace.Workspace.set`
       - Set the variable to the new value.
     * - Method
@@ -982,6 +1030,30 @@ Workspace
       - :func:`~pyarts3.workspace.Workspace.single_rad_surface_agendaSetOperator`
       - Set :attr:`~pyarts3.workspace.Workspace.single_rad_surface_agenda` to exclusively use provided external operator.  See :class:`~pyarts3.arts.single_rad_surface_agendaOperator` for more details.
     * - Method
+      - :func:`~pyarts3.workspace.Workspace.spectral_flux_components_profileDisortCalc`
+      - Perform Disort calculations for spectral flux.
+    * - Method
+      - :func:`~pyarts3.workspace.Workspace.spectral_flux_components_profileDisortCoupledCalc`
+      - Perform Disort calculations for spectral flux.
+    * - Method
+      - :func:`~pyarts3.workspace.Workspace.spectral_flux_components_profileDisortCoupledFromAtmosphere`
+      - Use Disort for calculations of the profiles of the spectral flux components.
+    * - Method
+      - :func:`~pyarts3.workspace.Workspace.spectral_flux_components_profileDisortFromAgenda`
+      - Use Disort for calculations of the profiles of the spectral flux components.
+    * - Method
+      - :func:`~pyarts3.workspace.Workspace.spectral_flux_components_profileDisortFromAtmosphere`
+      - Extract a 1D path through the atmosphere and calculate spectral flux using Disort.
+    * - Method
+      - :func:`~pyarts3.workspace.Workspace.spectral_flux_components_profileVDisortCalc`
+      - Perform Disort calculations for spectral flux.
+    * - Method
+      - :func:`~pyarts3.workspace.Workspace.spectral_flux_components_profileVDisortFromAgenda`
+      - Use Disort for calculations of the profiles of the spectral flux components.
+    * - Method
+      - :func:`~pyarts3.workspace.Workspace.spectral_flux_components_profileVDisortFromAtmosphere`
+      - Extract a 1D path through the atmosphere and calculate spectral flux using Disort.
+    * - Method
       - :func:`~pyarts3.workspace.Workspace.spectral_flux_profileFromPathField`
       - Computes the spectral flux from a field of paths.
     * - Method
@@ -1013,10 +1085,13 @@ Workspace
       - Calculate absorption cross sections per tag group for HITRAN xsec species.
     * - Method
       - :func:`~pyarts3.workspace.Workspace.spectral_propmatInit`
-      - Initialize :attr:`~pyarts3.workspace.Workspace.spectral_propmat`, :attr:`~pyarts3.workspace.Workspace.spectral_nlte_srcvec`, and their derivatives to zeroes.
+      - Initialize :attr:`~pyarts3.workspace.Workspace.spectral_propmat` to zeroes on :attr:`~pyarts3.workspace.Workspace.freq_grid` for :attr:`~pyarts3.workspace.Workspace.jac_targets`, without a non-LTE source.
     * - Method
       - :func:`~pyarts3.workspace.Workspace.spectral_propmatMemoryIntensiveAddVoigtLTE`
       - Add line-by-line absorption to the propagation matrix.
+    * - Method
+      - :func:`~pyarts3.workspace.Workspace.spectral_propmatWindFix`
+      - Fix for the wind field derivative.
     * - Method
       - :func:`~pyarts3.workspace.Workspace.spectral_propmat_agendaAuto`
       - Sets the :attr:`~pyarts3.workspace.Workspace.spectral_propmat_agenda` automatically from absorption data on the workspace, and species tag meta information.
@@ -1048,9 +1123,6 @@ Workspace
       - :func:`~pyarts3.workspace.Workspace.spectral_propmat_and_atm_path_agendaSetOperator`
       - Set :attr:`~pyarts3.workspace.Workspace.spectral_propmat_and_atm_path_agenda` to exclusively use provided external operator.  See :class:`~pyarts3.arts.spectral_propmat_and_atm_path_agendaOperator` for more details.
     * - Method
-      - :func:`~pyarts3.workspace.Workspace.spectral_propmat_jacWindFix`
-      - Fix for the wind field derivative.
-    * - Method
       - :func:`~pyarts3.workspace.Workspace.spectral_propmat_pathAddAdaptiveHalfPath`
       - Same as :func:`~pyarts3.workspace.Workspace.spectral_propmat_pathFromPath` but with adaptive path.
     * - Method
@@ -1064,7 +1136,7 @@ Workspace
       - As :func:`~pyarts3.workspace.Workspace.spectral_propmat_pathFromPath` but the output is split between the species in the
     * - Method
       - :func:`~pyarts3.workspace.Workspace.spectral_propmat_scatAddSpectralScatteringSpeciesTRO`
-      - Adds :attr:`~pyarts3.workspace.Workspace.scat_species` results for totally random oriented spectral calculations to
+      - Adds :attr:`~pyarts3.workspace.Workspace.atm_scat_species` results for totally random oriented spectral calculations to
     * - Method
       - :func:`~pyarts3.workspace.Workspace.spectral_propmat_scatAirSimple`
       - Add simple air to :attr:`~pyarts3.workspace.Workspace.spectral_propmat_scat`.
@@ -1130,7 +1202,7 @@ Workspace
       - Computes clearsky emission of spectral radiances with solar Rayleigh scattering
     * - Method
       - :func:`~pyarts3.workspace.Workspace.spectral_radClearskyScattering`
-      - Computes clearsky spectral radiances with first-order solar scattering from scat_species
+      - Computes clearsky spectral radiances with first-order solar scattering from atm_scat_species
     * - Method
       - :func:`~pyarts3.workspace.Workspace.spectral_radClearskyTransmission`
       - Computes clearsky transmission of spectral radiances
@@ -1142,6 +1214,9 @@ Workspace
       - Sets default :attr:`~pyarts3.workspace.Workspace.spectral_rad` and :attr:`~pyarts3.workspace.Workspace.spectral_rad_jac` for transmission.
     * - Method
       - :func:`~pyarts3.workspace.Workspace.spectral_radFromDisort`
+      - Extract spectral radiance from the Disort field at the ray path point.
+    * - Method
+      - :func:`~pyarts3.workspace.Workspace.spectral_radFromVDisort`
       - Extract spectral radiance from the Disort field at the ray path point.
     * - Method
       - :func:`~pyarts3.workspace.Workspace.spectral_radMonteCarlo`
@@ -1156,11 +1231,17 @@ Workspace
       - :func:`~pyarts3.workspace.Workspace.spectral_radStepByStepEmission`
       - Gets the spectral radiance from the path.
     * - Method
+      - :func:`~pyarts3.workspace.Workspace.spectral_radStepByStepEmissionFromPropmat`
+      - Gets the spectral radiance from the propagation matrices along the path.
+    * - Method
       - :func:`~pyarts3.workspace.Workspace.spectral_radSubsurfaceDisortEmission`
       - Get the spectral radiance from subsurface emission simulated using Disort
     * - Method
-      - :func:`~pyarts3.workspace.Workspace.spectral_radSubsurfaceDisortEmissionWithJacobian`
-      - Gets the spectral radiance from the path.
+      - :func:`~pyarts3.workspace.Workspace.spectral_radSubsurfaceFromField`
+      - The radiance that leaves the subsurface along :attr:`~pyarts3.workspace.Workspace.ray_point`, from :attr:`~pyarts3.workspace.Workspace.subsurf_spectral_rad_field`.
+    * - Method
+      - :func:`~pyarts3.workspace.Workspace.spectral_radSubsurfaceVDisort`
+      - The radiance that leaves the subsurface along :attr:`~pyarts3.workspace.Workspace.ray_point`, by VDISORT.
     * - Method
       - :func:`~pyarts3.workspace.Workspace.spectral_radSunOrCosmicBackground`
       - Get the spectral radiance of a sun or of the cosmic background if the sun is not hit.
@@ -1170,6 +1251,9 @@ Workspace
     * - Method
       - :func:`~pyarts3.workspace.Workspace.spectral_radSurfaceBlackbody`
       - Set surface spectral radiance from Planck function of the surface temperature.
+    * - Method
+      - :func:`~pyarts3.workspace.Workspace.spectral_radSurfaceDepolarization`
+      - Depolarizes the radiance leaving the surface.
     * - Method
       - :func:`~pyarts3.workspace.Workspace.spectral_radSurfaceReflectance`
       - Set surface spectral radiance to use sub-surface emission and Fresnel reflectance.
@@ -1204,9 +1288,6 @@ Workspace
       - :func:`~pyarts3.workspace.Workspace.spectral_rad_jacAddPathPropagation`
       - Adds the propagation variables to :attr:`~pyarts3.workspace.Workspace.spectral_rad_jac`.
     * - Method
-      - :func:`~pyarts3.workspace.Workspace.spectral_rad_jacAddSensorJacobianPerturbations`
-      - Adds sensor properties to the :attr:`~pyarts3.workspace.Workspace.spectral_rad_jac`.
-    * - Method
       - :func:`~pyarts3.workspace.Workspace.spectral_rad_jacEmpty`
       - Set the radiation derivative to empty.
     * - Method
@@ -1228,8 +1309,20 @@ Workspace
       - :func:`~pyarts3.workspace.Workspace.spectral_rad_operatorClearsky1D`
       - Set up a 1D spectral radiance operator
     * - Method
+      - :func:`~pyarts3.workspace.Workspace.spectral_rad_path_agendaExecute`
+      - Executes :attr:`~pyarts3.workspace.Workspace.spectral_rad_path_agenda`, see it for more details
+    * - Method
+      - :func:`~pyarts3.workspace.Workspace.spectral_rad_path_agendaExecuteOperator`
+      - Executes an operator emulating :attr:`~pyarts3.workspace.Workspace.spectral_rad_path_agenda`, see it, and also :class:`~pyarts3.arts.spectral_rad_path_agendaOperator`, for more details
+    * - Method
+      - :func:`~pyarts3.workspace.Workspace.spectral_rad_path_agendaSet`
+      - Set :attr:`~pyarts3.workspace.Workspace.spectral_rad_path_agenda` to a specific predefined option
+    * - Method
+      - :func:`~pyarts3.workspace.Workspace.spectral_rad_path_agendaSetOperator`
+      - Set :attr:`~pyarts3.workspace.Workspace.spectral_rad_path_agenda` to exclusively use provided external operator.  See :class:`~pyarts3.arts.spectral_rad_path_agendaOperator` for more details.
+    * - Method
       - :func:`~pyarts3.workspace.Workspace.spectral_rad_scat_pathSunsFirstOrder`
-      - Compute first-order solar scattering from :attr:`~pyarts3.workspace.Workspace.scat_species` along :attr:`~pyarts3.workspace.Workspace.ray_path`.
+      - Compute first-order solar scattering from :attr:`~pyarts3.workspace.Workspace.atm_scat_species` along :attr:`~pyarts3.workspace.Workspace.ray_path`.
     * - Method
       - :func:`~pyarts3.workspace.Workspace.spectral_rad_scat_pathSunsFirstOrderRayleigh`
       - Add :attr:`~pyarts3.workspace.Workspace.suns` to :attr:`~pyarts3.workspace.Workspace.spectral_rad_srcvec_path`.
@@ -1274,7 +1367,7 @@ Workspace
       - Set the surface reflectance to the flat real Fresnel reflectance
     * - Method
       - :func:`~pyarts3.workspace.Workspace.spectral_surf_reflFlatScalar`
-      - Set the surface reflectance to the flat real Fresnel reflectance
+      - Set the surface reflectance to a flat scalar reflectance
     * - Method
       - :func:`~pyarts3.workspace.Workspace.spectral_surf_reflTelsem`
       - Compute polarized specular land reflectance with TELSEM2.
@@ -1311,6 +1404,24 @@ Workspace
     * - Method
       - :func:`~pyarts3.workspace.Workspace.subsurf_profileFromPath`
       - Extract a subsurface profile from a ray path.
+    * - Method
+      - :func:`~pyarts3.workspace.Workspace.subsurf_spectral_fieldFromModelState`
+      - Sets :attr:`~pyarts3.workspace.Workspace.subsurf_spectral_field` to the state of the model.
+    * - Method
+      - :func:`~pyarts3.workspace.Workspace.subsurf_spectral_rad_fieldVDisort`
+      - The spectral radiance within the subsurface just below its interface, by VDISORT, on a horizontal grid.
+    * - Method
+      - :func:`~pyarts3.workspace.Workspace.subsurf_vdisort_settings_agendaExecute`
+      - Executes :attr:`~pyarts3.workspace.Workspace.subsurf_vdisort_settings_agenda`, see it for more details
+    * - Method
+      - :func:`~pyarts3.workspace.Workspace.subsurf_vdisort_settings_agendaExecuteOperator`
+      - Executes an operator emulating :attr:`~pyarts3.workspace.Workspace.subsurf_vdisort_settings_agenda`, see it, and also :class:`~pyarts3.arts.VDisortSettingsAgendaOperator`, for more details
+    * - Method
+      - :func:`~pyarts3.workspace.Workspace.subsurf_vdisort_settings_agendaSetOperator`
+      - Set :attr:`~pyarts3.workspace.Workspace.subsurf_vdisort_settings_agenda` to exclusively use provided external operator.  See :class:`~pyarts3.arts.VDisortSettingsAgendaOperator` for more details.
+    * - Method
+      - :func:`~pyarts3.workspace.Workspace.subsurf_vdisort_settings_agendaSetup`
+      - Setup for VDISORT subsurface calculations.
     * - Method
       - :func:`~pyarts3.workspace.Workspace.sunBlackbody`
       - Set :attr:`~pyarts3.workspace.Workspace.sun` to blackbody.
@@ -1354,6 +1465,9 @@ Workspace
       - :func:`~pyarts3.workspace.Workspace.surf_fieldVenus`
       - Venus reference ellipsoids.
     * - Method
+      - :func:`~pyarts3.workspace.Workspace.surf_spectral_fieldFromModelState`
+      - Sets :attr:`~pyarts3.workspace.Workspace.surf_spectral_field` to the state of the model.
+    * - Method
       - :func:`~pyarts3.workspace.Workspace.swap`
       - Swap the workspace for another.
     * - Method
@@ -1362,6 +1476,150 @@ Workspace
     * - Method
       - :func:`~pyarts3.workspace.Workspace.tessem_nnReadAscii`
       - Read an original TESSEM2 neural-network parameter file.
+    * - Method
+      - :func:`~pyarts3.workspace.Workspace.vdisort_settingsCosmicMicrowaveBackgroundRadiation`
+      - Space radiation into Disort is isotropic cosmic background radiation.
+    * - Method
+      - :func:`~pyarts3.workspace.Workspace.vdisort_settingsDownwellingObserver`
+      - Set the downwelling boundary condition using the observer agenda.
+    * - Method
+      - :func:`~pyarts3.workspace.Workspace.vdisort_settingsInit`
+      - Perform Disort calculations for spectral flux.
+    * - Method
+      - :func:`~pyarts3.workspace.Workspace.vdisort_settingsLayerNonThermalEmissionLinearInTau`
+      - Same as :func:`~pyarts3.workspace.Workspace.disort_settingsLayerThermalEmissionLinearInTau` but considers non-LTE
+    * - Method
+      - :func:`~pyarts3.workspace.Workspace.vdisort_settingsLayerThermalEmissionLinearInTau`
+      - Use a source function that changes linearly in optical thickness.
+    * - Method
+      - :func:`~pyarts3.workspace.Workspace.vdisort_settingsLegendreCoefficientsFromPath`
+      - Sets the legendre coefficients from the path-variable.
+    * - Method
+      - :func:`~pyarts3.workspace.Workspace.vdisort_settingsNoLayerThermalEmission`
+      - Turns off source radiation in Disort calculations.
+    * - Method
+      - :func:`~pyarts3.workspace.Workspace.vdisort_settingsNoLegendre`
+      - Turns off Legendre coefficients in Disort calculations.
+    * - Method
+      - :func:`~pyarts3.workspace.Workspace.vdisort_settingsNoSingleScatteringAlbedo`
+      - Turns off single albedo scattering in Disort calculations.
+    * - Method
+      - :func:`~pyarts3.workspace.Workspace.vdisort_settingsNoSpaceEmission`
+      - Turns off boundary condition from space for Disort calculations.
+    * - Method
+      - :func:`~pyarts3.workspace.Workspace.vdisort_settingsNoSun`
+      - Turns off solar radiation in Disort calculations.
+    * - Method
+      - :func:`~pyarts3.workspace.Workspace.vdisort_settingsNoSurfaceEmission`
+      - Turns off surface boundary condition for Disort calculations.
+    * - Method
+      - :func:`~pyarts3.workspace.Workspace.vdisort_settingsNoSurfaceScattering`
+      - Turns off BDRF in Disort calculations.
+    * - Method
+      - :func:`~pyarts3.workspace.Workspace.vdisort_settingsOpticalThicknessFromPath`
+      - Get optical thickness from path.
+    * - Method
+      - :func:`~pyarts3.workspace.Workspace.vdisort_settingsSetSun`
+      - Uses Set the FOV to the sun input for Disort calculations.
+    * - Method
+      - :func:`~pyarts3.workspace.Workspace.vdisort_settingsSingleScatteringAlbedoFromPath`
+      - Sets the single scattering albedo from the path-variable.
+    * - Method
+      - :func:`~pyarts3.workspace.Workspace.vdisort_settingsSubsurfaceDeepEmissionByTemperature`
+      - The radiation from below the deepest level of the subsurface is the Planck radiance at its temperature.
+    * - Method
+      - :func:`~pyarts3.workspace.Workspace.vdisort_settingsSubsurfaceInit`
+      - Initialize :attr:`~pyarts3.workspace.Workspace.vdisort_settings` for the subsurface along :attr:`~pyarts3.workspace.Workspace.ray_path`.
+    * - Method
+      - :func:`~pyarts3.workspace.Workspace.vdisort_settingsSubsurfaceInterfaceFresnel`
+      - The interface reflects radiation back into the subsurface by Fresnel's equations.
+    * - Method
+      - :func:`~pyarts3.workspace.Workspace.vdisort_settingsSubsurfaceIsotropicSky`
+      - Isotropic blackbody radiation of the sky enters the subsurface through the interface.
+    * - Method
+      - :func:`~pyarts3.workspace.Workspace.vdisort_settingsSubsurfaceLayerThermalEmissionLinearInTau`
+      - Use a source function of the upside-down subsurface that changes linearly in optical thickness.
+    * - Method
+      - :func:`~pyarts3.workspace.Workspace.vdisort_settingsSubsurfaceOpticalThickness`
+      - Sets the optical thickness of the upside-down subsurface from its absorption.
+    * - Method
+      - :func:`~pyarts3.workspace.Workspace.vdisort_settingsSubsurfaceScatteringSpecies`
+      - Adds the scattering of :attr:`~pyarts3.workspace.Workspace.subsurf_scat_species` to the upside-down subsurface.
+    * - Method
+      - :func:`~pyarts3.workspace.Workspace.vdisort_settingsSurfaceCoxMunk`
+      - Sets a Cox-Munk ocean surface BRDF and computes its DISORT cosine Fourier modes.
+    * - Method
+      - :func:`~pyarts3.workspace.Workspace.vdisort_settingsSurfaceCoxMunkSpectral`
+      - Sets a Cox-Munk ocean BRDF with a spectrally varying refractive index.
+    * - Method
+      - :func:`~pyarts3.workspace.Workspace.vdisort_settingsSurfaceEmissionByTemperature`
+      - Sets the upward boundary to the Planck radiance of the surface temperature.
+    * - Method
+      - :func:`~pyarts3.workspace.Workspace.vdisort_settingsSurfaceFresnel`
+      - Sets the surface to an ideal flat Fresnel surface.
+    * - Method
+      - :func:`~pyarts3.workspace.Workspace.vdisort_settingsSurfaceFresnelSpectral`
+      - Sets the surface to an ideal flat Fresnel surface with a spectral refractive index.
+    * - Method
+      - :func:`~pyarts3.workspace.Workspace.vdisort_settingsSurfaceHapke`
+      - Sets a Hapke surface BRDF and computes its DISORT cosine Fourier modes.
+    * - Method
+      - :func:`~pyarts3.workspace.Workspace.vdisort_settingsSurfaceHapkeSpectral`
+      - Sets a spectrally varying Hapke surface BRDF.
+    * - Method
+      - :func:`~pyarts3.workspace.Workspace.vdisort_settingsSurfaceLambertian`
+      - Sets the surface to Lambertian.
+    * - Method
+      - :func:`~pyarts3.workspace.Workspace.vdisort_settingsSurfaceRPV`
+      - Sets an RPV surface BRDF and computes its DISORT cosine Fourier modes.
+    * - Method
+      - :func:`~pyarts3.workspace.Workspace.vdisort_settingsSurfaceRPVSpectral`
+      - Sets a spectrally varying RPV surface BRDF.
+    * - Method
+      - :func:`~pyarts3.workspace.Workspace.vdisort_settingsSurfaceRossLi`
+      - Sets a Ross-Li surface BRDF and computes its DISORT cosine Fourier modes.
+    * - Method
+      - :func:`~pyarts3.workspace.Workspace.vdisort_settingsSurfaceRossLiSpectral`
+      - Sets a Ross-Li surface BRDF with spectrally varying kernel weights.
+    * - Method
+      - :func:`~pyarts3.workspace.Workspace.vdisort_settings_agendaExecute`
+      - Executes :attr:`~pyarts3.workspace.Workspace.vdisort_settings_agenda`, see it for more details
+    * - Method
+      - :func:`~pyarts3.workspace.Workspace.vdisort_settings_agendaExecuteOperator`
+      - Executes an operator emulating :attr:`~pyarts3.workspace.Workspace.vdisort_settings_agenda`, see it, and also :class:`~pyarts3.arts.VDisortSettingsAgendaOperator`, for more details
+    * - Method
+      - :func:`~pyarts3.workspace.Workspace.vdisort_settings_agendaSetOperator`
+      - Set :attr:`~pyarts3.workspace.Workspace.vdisort_settings_agenda` to exclusively use provided external operator.  See :class:`~pyarts3.arts.VDisortSettingsAgendaOperator` for more details.
+    * - Method
+      - :func:`~pyarts3.workspace.Workspace.vdisort_settings_agendaSetup`
+      - Setup for Disort standard calculations.
+    * - Method
+      - :func:`~pyarts3.workspace.Workspace.vdisort_settings_downwelling_wrapper_agendaExecute`
+      - Executes :attr:`~pyarts3.workspace.Workspace.vdisort_settings_downwelling_wrapper_agenda`, see it for more details
+    * - Method
+      - :func:`~pyarts3.workspace.Workspace.vdisort_settings_downwelling_wrapper_agendaExecuteOperator`
+      - Executes an operator emulating :attr:`~pyarts3.workspace.Workspace.vdisort_settings_downwelling_wrapper_agenda`, see it, and also :class:`~pyarts3.arts.vdisort_settings_downwelling_wrapper_agendaOperator`, for more details
+    * - Method
+      - :func:`~pyarts3.workspace.Workspace.vdisort_settings_downwelling_wrapper_agendaSet`
+      - Set :attr:`~pyarts3.workspace.Workspace.vdisort_settings_downwelling_wrapper_agenda` to a specific predefined option
+    * - Method
+      - :func:`~pyarts3.workspace.Workspace.vdisort_settings_downwelling_wrapper_agendaSetOperator`
+      - Set :attr:`~pyarts3.workspace.Workspace.vdisort_settings_downwelling_wrapper_agenda` to exclusively use provided external operator.  See :class:`~pyarts3.arts.vdisort_settings_downwelling_wrapper_agendaOperator` for more details.
+    * - Method
+      - :func:`~pyarts3.workspace.Workspace.vdisort_spectral_rad_fieldApplyUnit`
+      - Convert units of the Disort spectral radiance field.
+    * - Method
+      - :func:`~pyarts3.workspace.Workspace.vdisort_spectral_rad_fieldCalc`
+      - Perform Disort calculations for spectral radiance.
+    * - Method
+      - :func:`~pyarts3.workspace.Workspace.vdisort_spectral_rad_fieldDepthProfile`
+      - Sets a ray path from a point and depth profile and calculates spectral radiance using Disort.
+    * - Method
+      - :func:`~pyarts3.workspace.Workspace.vdisort_spectral_rad_fieldFromAgenda`
+      - Use Disort for clearsky calculations of spectral radiance field.
+    * - Method
+      - :func:`~pyarts3.workspace.Workspace.vdisort_spectral_rad_fieldProfile`
+      - Extract a 1D path through the atmosphere and calculate spectral radiance using Disort.
     * - Method
       - :func:`~pyarts3.workspace.Workspace.water_equivalent_pressure_operatorMK05`
       - Calculate equivalent water pressure according to Murphy and Koop, 2005
@@ -1416,18 +1674,12 @@ Workspace
     * - :class:`~pyarts3.arts.ArrayOfAtmPoint`
       - :attr:`~pyarts3.workspace.Workspace.atm_profile`
       - A special case atmospheric profile in ARTS for 1D/2D calculations, see :attr:`~pyarts3.workspace.Workspace.atm_field` for the common interface.
-    * - :class:`~pyarts3.arts.Index`
-      - :attr:`~pyarts3.workspace.Workspace.disort_fourier_mode_dimension`
-      - The number of Fourier modes for Disort.
-    * - :class:`~pyarts3.arts.Index`
-      - :attr:`~pyarts3.workspace.Workspace.disort_legendre_polynomial_dimension`
-      - The number of input Legendre polynimials for Disort.
-    * - :class:`~pyarts3.arts.ZenGriddedField1`
-      - :attr:`~pyarts3.workspace.Workspace.disort_quadrature`
-      - The quadrature angles for Disort with accompying weights.
-    * - :class:`~pyarts3.arts.Index`
-      - :attr:`~pyarts3.workspace.Workspace.disort_quadrature_dimension`
-      - The quadrature size for Disort.
+    * - :class:`~pyarts3.arts.ArrayOfScatteringSpecies`
+      - :attr:`~pyarts3.workspace.Workspace.atm_scat_species`
+      - The scattering species of the atmosphere
+    * - :class:`~pyarts3.arts.AtmSpectralField`
+      - :attr:`~pyarts3.workspace.Workspace.atm_spectral_field`
+      - The spectral atmospheric field.
     * - :class:`~pyarts3.arts.DisortSettings`
       - :attr:`~pyarts3.workspace.Workspace.disort_settings`
       - Contains the full settings of spectral Disort calculations.
@@ -1437,12 +1689,12 @@ Workspace
     * - :class:`~pyarts3.arts.Agenda`
       - :attr:`~pyarts3.workspace.Workspace.disort_settings_downwelling_wrapper_agenda`
       - An wrapper agenda for calling :attr:`~pyarts3.workspace.Workspace.disort_settings_agenda`.
-    * - :class:`~pyarts3.arts.DisortFlux`
-      - :attr:`~pyarts3.workspace.Workspace.disort_spectral_flux_field`
-      - The spectral flux field from Disort.
     * - :class:`~pyarts3.arts.DisortRadiance`
       - :attr:`~pyarts3.workspace.Workspace.disort_spectral_rad_field`
       - The spectral radiance field from Disort.
+    * - :class:`~pyarts3.arts.Index`
+      - :attr:`~pyarts3.workspace.Workspace.fourier_mode_dimension`
+      - The number of azimuthal Fourier modes of DISORT and VDISORT.
     * - :class:`~pyarts3.arts.Numeric`
       - :attr:`~pyarts3.workspace.Workspace.freq`
       - A single frequency.  Unit: Hz.
@@ -1452,6 +1704,9 @@ Workspace
     * - :class:`~pyarts3.arts.ArrayOfAscendingGrid`
       - :attr:`~pyarts3.workspace.Workspace.freq_grid_path`
       - All :attr:`~pyarts3.workspace.Workspace.freq_grid` along the propagation path.
+    * - :class:`~pyarts3.arts.AscendingGrid`
+      - :attr:`~pyarts3.workspace.Workspace.freq_grid_profile`
+      - The frequency grid of a propagation profile.
     * - :class:`~pyarts3.arts.Vector3`
       - :attr:`~pyarts3.workspace.Workspace.freq_wind_shift_jac`
       - The frequency wind shift Jacobian.
@@ -1476,6 +1731,9 @@ Workspace
     * - :class:`~pyarts3.arts.Index`
       - :attr:`~pyarts3.workspace.Workspace.legendre_degree`
       - The degree of a Legendre polynomial.
+    * - :class:`~pyarts3.arts.Index`
+      - :attr:`~pyarts3.workspace.Workspace.legendre_polynomial_dimension`
+      - The number of Legendre polynomials of the phase function or matrix of DISORT and VDISORT.
     * - :class:`~pyarts3.arts.Numeric`
       - :attr:`~pyarts3.workspace.Workspace.lon`
       - A single longitude.
@@ -1506,12 +1764,12 @@ Workspace
     * - :class:`~pyarts3.arts.Matrix`
       - :attr:`~pyarts3.workspace.Workspace.measurement_jac_error`
       - The partial derivatives of the :attr:`~pyarts3.workspace.Workspace.measurement_vec_error`.
-    * - :class:`~pyarts3.arts.ArrayOfSensorObsel`
-      - :attr:`~pyarts3.workspace.Workspace.measurement_sensor`
-      - A list of sensor elements that fully describe one or more observing sensor(s).
-    * - :class:`~pyarts3.arts.ArrayOfSensorMetaInfo`
-      - :attr:`~pyarts3.workspace.Workspace.measurement_sensor_meta`
-      - Metadata describing each sensor's block in :attr:`~pyarts3.workspace.Workspace.measurement_vec`.
+    * - :class:`~pyarts3.arts.ArrayOfArrayOfArrayOfPropagationPathPoint`
+      - :attr:`~pyarts3.workspace.Workspace.measurement_ray_paths`
+      - The propagation paths of the geometries of :attr:`~pyarts3.workspace.Workspace.measurement_sensors`, computed beforehand.
+    * - :class:`~pyarts3.arts.ArrayOfSensor`
+      - :attr:`~pyarts3.workspace.Workspace.measurement_sensors`
+      - A list of sensors that fully describe the measurement.
     * - :class:`~pyarts3.arts.Vector`
       - :attr:`~pyarts3.workspace.Workspace.measurement_vec`
       - The measurement vector for, e.g., a sensor.
@@ -1545,6 +1803,12 @@ Workspace
     * - :class:`~pyarts3.arts.OptimalEstimationData`
       - :attr:`~pyarts3.workspace.Workspace.oem`
       - Numerical problem and results for :func:`~pyarts3.workspace.Workspace.oemCalc` and :func:`~pyarts3.workspace.Workspace.oemCalcReduced`.
+    * - :class:`~pyarts3.arts.ZenGriddedField1`
+      - :attr:`~pyarts3.workspace.Workspace.quadrature`
+      - The quadrature zenith angles of DISORT and VDISORT with their weights.
+    * - :class:`~pyarts3.arts.Index`
+      - :attr:`~pyarts3.workspace.Workspace.quadrature_dimension`
+      - The number of quadrature angles of DISORT and VDISORT, both hemispheres together.
     * - :class:`~pyarts3.arts.Matrix`
       - :attr:`~pyarts3.workspace.Workspace.radar_aux`
       - Auxiliary active-radar quantities.
@@ -1557,6 +1821,9 @@ Workspace
     * - :class:`~pyarts3.arts.StokvecVector`
       - :attr:`~pyarts3.workspace.Workspace.radar_signal`
       - Monte Carlo radar return with one Stokes vector per range bin.
+    * - :class:`~pyarts3.arts.Vector`
+      - :attr:`~pyarts3.workspace.Workspace.radar_time`
+      - Mean round-trip time of every radar range gate [s].
     * - :class:`~pyarts3.arts.ArrayOfPropagationPathPoint`
       - :attr:`~pyarts3.workspace.Workspace.ray_path`
       - A list path points making up a propagation path.
@@ -1581,9 +1848,6 @@ Workspace
     * - :class:`~pyarts3.arts.TransmittanceOption`
       - :attr:`~pyarts3.workspace.Workspace.rte_option`
       - The radiative transfer equation (RTE) option.
-    * - :class:`~pyarts3.arts.ArrayOfScatteringSpecies`
-      - :attr:`~pyarts3.workspace.Workspace.scat_species`
-      - The scattering species
     * - :class:`~pyarts3.arts.SpeciesEnum`
       - :attr:`~pyarts3.workspace.Workspace.select_species`
       - Species selection.
@@ -1629,57 +1893,33 @@ Workspace
     * - :class:`~pyarts3.arts.ArrayOfStokvecVector`
       - :attr:`~pyarts3.workspace.Workspace.spectral_absvec_scat_path`
       - The absorption vector of totally random orientation particles along the propagation path using spectral representation
+    * - :class:`~pyarts3.arts.FluxComponentsProfile`
+      - :attr:`~pyarts3.workspace.Workspace.spectral_flux_components_profile`
+      - The profiles of the spectral flux components of DISORT or VDISORT.
     * - :class:`~pyarts3.arts.Matrix`
       - :attr:`~pyarts3.workspace.Workspace.spectral_flux_profile`
       - An altitude profile of spectral flux.
-    * - :class:`~pyarts3.arts.StokvecVector`
-      - :attr:`~pyarts3.workspace.Workspace.spectral_nlte_srcvec`
-      - The part of the source vector that is due to non-LTE.
-    * - :class:`~pyarts3.arts.StokvecMatrix`
-      - :attr:`~pyarts3.workspace.Workspace.spectral_nlte_srcvec_jac`
-      - Partial derivative of the :attr:`~pyarts3.workspace.Workspace.spectral_nlte_srcvec` with regards to :attr:`~pyarts3.workspace.Workspace.jac_targets`.
-    * - :class:`~pyarts3.arts.ArrayOfStokvecMatrix`
-      - :attr:`~pyarts3.workspace.Workspace.spectral_nlte_srcvec_jac_path`
-      - Additional non-LTE derivative along the propagation path
-    * - :class:`~pyarts3.arts.ArrayOfStokvecMatrix`
-      - :attr:`~pyarts3.workspace.Workspace.spectral_nlte_srcvec_jac_profile`
-      - Additional non-LTE derivative in a propagation profile
-    * - :class:`~pyarts3.arts.ArrayOfStokvecVector`
-      - :attr:`~pyarts3.workspace.Workspace.spectral_nlte_srcvec_path`
-      - Additional non-LTE along the propagation path
-    * - :class:`~pyarts3.arts.ArrayOfStokvecVector`
-      - :attr:`~pyarts3.workspace.Workspace.spectral_nlte_srcvec_profile`
-      - Additional non-LTE in a propagation profile
-    * - :class:`~pyarts3.arts.SpecmatMatrix`
+    * - :class:`~pyarts3.arts.CompactPlanarMuelmatMatrix`
       - :attr:`~pyarts3.workspace.Workspace.spectral_phamat_spectral`
       - The spectral phase matrix of totally random orientation particles at a single point along a path using spectral representation
-    * - :class:`~pyarts3.arts.ArrayOfSpecmatMatrix`
+    * - :class:`~pyarts3.arts.ArrayOfCompactPlanarMuelmatMatrix`
       - :attr:`~pyarts3.workspace.Workspace.spectral_phamat_spectral_path`
       - The spectral phase matrix of totally random orientation particles along the propagation path using spectral representation
-    * - :class:`~pyarts3.arts.PropmatVector`
+    * - :class:`~pyarts3.arts.SpectralPropmat`
       - :attr:`~pyarts3.workspace.Workspace.spectral_propmat`
-      - This contains the fully polarized propagation matrix for the current path point.
+      - The propagation of the current path point: the propagation matrix, the non-LTE source and their derivatives.
     * - :class:`~pyarts3.arts.Agenda`
       - :attr:`~pyarts3.workspace.Workspace.spectral_propmat_agenda`
       - Computes the propagation matrix, the non-LTE source vector, and their derivatives.
     * - :class:`~pyarts3.arts.Agenda`
       - :attr:`~pyarts3.workspace.Workspace.spectral_propmat_and_atm_path_agenda`
       - Computes several path parameters along the path.
-    * - :class:`~pyarts3.arts.PropmatMatrix`
-      - :attr:`~pyarts3.workspace.Workspace.spectral_propmat_jac`
-      - Partial derivative of the :attr:`~pyarts3.workspace.Workspace.spectral_propmat` with regards to :attr:`~pyarts3.workspace.Workspace.jac_targets`.
-    * - :class:`~pyarts3.arts.ArrayOfPropmatMatrix`
-      - :attr:`~pyarts3.workspace.Workspace.spectral_propmat_jac_path`
-      - Propagation derivative matrices along the propagation path
-    * - :class:`~pyarts3.arts.ArrayOfPropmatMatrix`
-      - :attr:`~pyarts3.workspace.Workspace.spectral_propmat_jac_profile`
-      - Propagation derivative matrices in a propagation profile
-    * - :class:`~pyarts3.arts.ArrayOfPropmatVector`
+    * - :class:`~pyarts3.arts.ArrayOfSpectralPropmat`
       - :attr:`~pyarts3.workspace.Workspace.spectral_propmat_path`
-      - Propagation matrices along the propagation path
-    * - :class:`~pyarts3.arts.ArrayOfPropmatVector`
+      - The propagation along the propagation path, as :attr:`~pyarts3.workspace.Workspace.spectral_propmat` for each point
+    * - :class:`~pyarts3.arts.ArrayOfSpectralPropmat`
       - :attr:`~pyarts3.workspace.Workspace.spectral_propmat_profile`
-      - Propagation matrices in a propagation profile
+      - The propagation in a propagation profile, as :attr:`~pyarts3.workspace.Workspace.spectral_propmat` for each altitude, on :attr:`~pyarts3.workspace.Workspace.freq_grid_profile`
     * - :class:`~pyarts3.arts.PropmatVector`
       - :attr:`~pyarts3.workspace.Workspace.spectral_propmat_scat`
       - This contains the propagation matrix for scattering for the current path point.
@@ -1719,6 +1959,9 @@ Workspace
     * - :class:`~pyarts3.arts.SpectralRadianceOperator`
       - :attr:`~pyarts3.workspace.Workspace.spectral_rad_operator`
       - The spectral radiance operator.
+    * - :class:`~pyarts3.arts.Agenda`
+      - :attr:`~pyarts3.workspace.Workspace.spectral_rad_path_agenda`
+      - Computes spectral radiance along a given propagation path.
     * - :class:`~pyarts3.arts.ArrayOfStokvecVector`
       - :attr:`~pyarts3.workspace.Workspace.spectral_rad_scat_path`
       - Spectral radiance scattered into the propagation path
@@ -1758,6 +2001,21 @@ Workspace
     * - :class:`~pyarts3.arts.ArrayOfSubsurfacePoint`
       - :attr:`~pyarts3.workspace.Workspace.subsurf_profile`
       - A profile of subsurface points.  Supposed to be ordered from top to bottom.
+    * - :class:`~pyarts3.arts.ArrayOfScatteringSpecies`
+      - :attr:`~pyarts3.workspace.Workspace.subsurf_scat_species`
+      - The scattering species of the subsurface
+    * - :class:`~pyarts3.arts.SubsurfaceSpectralField`
+      - :attr:`~pyarts3.workspace.Workspace.subsurf_spectral_field`
+      - The spectral sub-surface field.
+    * - :class:`~pyarts3.arts.GriddedSpectralField6`
+      - :attr:`~pyarts3.workspace.Workspace.subsurf_spectral_rad_field`
+      - The spectral radiance within the subsurface just below its interface, on a horizontal grid.
+    * - :class:`~pyarts3.arts.ArrayOfGriddedSpectralField6`
+      - :attr:`~pyarts3.workspace.Workspace.subsurf_spectral_rad_field_jac`
+      - The derivatives of :attr:`~pyarts3.workspace.Workspace.subsurf_spectral_rad_field` by the model state.
+    * - :class:`~pyarts3.arts.Agenda`
+      - :attr:`~pyarts3.workspace.Workspace.subsurf_vdisort_settings_agenda`
+      - An agenda for setting up VDISORT for the subsurface.
     * - :class:`~pyarts3.arts.Sun`
       - :attr:`~pyarts3.workspace.Workspace.sun`
       - A sun.
@@ -1770,6 +2028,9 @@ Workspace
     * - :class:`~pyarts3.arts.SurfaceField`
       - :attr:`~pyarts3.workspace.Workspace.surf_field`
       - The surface field.
+    * - :class:`~pyarts3.arts.SurfaceSpectralField`
+      - :attr:`~pyarts3.workspace.Workspace.surf_spectral_field`
+      - The spectral surface field.
     * - :class:`~pyarts3.arts.TelsemAtlas`
       - :attr:`~pyarts3.workspace.Workspace.telsem_atlas`
       - TELSEM monthly land-surface emissivity atlas.
@@ -1779,6 +2040,18 @@ Workspace
     * - :class:`~pyarts3.arts.TessemNN`
       - :attr:`~pyarts3.workspace.Workspace.tessem_netv`
       - TESSEM neural network for vertical-polarization emissivity.
+    * - :class:`~pyarts3.arts.VDisortSettings`
+      - :attr:`~pyarts3.workspace.Workspace.vdisort_settings`
+      - Contains the full settings of spectral VDISORT calculations.
+    * - :class:`~pyarts3.arts.Agenda`
+      - :attr:`~pyarts3.workspace.Workspace.vdisort_settings_agenda`
+      - An agenda for setting up VDISORT.
+    * - :class:`~pyarts3.arts.Agenda`
+      - :attr:`~pyarts3.workspace.Workspace.vdisort_settings_downwelling_wrapper_agenda`
+      - An wrapper agenda for calling :attr:`~pyarts3.workspace.Workspace.vdisort_settings_agenda`.
+    * - :class:`~pyarts3.arts.VDisortRadiance`
+      - :attr:`~pyarts3.workspace.Workspace.vdisort_spectral_rad_field`
+      - The spectral radiance field from VDISORT, Stokes vectors.
     * - :class:`~pyarts3.arts.NumericUnaryOperator`
       - :attr:`~pyarts3.workspace.Workspace.water_equivalent_pressure_operator`
       - The water equivalent pressure operator.
@@ -1849,6 +2122,7 @@ Workspace
   pyarts3.workspace.Workspace.WriteBuiltinPartitionFunctionsXML
   pyarts3.workspace.Workspace.WriteXML
   pyarts3.workspace.Workspace.WriteXMLIndexed
+  pyarts3.workspace.Workspace.abs_bandsCheckEcs
   pyarts3.workspace.Workspace.abs_bandsFromModelState
   pyarts3.workspace.Workspace.abs_bandsKeepID
   pyarts3.workspace.Workspace.abs_bandsLineMixingAdaptation
@@ -1860,16 +2134,14 @@ Workspace
   pyarts3.workspace.Workspace.abs_bandsSaveSplit
   pyarts3.workspace.Workspace.abs_bandsSelectFrequencyByBand
   pyarts3.workspace.Workspace.abs_bandsSelectFrequencyByLine
+  pyarts3.workspace.Workspace.abs_bandsSetCutoff
   pyarts3.workspace.Workspace.abs_bandsSetNonLTE
   pyarts3.workspace.Workspace.abs_bandsSetZeeman
   pyarts3.workspace.Workspace.abs_cia_dataReadFromCIA
   pyarts3.workspace.Workspace.abs_cia_dataReadFromXML
   pyarts3.workspace.Workspace.abs_cia_dataReadSpeciesSplitCatalog
-  pyarts3.workspace.Workspace.abs_ecs_dataAddCH4
   pyarts3.workspace.Workspace.abs_ecs_dataAddMakarov2020
   pyarts3.workspace.Workspace.abs_ecs_dataAddMeanAir
-  pyarts3.workspace.Workspace.abs_ecs_dataAddNH3
-  pyarts3.workspace.Workspace.abs_ecs_dataAddPH3
   pyarts3.workspace.Workspace.abs_ecs_dataAddRodrigues1997
   pyarts3.workspace.Workspace.abs_ecs_dataAddTran2011
   pyarts3.workspace.Workspace.abs_ecs_dataInit
@@ -1909,9 +2181,9 @@ Workspace
   pyarts3.workspace.Workspace.atm_fieldInit
   pyarts3.workspace.Workspace.atm_fieldInitializeNonLTE
   pyarts3.workspace.Workspace.atm_fieldRead
+  pyarts3.workspace.Workspace.atm_fieldRigidPlanetRotation
   pyarts3.workspace.Workspace.atm_fieldSchmidthFieldFromIGRF
   pyarts3.workspace.Workspace.atm_fieldSetData
-  pyarts3.workspace.Workspace.atm_fieldWindIncludePlanetRotation
   pyarts3.workspace.Workspace.atm_pathFromPath
   pyarts3.workspace.Workspace.atm_pathFromProfile
   pyarts3.workspace.Workspace.atm_pointExtract
@@ -1919,6 +2191,8 @@ Workspace
   pyarts3.workspace.Workspace.atm_profileExtract
   pyarts3.workspace.Workspace.atm_profileFitNonLTE
   pyarts3.workspace.Workspace.atm_profileFromGrid
+  pyarts3.workspace.Workspace.atm_scat_speciesInit
+  pyarts3.workspace.Workspace.atm_spectral_fieldFromModelState
   pyarts3.workspace.Workspace.disort_settingsCosmicMicrowaveBackgroundRadiation
   pyarts3.workspace.Workspace.disort_settingsDeltaMPlus
   pyarts3.workspace.Workspace.disort_settingsDownwellingObserver
@@ -1960,11 +2234,6 @@ Workspace
   pyarts3.workspace.Workspace.disort_settings_downwelling_wrapper_agendaExecuteOperator
   pyarts3.workspace.Workspace.disort_settings_downwelling_wrapper_agendaSet
   pyarts3.workspace.Workspace.disort_settings_downwelling_wrapper_agendaSetOperator
-  pyarts3.workspace.Workspace.disort_spectral_flux_fieldCalc
-  pyarts3.workspace.Workspace.disort_spectral_flux_fieldCoupledCalc
-  pyarts3.workspace.Workspace.disort_spectral_flux_fieldCoupledProfiles
-  pyarts3.workspace.Workspace.disort_spectral_flux_fieldFromAgenda
-  pyarts3.workspace.Workspace.disort_spectral_flux_fieldProfile
   pyarts3.workspace.Workspace.disort_spectral_rad_fieldApplyUnit
   pyarts3.workspace.Workspace.disort_spectral_rad_fieldCalc
   pyarts3.workspace.Workspace.disort_spectral_rad_fieldCalcCdisort
@@ -1990,6 +2259,7 @@ Workspace
   pyarts3.workspace.Workspace.inversion_iterate_agendaSet
   pyarts3.workspace.Workspace.inversion_iterate_agendaSetOperator
   pyarts3.workspace.Workspace.jac_targetsAddAtmosphere
+  pyarts3.workspace.Workspace.jac_targetsAddAtmosphereSpectral
   pyarts3.workspace.Workspace.jac_targetsAddErrorPolyFit
   pyarts3.workspace.Workspace.jac_targetsAddLineParameter
   pyarts3.workspace.Workspace.jac_targetsAddLineShapeParameter
@@ -2001,12 +2271,20 @@ Workspace
   pyarts3.workspace.Workspace.jac_targetsAddSpeciesIsotopologueRatio
   pyarts3.workspace.Workspace.jac_targetsAddSpeciesVMR
   pyarts3.workspace.Workspace.jac_targetsAddSubsurface
+  pyarts3.workspace.Workspace.jac_targetsAddSubsurfaceSpectral
   pyarts3.workspace.Workspace.jac_targetsAddSurface
+  pyarts3.workspace.Workspace.jac_targetsAddSurfaceSpectral
   pyarts3.workspace.Workspace.jac_targetsAddTemperature
   pyarts3.workspace.Workspace.jac_targetsAddWindField
   pyarts3.workspace.Workspace.jac_targetsFinalize
   pyarts3.workspace.Workspace.jac_targetsInit
   pyarts3.workspace.Workspace.jac_targetsOff
+  pyarts3.workspace.Workspace.jac_targetsSetManualAtmSpectralTarget
+  pyarts3.workspace.Workspace.jac_targetsSetManualAtmTarget
+  pyarts3.workspace.Workspace.jac_targetsSetManualSubsurfaceSpectralTarget
+  pyarts3.workspace.Workspace.jac_targetsSetManualSubsurfaceTarget
+  pyarts3.workspace.Workspace.jac_targetsSetManualSurfaceSpectralTarget
+  pyarts3.workspace.Workspace.jac_targetsSetManualSurfaceTarget
   pyarts3.workspace.Workspace.jac_targetsToggleLogRelAtmTarget
   pyarts3.workspace.Workspace.jac_targetsToggleLogRelSubsurfaceTarget
   pyarts3.workspace.Workspace.jac_targetsToggleLogRelSurfaceTarget
@@ -2019,48 +2297,57 @@ Workspace
   pyarts3.workspace.Workspace.jac_targetsToggleRelativeSurfaceTarget
   pyarts3.workspace.Workspace.legendre_degreeFromDisortSettings
   pyarts3.workspace.Workspace.legendre_degreeFromDisortSettingsDeltaMPlus
+  pyarts3.workspace.Workspace.legendre_degreeFromVDisortSettings
   pyarts3.workspace.Workspace.measurement_inversion_agendaExecute
   pyarts3.workspace.Workspace.measurement_inversion_agendaExecuteOperator
   pyarts3.workspace.Workspace.measurement_inversion_agendaSet
   pyarts3.workspace.Workspace.measurement_inversion_agendaSetOperator
   pyarts3.workspace.Workspace.measurement_jacAtmosphereTransformation
   pyarts3.workspace.Workspace.measurement_jacBandTransformation
+  pyarts3.workspace.Workspace.measurement_jacPerturbationFromRayPaths
+  pyarts3.workspace.Workspace.measurement_jacPerturbationFromSensor
   pyarts3.workspace.Workspace.measurement_jacSensorTransformation
   pyarts3.workspace.Workspace.measurement_jacSubsurfaceTransformation
   pyarts3.workspace.Workspace.measurement_jacSurfaceTransformation
   pyarts3.workspace.Workspace.measurement_jacTransformations
-  pyarts3.workspace.Workspace.measurement_sensorAddCamera
-  pyarts3.workspace.Workspace.measurement_sensorAddGaussianZenith
-  pyarts3.workspace.Workspace.measurement_sensorAddRawSensor
-  pyarts3.workspace.Workspace.measurement_sensorAddSimple
-  pyarts3.workspace.Workspace.measurement_sensorAddSimpleGaussian
-  pyarts3.workspace.Workspace.measurement_sensorAddSimpleRadar
-  pyarts3.workspace.Workspace.measurement_sensorAddVectorGaussian
-  pyarts3.workspace.Workspace.measurement_sensorFromModelState
-  pyarts3.workspace.Workspace.measurement_sensorFromPredefined
-  pyarts3.workspace.Workspace.measurement_sensorInit
-  pyarts3.workspace.Workspace.measurement_sensorSimple
-  pyarts3.workspace.Workspace.measurement_sensorSimpleGaussian
-  pyarts3.workspace.Workspace.measurement_sensorVectorGaussian
-  pyarts3.workspace.Workspace.measurement_sensor_metaFromMeasurementVec
+  pyarts3.workspace.Workspace.measurement_ray_pathsFromSensor
+  pyarts3.workspace.Workspace.measurement_ray_pathsGeometric
+  pyarts3.workspace.Workspace.measurement_sensorsAddCamera
+  pyarts3.workspace.Workspace.measurement_sensorsAddGaussianZenith
+  pyarts3.workspace.Workspace.measurement_sensorsAddRawSensor
+  pyarts3.workspace.Workspace.measurement_sensorsAddSensorBuilder
+  pyarts3.workspace.Workspace.measurement_sensorsAddSimple
+  pyarts3.workspace.Workspace.measurement_sensorsAddSimpleGaussian
+  pyarts3.workspace.Workspace.measurement_sensorsAddSimpleRadar
+  pyarts3.workspace.Workspace.measurement_sensorsAddVectorGaussian
+  pyarts3.workspace.Workspace.measurement_sensorsFromModelState
+  pyarts3.workspace.Workspace.measurement_sensorsInit
+  pyarts3.workspace.Workspace.measurement_sensorsSimple
+  pyarts3.workspace.Workspace.measurement_sensorsSimpleGaussian
+  pyarts3.workspace.Workspace.measurement_sensorsVectorGaussian
   pyarts3.workspace.Workspace.measurement_vecAddError
   pyarts3.workspace.Workspace.measurement_vecFromOperatorPath
   pyarts3.workspace.Workspace.measurement_vecFromRadarSingleScattering
+  pyarts3.workspace.Workspace.measurement_vecFromRayPaths
   pyarts3.workspace.Workspace.measurement_vecFromSensor
   pyarts3.workspace.Workspace.measurement_vec_errorFromModelState
   pyarts3.workspace.Workspace.measurement_vec_error_covmatConstant
   pyarts3.workspace.Workspace.measurement_vec_fitFromMeasurement
   pyarts3.workspace.Workspace.model_state_vecFromAtmosphere
+  pyarts3.workspace.Workspace.model_state_vecFromAtmosphereSpectral
   pyarts3.workspace.Workspace.model_state_vecFromBands
   pyarts3.workspace.Workspace.model_state_vecFromData
   pyarts3.workspace.Workspace.model_state_vecFromRadarOnionPeeling
   pyarts3.workspace.Workspace.model_state_vecFromSensor
   pyarts3.workspace.Workspace.model_state_vecFromSubsurface
+  pyarts3.workspace.Workspace.model_state_vecFromSubsurfaceSpectral
   pyarts3.workspace.Workspace.model_state_vecFromSurface
+  pyarts3.workspace.Workspace.model_state_vecFromSurfaceSpectral
   pyarts3.workspace.Workspace.model_state_vecInit
   pyarts3.workspace.Workspace.model_state_vecPerturbations
   pyarts3.workspace.Workspace.nlte_line_flux_profileIntegrate
   pyarts3.workspace.Workspace.oemAddAtmosphere
+  pyarts3.workspace.Workspace.oemAddAtmosphereSpectral
   pyarts3.workspace.Workspace.oemAddErrorPolyFit
   pyarts3.workspace.Workspace.oemAddMagneticField
   pyarts3.workspace.Workspace.oemAddOverlappingMagneticField
@@ -2070,7 +2357,9 @@ Workspace
   pyarts3.workspace.Workspace.oemAddSpeciesIsotopologueRatio
   pyarts3.workspace.Workspace.oemAddSpeciesVMR
   pyarts3.workspace.Workspace.oemAddSubsurface
+  pyarts3.workspace.Workspace.oemAddSubsurfaceSpectral
   pyarts3.workspace.Workspace.oemAddSurface
+  pyarts3.workspace.Workspace.oemAddSurfaceSpectral
   pyarts3.workspace.Workspace.oemAddTemperature
   pyarts3.workspace.Workspace.oemAddWindField
   pyarts3.workspace.Workspace.oemAveragingKernelCalc
@@ -2109,6 +2398,7 @@ Workspace
   pyarts3.workspace.Workspace.ray_pathRemoveNearby
   pyarts3.workspace.Workspace.ray_pathRemoveNonAtm
   pyarts3.workspace.Workspace.ray_pathRemoveNonGeometricGridCrossings
+  pyarts3.workspace.Workspace.ray_pathRemoveOutsideAltitudeGrid
   pyarts3.workspace.Workspace.ray_pathSetGeometricExtremes
   pyarts3.workspace.Workspace.ray_path_fieldFluxProfile
   pyarts3.workspace.Workspace.ray_path_fieldFromObserverAgenda
@@ -2134,7 +2424,6 @@ Workspace
   pyarts3.workspace.Workspace.ray_point_back_propagation_agendaSetOperator
   pyarts3.workspace.Workspace.readxml_method
   pyarts3.workspace.Workspace.savexml
-  pyarts3.workspace.Workspace.scat_speciesInit
   pyarts3.workspace.Workspace.set
   pyarts3.workspace.Workspace.single_dispersionAddGasMicrowavesEarth
   pyarts3.workspace.Workspace.single_dispersionAddGasMicrowavesGeneral
@@ -2157,6 +2446,14 @@ Workspace
   pyarts3.workspace.Workspace.single_rad_surface_agendaExecuteOperator
   pyarts3.workspace.Workspace.single_rad_surface_agendaSet
   pyarts3.workspace.Workspace.single_rad_surface_agendaSetOperator
+  pyarts3.workspace.Workspace.spectral_flux_components_profileDisortCalc
+  pyarts3.workspace.Workspace.spectral_flux_components_profileDisortCoupledCalc
+  pyarts3.workspace.Workspace.spectral_flux_components_profileDisortCoupledFromAtmosphere
+  pyarts3.workspace.Workspace.spectral_flux_components_profileDisortFromAgenda
+  pyarts3.workspace.Workspace.spectral_flux_components_profileDisortFromAtmosphere
+  pyarts3.workspace.Workspace.spectral_flux_components_profileVDisortCalc
+  pyarts3.workspace.Workspace.spectral_flux_components_profileVDisortFromAgenda
+  pyarts3.workspace.Workspace.spectral_flux_components_profileVDisortFromAtmosphere
   pyarts3.workspace.Workspace.spectral_flux_profileFromPathField
   pyarts3.workspace.Workspace.spectral_flux_profileFromSpectralRadianceField
   pyarts3.workspace.Workspace.spectral_flux_profilePseudo2D
@@ -2169,6 +2466,7 @@ Workspace
   pyarts3.workspace.Workspace.spectral_propmatAddXsecFit
   pyarts3.workspace.Workspace.spectral_propmatInit
   pyarts3.workspace.Workspace.spectral_propmatMemoryIntensiveAddVoigtLTE
+  pyarts3.workspace.Workspace.spectral_propmatWindFix
   pyarts3.workspace.Workspace.spectral_propmat_agendaAuto
   pyarts3.workspace.Workspace.spectral_propmat_agendaExecute
   pyarts3.workspace.Workspace.spectral_propmat_agendaExecuteOperator
@@ -2179,7 +2477,6 @@ Workspace
   pyarts3.workspace.Workspace.spectral_propmat_and_atm_path_agendaSet
   pyarts3.workspace.Workspace.spectral_propmat_and_atm_path_agendaSetAdaptive
   pyarts3.workspace.Workspace.spectral_propmat_and_atm_path_agendaSetOperator
-  pyarts3.workspace.Workspace.spectral_propmat_jacWindFix
   pyarts3.workspace.Workspace.spectral_propmat_pathAddAdaptiveHalfPath
   pyarts3.workspace.Workspace.spectral_propmat_pathAddScattering
   pyarts3.workspace.Workspace.spectral_propmat_pathFromPath
@@ -2211,15 +2508,19 @@ Workspace
   pyarts3.workspace.Workspace.spectral_radCumulativeTransmission
   pyarts3.workspace.Workspace.spectral_radDefaultTransmission
   pyarts3.workspace.Workspace.spectral_radFromDisort
+  pyarts3.workspace.Workspace.spectral_radFromVDisort
   pyarts3.workspace.Workspace.spectral_radMonteCarlo
   pyarts3.workspace.Workspace.spectral_radSetToBackground
   pyarts3.workspace.Workspace.spectral_radSinglePathEmissionFrequencyLoop
   pyarts3.workspace.Workspace.spectral_radStepByStepEmission
+  pyarts3.workspace.Workspace.spectral_radStepByStepEmissionFromPropmat
   pyarts3.workspace.Workspace.spectral_radSubsurfaceDisortEmission
-  pyarts3.workspace.Workspace.spectral_radSubsurfaceDisortEmissionWithJacobian
+  pyarts3.workspace.Workspace.spectral_radSubsurfaceFromField
+  pyarts3.workspace.Workspace.spectral_radSubsurfaceVDisort
   pyarts3.workspace.Workspace.spectral_radSunOrCosmicBackground
   pyarts3.workspace.Workspace.spectral_radSunsOrCosmicBackground
   pyarts3.workspace.Workspace.spectral_radSurfaceBlackbody
+  pyarts3.workspace.Workspace.spectral_radSurfaceDepolarization
   pyarts3.workspace.Workspace.spectral_radSurfaceReflectance
   pyarts3.workspace.Workspace.spectral_radUniformCosmicBackground
   pyarts3.workspace.Workspace.spectral_rad_bkgAgendasAtEndOfPath
@@ -2231,7 +2532,6 @@ Workspace
   pyarts3.workspace.Workspace.spectral_rad_fieldFromOperatorPlanarGeometric
   pyarts3.workspace.Workspace.spectral_rad_fieldProfilePseudo2D
   pyarts3.workspace.Workspace.spectral_rad_jacAddPathPropagation
-  pyarts3.workspace.Workspace.spectral_rad_jacAddSensorJacobianPerturbations
   pyarts3.workspace.Workspace.spectral_rad_jacEmpty
   pyarts3.workspace.Workspace.spectral_rad_jacFromBackground
   pyarts3.workspace.Workspace.spectral_rad_observer_agendaExecute
@@ -2239,6 +2539,10 @@ Workspace
   pyarts3.workspace.Workspace.spectral_rad_observer_agendaSet
   pyarts3.workspace.Workspace.spectral_rad_observer_agendaSetOperator
   pyarts3.workspace.Workspace.spectral_rad_operatorClearsky1D
+  pyarts3.workspace.Workspace.spectral_rad_path_agendaExecute
+  pyarts3.workspace.Workspace.spectral_rad_path_agendaExecuteOperator
+  pyarts3.workspace.Workspace.spectral_rad_path_agendaSet
+  pyarts3.workspace.Workspace.spectral_rad_path_agendaSetOperator
   pyarts3.workspace.Workspace.spectral_rad_scat_pathSunsFirstOrder
   pyarts3.workspace.Workspace.spectral_rad_scat_pathSunsFirstOrderRayleigh
   pyarts3.workspace.Workspace.spectral_rad_space_agendaExecute
@@ -2267,6 +2571,12 @@ Workspace
   pyarts3.workspace.Workspace.subsurf_disort_settings_agendaSetOperator
   pyarts3.workspace.Workspace.subsurf_fieldFromModelState
   pyarts3.workspace.Workspace.subsurf_profileFromPath
+  pyarts3.workspace.Workspace.subsurf_spectral_fieldFromModelState
+  pyarts3.workspace.Workspace.subsurf_spectral_rad_fieldVDisort
+  pyarts3.workspace.Workspace.subsurf_vdisort_settings_agendaExecute
+  pyarts3.workspace.Workspace.subsurf_vdisort_settings_agendaExecuteOperator
+  pyarts3.workspace.Workspace.subsurf_vdisort_settings_agendaSetOperator
+  pyarts3.workspace.Workspace.subsurf_vdisort_settings_agendaSetup
   pyarts3.workspace.Workspace.sunBlackbody
   pyarts3.workspace.Workspace.sunFromGrid
   pyarts3.workspace.Workspace.sun_pathFromObserverAgenda
@@ -2281,9 +2591,58 @@ Workspace
   pyarts3.workspace.Workspace.surf_fieldMoon
   pyarts3.workspace.Workspace.surf_fieldPlanet
   pyarts3.workspace.Workspace.surf_fieldVenus
+  pyarts3.workspace.Workspace.surf_spectral_fieldFromModelState
   pyarts3.workspace.Workspace.swap
   pyarts3.workspace.Workspace.telsem_atlasReadAscii
   pyarts3.workspace.Workspace.tessem_nnReadAscii
+  pyarts3.workspace.Workspace.vdisort_settingsCosmicMicrowaveBackgroundRadiation
+  pyarts3.workspace.Workspace.vdisort_settingsDownwellingObserver
+  pyarts3.workspace.Workspace.vdisort_settingsInit
+  pyarts3.workspace.Workspace.vdisort_settingsLayerNonThermalEmissionLinearInTau
+  pyarts3.workspace.Workspace.vdisort_settingsLayerThermalEmissionLinearInTau
+  pyarts3.workspace.Workspace.vdisort_settingsLegendreCoefficientsFromPath
+  pyarts3.workspace.Workspace.vdisort_settingsNoLayerThermalEmission
+  pyarts3.workspace.Workspace.vdisort_settingsNoLegendre
+  pyarts3.workspace.Workspace.vdisort_settingsNoSingleScatteringAlbedo
+  pyarts3.workspace.Workspace.vdisort_settingsNoSpaceEmission
+  pyarts3.workspace.Workspace.vdisort_settingsNoSun
+  pyarts3.workspace.Workspace.vdisort_settingsNoSurfaceEmission
+  pyarts3.workspace.Workspace.vdisort_settingsNoSurfaceScattering
+  pyarts3.workspace.Workspace.vdisort_settingsOpticalThicknessFromPath
+  pyarts3.workspace.Workspace.vdisort_settingsSetSun
+  pyarts3.workspace.Workspace.vdisort_settingsSingleScatteringAlbedoFromPath
+  pyarts3.workspace.Workspace.vdisort_settingsSubsurfaceDeepEmissionByTemperature
+  pyarts3.workspace.Workspace.vdisort_settingsSubsurfaceInit
+  pyarts3.workspace.Workspace.vdisort_settingsSubsurfaceInterfaceFresnel
+  pyarts3.workspace.Workspace.vdisort_settingsSubsurfaceIsotropicSky
+  pyarts3.workspace.Workspace.vdisort_settingsSubsurfaceLayerThermalEmissionLinearInTau
+  pyarts3.workspace.Workspace.vdisort_settingsSubsurfaceOpticalThickness
+  pyarts3.workspace.Workspace.vdisort_settingsSubsurfaceScatteringSpecies
+  pyarts3.workspace.Workspace.vdisort_settingsSurfaceCoxMunk
+  pyarts3.workspace.Workspace.vdisort_settingsSurfaceCoxMunkSpectral
+  pyarts3.workspace.Workspace.vdisort_settingsSurfaceEmissionByTemperature
+  pyarts3.workspace.Workspace.vdisort_settingsSurfaceFresnel
+  pyarts3.workspace.Workspace.vdisort_settingsSurfaceFresnelSpectral
+  pyarts3.workspace.Workspace.vdisort_settingsSurfaceHapke
+  pyarts3.workspace.Workspace.vdisort_settingsSurfaceHapkeSpectral
+  pyarts3.workspace.Workspace.vdisort_settingsSurfaceLambertian
+  pyarts3.workspace.Workspace.vdisort_settingsSurfaceRPV
+  pyarts3.workspace.Workspace.vdisort_settingsSurfaceRPVSpectral
+  pyarts3.workspace.Workspace.vdisort_settingsSurfaceRossLi
+  pyarts3.workspace.Workspace.vdisort_settingsSurfaceRossLiSpectral
+  pyarts3.workspace.Workspace.vdisort_settings_agendaExecute
+  pyarts3.workspace.Workspace.vdisort_settings_agendaExecuteOperator
+  pyarts3.workspace.Workspace.vdisort_settings_agendaSetOperator
+  pyarts3.workspace.Workspace.vdisort_settings_agendaSetup
+  pyarts3.workspace.Workspace.vdisort_settings_downwelling_wrapper_agendaExecute
+  pyarts3.workspace.Workspace.vdisort_settings_downwelling_wrapper_agendaExecuteOperator
+  pyarts3.workspace.Workspace.vdisort_settings_downwelling_wrapper_agendaSet
+  pyarts3.workspace.Workspace.vdisort_settings_downwelling_wrapper_agendaSetOperator
+  pyarts3.workspace.Workspace.vdisort_spectral_rad_fieldApplyUnit
+  pyarts3.workspace.Workspace.vdisort_spectral_rad_fieldCalc
+  pyarts3.workspace.Workspace.vdisort_spectral_rad_fieldDepthProfile
+  pyarts3.workspace.Workspace.vdisort_spectral_rad_fieldFromAgenda
+  pyarts3.workspace.Workspace.vdisort_spectral_rad_fieldProfile
   pyarts3.workspace.Workspace.water_equivalent_pressure_operatorMK05
   pyarts3.workspace.Workspace.zen_gridProfilePseudo2D
   pyarts3.workspace.Workspace.fromxml
@@ -2302,18 +2661,17 @@ Workspace
   pyarts3.workspace.Workspace.atm_path
   pyarts3.workspace.Workspace.atm_point
   pyarts3.workspace.Workspace.atm_profile
-  pyarts3.workspace.Workspace.disort_fourier_mode_dimension
-  pyarts3.workspace.Workspace.disort_legendre_polynomial_dimension
-  pyarts3.workspace.Workspace.disort_quadrature
-  pyarts3.workspace.Workspace.disort_quadrature_dimension
+  pyarts3.workspace.Workspace.atm_scat_species
+  pyarts3.workspace.Workspace.atm_spectral_field
   pyarts3.workspace.Workspace.disort_settings
   pyarts3.workspace.Workspace.disort_settings_agenda
   pyarts3.workspace.Workspace.disort_settings_downwelling_wrapper_agenda
-  pyarts3.workspace.Workspace.disort_spectral_flux_field
   pyarts3.workspace.Workspace.disort_spectral_rad_field
+  pyarts3.workspace.Workspace.fourier_mode_dimension
   pyarts3.workspace.Workspace.freq
   pyarts3.workspace.Workspace.freq_grid
   pyarts3.workspace.Workspace.freq_grid_path
+  pyarts3.workspace.Workspace.freq_grid_profile
   pyarts3.workspace.Workspace.freq_wind_shift_jac
   pyarts3.workspace.Workspace.freq_wind_shift_jac_path
   pyarts3.workspace.Workspace.gravity_operator
@@ -2322,6 +2680,7 @@ Workspace
   pyarts3.workspace.Workspace.lat
   pyarts3.workspace.Workspace.lat_grid
   pyarts3.workspace.Workspace.legendre_degree
+  pyarts3.workspace.Workspace.legendre_polynomial_dimension
   pyarts3.workspace.Workspace.lon
   pyarts3.workspace.Workspace.lon_grid
   pyarts3.workspace.Workspace.max_stepsize
@@ -2332,8 +2691,8 @@ Workspace
   pyarts3.workspace.Workspace.measurement_inversion_agenda
   pyarts3.workspace.Workspace.measurement_jac
   pyarts3.workspace.Workspace.measurement_jac_error
-  pyarts3.workspace.Workspace.measurement_sensor
-  pyarts3.workspace.Workspace.measurement_sensor_meta
+  pyarts3.workspace.Workspace.measurement_ray_paths
+  pyarts3.workspace.Workspace.measurement_sensors
   pyarts3.workspace.Workspace.measurement_vec
   pyarts3.workspace.Workspace.measurement_vec_error
   pyarts3.workspace.Workspace.measurement_vec_error_covmat
@@ -2345,10 +2704,13 @@ Workspace
   pyarts3.workspace.Workspace.obs_los
   pyarts3.workspace.Workspace.obs_pos
   pyarts3.workspace.Workspace.oem
+  pyarts3.workspace.Workspace.quadrature
+  pyarts3.workspace.Workspace.quadrature_dimension
   pyarts3.workspace.Workspace.radar_aux
   pyarts3.workspace.Workspace.radar_error
   pyarts3.workspace.Workspace.radar_range_limits
   pyarts3.workspace.Workspace.radar_signal
+  pyarts3.workspace.Workspace.radar_time
   pyarts3.workspace.Workspace.ray_path
   pyarts3.workspace.Workspace.ray_path_field
   pyarts3.workspace.Workspace.ray_path_observer_agenda
@@ -2357,7 +2719,6 @@ Workspace
   pyarts3.workspace.Workspace.ray_point
   pyarts3.workspace.Workspace.ray_point_back_propagation_agenda
   pyarts3.workspace.Workspace.rte_option
-  pyarts3.workspace.Workspace.scat_species
   pyarts3.workspace.Workspace.select_species
   pyarts3.workspace.Workspace.select_species_list
   pyarts3.workspace.Workspace.single_dispersion
@@ -2373,21 +2734,13 @@ Workspace
   pyarts3.workspace.Workspace.single_rad_surface_agenda
   pyarts3.workspace.Workspace.spectral_absvec_scat
   pyarts3.workspace.Workspace.spectral_absvec_scat_path
+  pyarts3.workspace.Workspace.spectral_flux_components_profile
   pyarts3.workspace.Workspace.spectral_flux_profile
-  pyarts3.workspace.Workspace.spectral_nlte_srcvec
-  pyarts3.workspace.Workspace.spectral_nlte_srcvec_jac
-  pyarts3.workspace.Workspace.spectral_nlte_srcvec_jac_path
-  pyarts3.workspace.Workspace.spectral_nlte_srcvec_jac_profile
-  pyarts3.workspace.Workspace.spectral_nlte_srcvec_path
-  pyarts3.workspace.Workspace.spectral_nlte_srcvec_profile
   pyarts3.workspace.Workspace.spectral_phamat_spectral
   pyarts3.workspace.Workspace.spectral_phamat_spectral_path
   pyarts3.workspace.Workspace.spectral_propmat
   pyarts3.workspace.Workspace.spectral_propmat_agenda
   pyarts3.workspace.Workspace.spectral_propmat_and_atm_path_agenda
-  pyarts3.workspace.Workspace.spectral_propmat_jac
-  pyarts3.workspace.Workspace.spectral_propmat_jac_path
-  pyarts3.workspace.Workspace.spectral_propmat_jac_profile
   pyarts3.workspace.Workspace.spectral_propmat_path
   pyarts3.workspace.Workspace.spectral_propmat_profile
   pyarts3.workspace.Workspace.spectral_propmat_scat
@@ -2403,6 +2756,7 @@ Workspace
   pyarts3.workspace.Workspace.spectral_rad_jac_path
   pyarts3.workspace.Workspace.spectral_rad_observer_agenda
   pyarts3.workspace.Workspace.spectral_rad_operator
+  pyarts3.workspace.Workspace.spectral_rad_path_agenda
   pyarts3.workspace.Workspace.spectral_rad_scat_path
   pyarts3.workspace.Workspace.spectral_rad_space_agenda
   pyarts3.workspace.Workspace.spectral_rad_srcvec_path
@@ -2416,13 +2770,23 @@ Workspace
   pyarts3.workspace.Workspace.subsurf_disort_settings_agenda
   pyarts3.workspace.Workspace.subsurf_field
   pyarts3.workspace.Workspace.subsurf_profile
+  pyarts3.workspace.Workspace.subsurf_scat_species
+  pyarts3.workspace.Workspace.subsurf_spectral_field
+  pyarts3.workspace.Workspace.subsurf_spectral_rad_field
+  pyarts3.workspace.Workspace.subsurf_spectral_rad_field_jac
+  pyarts3.workspace.Workspace.subsurf_vdisort_settings_agenda
   pyarts3.workspace.Workspace.sun
   pyarts3.workspace.Workspace.sun_path
   pyarts3.workspace.Workspace.suns
   pyarts3.workspace.Workspace.surf_field
+  pyarts3.workspace.Workspace.surf_spectral_field
   pyarts3.workspace.Workspace.telsem_atlas
   pyarts3.workspace.Workspace.tessem_neth
   pyarts3.workspace.Workspace.tessem_netv
+  pyarts3.workspace.Workspace.vdisort_settings
+  pyarts3.workspace.Workspace.vdisort_settings_agenda
+  pyarts3.workspace.Workspace.vdisort_settings_downwelling_wrapper_agenda
+  pyarts3.workspace.Workspace.vdisort_spectral_rad_field
   pyarts3.workspace.Workspace.water_equivalent_pressure_operator
   pyarts3.workspace.Workspace.wsv
   pyarts3.workspace.Workspace.zen_grid
